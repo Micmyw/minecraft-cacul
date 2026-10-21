@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EnchantedBookIcon } from "@/components/icons";
-import { enchantments } from "@/data/java/26.2/enchantments";
-import { items } from "@/data/java/26.2/items";
-import { dataMetadata } from "@/data/java/26.2/metadata";
+import { TrackedGuideLink } from "@/components/tracked-guide-link";
+import { enchantments, items, dataMetadata } from "@/data/java/catalog";
 import { EnchantmentExplorer } from "@/features/reference/enchantment-explorer";
 import { LoadoutLibrary } from "@/features/reference/loadout-library";
 import { formatIsoDate } from "@/lib/date-format";
@@ -12,7 +11,7 @@ import { siteConfig } from "@/lib/site-config";
 
 const title = "Minecraft Enchantments List – Items, Levels & Conflicts";
 const description =
-  "Search all 43 Minecraft Java 26.2 enchantments by item, max level, anvil book cost, availability, and incompatible enchantments.";
+  `Search all 43 Minecraft Java ${siteConfig.gameVersion} enchantments by item, max level, anvil book cost, availability, and incompatible enchantments.`;
 const pathname = "/minecraft-enchantments";
 
 export const metadata: Metadata = {
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Minecraft Java 26.2 enchantments",
+  name: `Minecraft Java ${siteConfig.gameVersion} enchantments`,
   numberOfItems: enchantments.length,
   itemListElement: enchantments.map((enchantment, index) => ({
     "@type": "ListItem",
@@ -58,10 +57,10 @@ export default function EnchantmentReferencePage() {
       />
       <header className="reference-header">
         <div>
-          <span className="section-kicker">JAVA 26.2 / FIELD REFERENCE</span>
+          <span className="section-kicker">JAVA {siteConfig.gameVersion} / FIELD REFERENCE</span>
           <div className="reference-title-row"><span className="reference-title-icon" aria-hidden="true"><EnchantedBookIcon size={48} /></span><h1>Minecraft Enchantments Reference</h1></div>
           <p className="page-lede">
-          Browse the supported Java 26.2 catalog, compare book costs and
+          Browse the supported Java {siteConfig.gameVersion} catalog, compare book costs and
             availability, check conflicts, or load a verified build into the anvil
             calculator.
           </p>
@@ -80,9 +79,9 @@ export default function EnchantmentReferencePage() {
         </div>
         <p>
           IDs, max levels, costs, item tags, availability tags, and exclusive sets
-          were checked against Mojang&apos;s 26.2 client data. This is the calculator&apos;s
-          verified ruleset, not a claim that 26.2 is the latest Minecraft release.
-          New releases and snapshots are not automatically included.
+          were checked against Mojang&apos;s {siteConfig.gameVersion} client data, including
+          recursively referenced item tags. Java {siteConfig.gameVersion} is the default
+          for new plans. Later releases and snapshots are not automatically included.
         </p>
         <a href={dataMetadata.versionMetadataUrl}>View Mojang version metadata</a>
       </aside>
@@ -138,17 +137,19 @@ export default function EnchantmentReferencePage() {
             <p>Not on the same target through normal anvil rules. The calculator disables conflicting Quick Plan choices and validates real Inventory inputs.</p>
           </details>
           <details>
-            <summary>Are Java 26.3 and newer versions included?</summary>
-            <p>No. Java 26.3 is a released version, but this calculator still uses the verified 26.2 ruleset. A newer release needs a separate catalog and anvil-rule check before we claim support. Snapshots and Bedrock are also outside the calculator&apos;s scope.</p>
+            <summary>Are Java 26.3 and older shared plans supported?</summary>
+            <p>Yes. Java 26.3 is the default for new plans after checking its catalog and anvil implementation. Existing 26.2 links and saved drafts retain Java 26.2, and the workbench shows the active version. Bedrock, snapshots, and unverified later releases are outside the calculator&apos;s scope.</p>
           </details>
         </div>
       </section>
 
       <nav className="reference-links" aria-label="Continue from the enchantment reference">
-        <Link href="/#calculator">Open the anvil calculator</Link>
+        <TrackedGuideLink href="/#calculator" source="enchantments_reference">Open the anvil calculator</TrackedGuideLink>
         <Link href="/minecraft-prior-work-penalty">Learn prior-work penalties</Link>
         <Link href="/minecraft-anvil-too-expensive">Fix Too Expensive plans</Link>
         <Link href="/minecraft-packed-ice-bricks">Gather ice for Packed Ice Bricks</Link>
+        <Link href="/minecraft-silk-touch-vs-fortune">Compare Silk Touch and Fortune</Link>
+        <Link href="/minecraft-pickaxe-enchantments">Plan pickaxe enchantments</Link>
       </nav>
     </article>
   );

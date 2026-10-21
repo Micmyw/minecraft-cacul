@@ -40,7 +40,7 @@ test("production metadata, social cards, manifest, and security headers are comp
   const schemaText = await page.locator('script[type="application/ld+json"]').textContent();
   const schema = JSON.parse(schemaText ?? "{}") as Record<string, unknown>;
   expect(schema.softwareVersion).toBe("1.0.0");
-  expect(schema.softwareRequirements).toBe("Minecraft Java Edition 26.2");
+  expect(schema.softwareRequirements).toBe("Minecraft Java Edition 26.3");
 
   const manifestResponse = await request.get("/manifest.webmanifest");
   expect(manifestResponse.ok()).toBe(true);

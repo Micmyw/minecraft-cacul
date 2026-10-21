@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { EmptyIcon, ResetIcon, SpinnerIcon } from "@/components/icons";
+import { loadoutPresets } from "@/content/loadout-presets";
+import {
+  DEFAULT_GAME_VERSION,
+  SUPPORTED_GAME_VERSIONS,
+  isSupportedGameVersion,
+} from "@/data/java/catalog";
 import type { SolveResult } from "@/domain/enchanting/types";
 import {
   clearSavedPlan,
@@ -18,11 +24,13 @@ import {
 } from "@/lib/share-state";
 import {
   createProductAnalyticsParams,
+  consumeGuideAttribution,
   isMeaningfulDraftAction,
   productResultEventName,
   trackProductEvent,
+  withoutGuideAttribution,
+  type GuideAttribution,
 } from "@/lib/product-analytics";
-import { siteConfig } from "@/lib/site-config";
 import type { CatalogSnapshot } from "@/workers/protocol";
 import { EnchantmentSolverClient } from "@/workers/worker-client";
 import { CalculateButton } from "./calculate-button";
@@ -51,6 +59,18 @@ async function copyText(value: string): Promise<void> {
   if (!copied) throw new Error("Clipboard access is unavailable.");
 }
 
+function attributionForPlan(
+  attribution: GuideAttribution | undefined,
+  state: PlanStateV1,
+): GuideAttribution | undefined {
+  if (!attribution?.preset_id) return attribution;
+  const preset = loadoutPresets.find((candidate) => candidate.id === attribution.preset_id);
+  if (!preset || state.plannerMode !== "quick" || state.targetItemId !== preset.state.targetItemId) return;
+  const signature = (enchantments: typeof state.enchantments) =>
+    enchantments.map(({ enchantmentId, level }) => `${enchantmentId}:${level}`).sort().join(",");
+  return signature(state.enchantments) === signature(preset.state.enchantments) ? attribution : undefined;
+}
+
 export function CalculatorShell() {
   const [catalog, setCatalog] = useState<CatalogSnapshot | null>(null);
   const [drafts, setDrafts] = useState<PlannerDraftsV2>(createDefaultPlannerDrafts);
@@ -63,6 +83,7 @@ export function CalculatorShell() {
   const clientRef = useRef<EnchantmentSolverClient | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const startedModesRef = useRef(new Set<PlannerMode>());
+  const attributionRef = useRef<Partial<Record<PlannerMode, GuideAttribution>>>({});
   const state: PlanStateV1 =
     drafts.plannerMode === "quick" ? drafts.quick : drafts.inventory;
 
@@ -74,12 +95,20 @@ export function CalculatorShell() {
       if (disposed) return;
       setCatalog(nextCatalog);
       const restoreHash = () => {
+        const attribution = consumeGuideAttribution(window.location.search, document.referrer);
+        const cleanSearch = withoutGuideAttribution(window.location.search);
+        if (cleanSearch !== window.location.search) {
+          window.history.replaceState(null, "", `${window.location.pathname}${cleanSearch}${window.location.hash}`);
+        }
         const encoded = window.location.hash.startsWith("#plan=")
           ? window.location.hash.slice(6)
           : null;
         if (encoded) {
           const decoded = decodePlanState(encoded, nextCatalog);
           if (decoded.ok) {
+            attributionRef.current = {
+              [decoded.state.plannerMode]: attributionForPlan(attribution, decoded.state),
+            };
             const existing =
               loadSavedPlan(nextCatalog) ?? createDefaultPlannerDrafts();
             setDrafts(
@@ -89,11 +118,14 @@ export function CalculatorShell() {
             );
             setError("");
           } else {
+            attributionRef.current = {};
             setDrafts(createDefaultPlannerDrafts());
             setError(decoded.error);
           }
         } else {
-          setDrafts(loadSavedPlan(nextCatalog) ?? createDefaultPlannerDrafts());
+          const restored = loadSavedPlan(nextCatalog) ?? createDefaultPlannerDrafts();
+          attributionRef.current = { [restored.plannerMode]: attribution };
+          setDrafts(restored);
         }
         setResult(null);
         setHydrated(true);
@@ -124,7 +156,7 @@ export function CalculatorShell() {
     startedModesRef.current.add(nextState.plannerMode);
     trackProductEvent(
       "calculator_start",
-      createProductAnalyticsParams(nextState),
+      createProductAnalyticsParams(nextState, null, attributionRef.current[nextState.plannerMode]),
     );
   };
 
@@ -146,8 +178,10 @@ export function CalculatorShell() {
   };
 
   const loadExample = (example: ExamplePlan) => {
+    delete attributionRef.current.quick;
     const nextState = {
       ...example.state,
+      gameVersion: state.gameVersion ?? DEFAULT_GAME_VERSION,
       enchantments: example.state.enchantments.map((enchantment) => ({
         ...enchantment,
       })),
@@ -165,7 +199,7 @@ export function CalculatorShell() {
     const nextState = mode === "quick" ? drafts.quick : drafts.inventory;
     trackProductEvent(
       "planner_mode_change",
-      createProductAnalyticsParams(nextState),
+      createProductAnalyticsParams(nextState, null, attributionRef.current[nextState.plannerMode]),
     );
     clientRef.current?.cancelActive();
     setCalculating(false);
@@ -177,6 +211,8 @@ export function CalculatorShell() {
 
   const calculate = async () => {
     if (!clientRef.current) return;
+    const attribution = attributionRef.current[state.plannerMode];
+    if (attribution) markPlannerStarted(state);
     setCalculating(true);
     setProgress(0);
     setMessage("");
@@ -189,7 +225,7 @@ export function CalculatorShell() {
       setResult(nextResult);
       trackProductEvent(
         productResultEventName(nextResult),
-        createProductAnalyticsParams(state, nextResult),
+        createProductAnalyticsParams(state, nextResult, attribution),
       );
       requestAnimationFrame(() => {
         resultRef.current?.focus({ preventScroll: true });
@@ -226,11 +262,13 @@ export function CalculatorShell() {
     setError("");
     try {
       const encoded = encodePlanState(state);
-      const url = `${window.location.origin}${window.location.pathname}${window.location.search}#plan=${encoded}`;
-      window.history.replaceState(null, "", `#plan=${encoded}`);
+      const cleanSearch = withoutGuideAttribution(window.location.search);
+      const path = `${window.location.pathname}${cleanSearch}#plan=${encoded}`;
+      const url = `${window.location.origin}${path}`;
+      window.history.replaceState(null, "", path);
       await copyText(url);
       setMessage("Share link copied.");
-      trackProductEvent("share_link", createProductAnalyticsParams(state, result));
+      trackProductEvent("share_link", createProductAnalyticsParams(state, result, attributionRef.current[state.plannerMode]));
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not copy the share link.");
     }
@@ -245,23 +283,24 @@ export function CalculatorShell() {
     try {
       await copyText(text);
       setMessage("Steps copied.");
-      trackProductEvent("copy_steps", createProductAnalyticsParams(state, result));
+      trackProductEvent("copy_steps", createProductAnalyticsParams(state, result, attributionRef.current[state.plannerMode]));
     } catch {
       setError("Could not copy the steps. Check clipboard permission and try again.");
     }
   };
 
   const startOver = () => {
+    delete attributionRef.current[state.plannerMode];
     const empty = createDefaultPlannerDrafts();
     updateState(
       drafts.plannerMode === "quick" ? empty.quick : empty.inventory,
     );
-    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    window.history.replaceState(null, "", `${window.location.pathname}${withoutGuideAttribution(window.location.search)}`);
     setMessage("Started a new plan.");
   };
 
   if (!catalog) {
-    return <div className="calculator-loading" role="status" aria-live="polite">Loading the Java 26.2 catalog…</div>;
+    return <div className="calculator-loading" role="status" aria-live="polite">Loading the Java {DEFAULT_GAME_VERSION} catalog…</div>;
   }
 
   const calculateDisabled =
@@ -304,6 +343,24 @@ export function CalculatorShell() {
       </div>
       <div className="calculator-grid">
         <div className="input-panel">
+          <div className="form-section">
+            <label className="field-label" htmlFor="java-ruleset">Java ruleset</label>
+            <select
+              id="java-ruleset"
+              value={state.gameVersion ?? DEFAULT_GAME_VERSION}
+              onChange={(event) => {
+                const gameVersion = event.target.value;
+                if (!isSupportedGameVersion(gameVersion)) return;
+                updateState({ ...state, gameVersion });
+                window.history.replaceState(null, "", `${window.location.pathname}${withoutGuideAttribution(window.location.search)}`);
+              }}
+            >
+              {SUPPORTED_GAME_VERSIONS.map((gameVersion) => (
+                <option key={gameVersion} value={gameVersion}>Java {gameVersion}</option>
+              ))}
+            </select>
+            <p className="field-hint">The selected version applies to this plan. Restored plans keep their original ruleset.</p>
+          </div>
           {state.plannerMode === "quick" ? (
             <QuickPlanner
               state={state}
@@ -348,7 +405,7 @@ export function CalculatorShell() {
           tabIndex={-1}
         >
           <div className="result-panel-header">
-            <span>ANVIL WORK ORDER / JAVA {siteConfig.gameVersion}</span>
+            <span>ANVIL WORK ORDER / JAVA {state.gameVersion ?? DEFAULT_GAME_VERSION}</span>
             <h2>Calculation results</h2>
           </div>
           {error && <div className="inline-alert" role="alert">{error}</div>}

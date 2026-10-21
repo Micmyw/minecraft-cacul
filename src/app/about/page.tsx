@@ -12,16 +12,14 @@ import {
   SparkIcon,
   ToolIcon,
 } from "@/components/icons";
-import { enchantments } from "@/data/java/26.2/enchantments";
-import { items } from "@/data/java/26.2/items";
-import { dataMetadata } from "@/data/java/26.2/metadata";
+import { enchantments, items, dataMetadata } from "@/data/java/catalog";
 import { formatIsoDate } from "@/lib/date-format";
 import { secondaryPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = secondaryPageMetadata(
   "About AnvilPilot",
-  "Learn how AnvilPilot calculates Minecraft Java Edition 26.2 anvil plans and labels exact and heuristic results.",
+  `Learn how AnvilPilot calculates Minecraft Java Edition ${siteConfig.gameVersion} anvil plans and labels exact and heuristic results.`,
   "/about",
   true,
 );
@@ -79,7 +77,7 @@ export default function AboutPage() {
           <article className="capability-card tone-amber">
             <span className="capability-icon"><ToolIcon size={30} /></span>
             <h3>Java Edition {siteConfig.gameVersion}</h3>
-            <p>Compatibility, transfer costs, prior work, and the 40-level Survival rule use one verified ruleset.</p>
+            <p>New plans use this verified ruleset. Existing Java 26.2 links and drafts keep their version, shown in the workbench.</p>
           </article>
           <article className="capability-card tone-cyan">
             <span className="capability-icon"><CompassIcon size={29} /></span>
@@ -108,6 +106,8 @@ export default function AboutPage() {
             references the MIT-licensed iamcal/enchant-order project at commit{" "}
             <code>{dataMetadata.upstreamCommit}</code>. See the <Link href="/licenses">license page</Link> for attribution.
           </p>
+          <p>Official Java 26.2 and 26.3 enchantment costs, compatibility tags, and normalized anvil bytecode were compared. The catalog check includes referenced item tags beyond the enchantable directory. These checks use official client files and regression tests; they are not an in-game play test.</p>
+          <p><a href={dataMetadata.versionMetadataUrl}>Mojang version metadata for Java {dataMetadata.gameVersion}</a></p>
         </section>
         <section>
           <span className="story-index">INDEPENDENT TOOL</span>

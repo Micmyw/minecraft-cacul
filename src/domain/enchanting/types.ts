@@ -1,5 +1,6 @@
 export type EnchantmentId = string;
 export type ItemId = string;
+export type JavaGameVersion = "26.2" | "26.3";
 
 export type EnchantmentLevel = {
   enchantmentId: EnchantmentId;
@@ -24,7 +25,7 @@ export type OptimizeMode = "least-total-levels" | "preserve-future-work";
 
 export type SolveRequest = {
   edition: "java";
-  gameVersion: "26.2";
+  gameVersion: JavaGameVersion;
   target: Ingredient;
   sacrifices: Ingredient[];
   optimizeMode: OptimizeMode;
@@ -82,6 +83,8 @@ export const MAX_PRIOR_WORK = 20;
 
 export type QuickPlanStateV1 = {
   schemaVersion: 1;
+  // Legacy v1 payloads omitted this field. Parsing materializes their 26.2 rules.
+  gameVersion?: JavaGameVersion;
   plannerMode: "quick";
   optimizeMode: OptimizeMode;
   targetItemId: string;
@@ -90,6 +93,7 @@ export type QuickPlanStateV1 = {
 
 export type InventoryPlanStateV1 = {
   schemaVersion: 1;
+  gameVersion?: JavaGameVersion;
   plannerMode: "inventory";
   optimizeMode: OptimizeMode;
   target: Ingredient;
@@ -113,7 +117,8 @@ export type CatalogEnchantment = Readonly<{
 
 export type CatalogSnapshot = Readonly<{
   edition: "java";
-  gameVersion: "26.2";
+  gameVersion: JavaGameVersion;
+  supportedGameVersions?: readonly JavaGameVersion[];
   items: readonly CatalogItem[];
   enchantments: readonly CatalogEnchantment[];
 }>;

@@ -1,6 +1,5 @@
-import { enchantments } from "@/data/java/26.2/enchantments";
-import { items } from "@/data/java/26.2/items";
-import type { CatalogSnapshot } from "@/domain/enchanting/types";
+import { DEFAULT_GAME_VERSION, getJavaCatalog, SUPPORTED_GAME_VERSIONS } from "@/data/java/catalog";
+import type { CatalogSnapshot, JavaGameVersion } from "@/domain/enchanting/types";
 
 export type {
   CatalogEnchantment,
@@ -10,10 +9,12 @@ export type {
   SolverWorkerRequest,
 } from "@/domain/enchanting/types";
 
-export function createCatalogSnapshot(): CatalogSnapshot {
+export function createCatalogSnapshot(gameVersion: JavaGameVersion = DEFAULT_GAME_VERSION): CatalogSnapshot {
+  const { enchantments, items } = getJavaCatalog(gameVersion);
   return {
     edition: "java",
-    gameVersion: "26.2",
+    gameVersion,
+    supportedGameVersions: [...SUPPORTED_GAME_VERSIONS],
     items: items.map(({ id, name }) => ({ id, name })),
     enchantments: enchantments.map(
       ({ id, name, maxLevel, supportedItemIds, incompatibleWith }) => ({

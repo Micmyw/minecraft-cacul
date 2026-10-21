@@ -3,7 +3,7 @@ import { CompassIcon } from "@/components/icons";
 import { GuideCta } from "@/components/guide-cta";
 import { GuideLinks } from "@/components/guide-links";
 import { priorWorkGuideExample } from "@/content/guide-examples";
-import { dataMetadata } from "@/data/java/26.2/metadata";
+import { dataMetadata } from "@/data/java/catalog";
 import { priorWorkPenalty } from "@/domain/enchanting/prior-work";
 import { formatIsoDate } from "@/lib/date-format";
 import { secondaryPageMetadata } from "@/lib/seo";
@@ -151,7 +151,7 @@ export default function PriorWorkPenaltyPage() {
 
       <p className="guide-verification">Verified for Java Edition {dataMetadata.gameVersion} on {formatIsoDate(dataMetadata.verifiedAt)}.</p>
       <p className="guide-verification">Grindstone explanation corrected October 21, 2026. Mojang documented the reset in the <a href="https://feedback.minecraft.net/hc/en-us/articles/360026407492-Minecraft-Java-Edition-1-14-PRE-RELEASE-5">MC-140236 fix in Java 1.14 Pre-Release 5</a>.</p>
-      <GuideCta />
+      <GuideCta source="prior_work" />
       <GuideLinks current="prior-work" />
     </article>
   );

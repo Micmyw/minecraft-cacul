@@ -65,13 +65,56 @@ describe("saved planner drafts", () => {
   });
 
   it("migrates a catalog-valid legacy active plan without inventing the other draft", () => {
-    const legacy = drafts().quick;
+    const legacy = { ...drafts().quick };
+    delete legacy.gameVersion;
     localStorage.setItem(LEGACY_SAVED_PLAN_KEY, JSON.stringify(legacy));
     const restored = loadSavedPlan(catalog);
 
     expect(restored?.plannerMode).toBe("quick");
-    expect(restored?.quick).toEqual(legacy);
+    expect(restored?.quick).toEqual({ ...legacy, gameVersion: "26.2" });
     expect(restored?.inventory).toEqual(createDefaultPlannerDrafts().inventory);
+  });
+
+  it("retains the 26.2 rules for both pre-version-field v2 drafts", () => {
+    const legacy = drafts();
+    delete legacy.quick.gameVersion;
+    delete legacy.inventory.gameVersion;
+    localStorage.setItem(SAVED_PLAN_KEY, JSON.stringify(legacy));
+    expect(loadSavedPlan(catalog)).toMatchObject({
+      quick: { gameVersion: "26.2", targetItemId: "sword" },
+      inventory: { gameVersion: "26.2", target: { itemId: "pickaxe", priorWork: 2 } },
+    });
+  });
+
+  it("stores an explicit 26.3 for newly constructed drafts that omit the optional field", () => {
+    const value = drafts();
+    delete value.quick.gameVersion;
+    delete value.inventory.gameVersion;
+    expect(savePlan(value)).toEqual({ ok: true });
+    expect(loadSavedPlan(catalog)).toMatchObject({
+      quick: { gameVersion: "26.3" },
+      inventory: { gameVersion: "26.3" },
+    });
+    expect(JSON.parse(localStorage.getItem(SAVED_PLAN_KEY)!)).toMatchObject({
+      quick: { gameVersion: "26.3" },
+      inventory: { gameVersion: "26.3" },
+    });
+  });
+
+  it("round trips distinct explicit versions in the independent drafts", () => {
+    const value = drafts();
+    value.inventory.gameVersion = "26.2";
+    expect(savePlan(value)).toEqual({ ok: true });
+    expect(loadSavedPlan(catalog)).toEqual(value);
+  });
+
+  it("rejects an unknown stored game version", () => {
+    const value = drafts();
+    localStorage.setItem(SAVED_PLAN_KEY, JSON.stringify({
+      ...value,
+      quick: { ...value.quick, gameVersion: "26.4" },
+    }));
+    expect(loadSavedPlan(catalog)).toBeNull();
   });
 
   it("contains quota and privacy-mode write failures", () => {

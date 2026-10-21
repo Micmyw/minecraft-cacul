@@ -1,3 +1,4 @@
+import { DEFAULT_GAME_VERSION } from "@/data/java/versions";
 import type { CatalogSnapshot } from "@/domain/enchanting/types";
 import {
   parsePlanStateObject,
@@ -25,6 +26,7 @@ export function createDefaultPlannerDrafts(): PlannerDraftsV2 {
     plannerMode: "quick",
     quick: {
       schemaVersion: 1,
+      gameVersion: DEFAULT_GAME_VERSION,
       plannerMode: "quick",
       optimizeMode: "least-total-levels",
       targetItemId: "",
@@ -32,6 +34,7 @@ export function createDefaultPlannerDrafts(): PlannerDraftsV2 {
     },
     inventory: {
       schemaVersion: 1,
+      gameVersion: DEFAULT_GAME_VERSION,
       plannerMode: "inventory",
       optimizeMode: "least-total-levels",
       target: {
@@ -81,7 +84,11 @@ function parsePlannerDrafts(
 
 export function savePlan(state: PlannerDraftsV2): StorageMutationResult {
   try {
-    localStorage.setItem(SAVED_PLAN_KEY, JSON.stringify(state));
+    localStorage.setItem(SAVED_PLAN_KEY, JSON.stringify({
+      ...state,
+      quick: { ...state.quick, gameVersion: state.quick.gameVersion ?? DEFAULT_GAME_VERSION },
+      inventory: { ...state.inventory, gameVersion: state.inventory.gameVersion ?? DEFAULT_GAME_VERSION },
+    }));
     return { ok: true };
   } catch {
     return {

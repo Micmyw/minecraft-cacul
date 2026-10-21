@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { packedIceGuide } from "@/content/packed-ice-guide";
+import { miningGuides } from "@/content/mining-guides";
 
-const contentLastModified = new Date("2026-09-07T00:00:00.000Z");
 const updatedLastModified = new Date(`${packedIceGuide.reviewedAt}T00:00:00.000Z`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: absoluteUrl("/about"),
-      lastModified: contentLastModified,
+      lastModified: updatedLastModified,
       changeFrequency: "monthly",
       priority: 0.5,
     },
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: absoluteUrl("/minecraft-anvil-too-expensive"),
-      lastModified: contentLastModified,
+      lastModified: updatedLastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -44,5 +44,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...miningGuides.map((guide) => ({
+      url: absoluteUrl(guide.pathname),
+      lastModified: new Date(`${guide.reviewedAt}T00:00:00.000Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

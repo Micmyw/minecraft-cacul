@@ -7,8 +7,8 @@ import {
   RemoveIcon,
   SearchIcon,
 } from "@/components/icons";
-import { enchantments } from "@/data/java/26.2/enchantments";
-import { items } from "@/data/java/26.2/items";
+import { enchantments, items } from "@/data/java/catalog";
+import { siteConfig } from "@/lib/site-config";
 
 const romanLevels = ["", "I", "II", "III", "IV", "V"];
 
@@ -74,7 +74,7 @@ export function EnchantmentExplorer() {
           <h2 id="enchantment-ledger-title">Find the right enchantment</h2>
         </div>
         <p>
-          Filter the complete Java 26.2 catalog. Cost values below are the anvil
+          Filter the complete Java {siteConfig.gameVersion} catalog. Cost values below are the anvil
           multiplier used when an enchanted book transfers at its resulting level.
         </p>
       </div>

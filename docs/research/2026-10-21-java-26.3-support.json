@@ -1,0 +1,4775 @@
+{
+  "checkedOn": "2026-10-21",
+  "manifestUrl": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+  "manifestSha256": "1e9f0052c6f385576f0effac072f2b32278346ce647d681e396dcf7b6f7d738a",
+  "latestAtVerification": {
+    "release": "26.3",
+    "snapshot": "26.4-snapshot-5"
+  },
+  "method": "Official metadata/client SHA-1 verification; ZIP JSON tag closure; javap -p -c with only constant-pool indices normalized",
+  "inGameRuntimeTested": false,
+  "versions": {
+    "26.2": {
+      "metadataUrl": "https://piston-meta.mojang.com/v1/packages/bdfd9856166b7171857c491f15479762f3abda99/26.2.json",
+      "metadataSha1": "bdfd9856166b7171857c491f15479762f3abda99",
+      "releaseTime": "2026-06-16T12:03:33+00:00",
+      "clientJarUrl": "https://piston-data.mojang.com/v1/objects/2dc72797acbc1b63fc16a11c4ac393605f453754/client.jar",
+      "clientJarSha1": "2dc72797acbc1b63fc16a11c4ac393605f453754",
+      "clientJarSize": 39193383,
+      "dataPackVersion": "107.1",
+      "enchantmentCount": 43,
+      "relevantFields": {
+        "aqua_affinity": {
+          "anvil_cost": 4,
+          "max_level": 1,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/head_armor",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "head"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 41,
+            "per_level_above_first": 0
+          }
+        },
+        "bane_of_arthropods": {
+          "anvil_cost": 2,
+          "max_level": 5,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/weapon",
+          "primary_items": "#minecraft:enchantable/melee_weapon",
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 8
+          }
+        },
+        "binding_curse": {
+          "anvil_cost": 8,
+          "max_level": 1,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/equippable",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 25,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "blast_protection": {
+          "anvil_cost": 4,
+          "max_level": 4,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/armor",
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 13,
+            "per_level_above_first": 8
+          }
+        },
+        "breach": {
+          "anvil_cost": 4,
+          "max_level": 4,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/mace",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        },
+        "channeling": {
+          "anvil_cost": 8,
+          "max_level": 1,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/trident",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 25,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "density": {
+          "anvil_cost": 2,
+          "max_level": 5,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/mace",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 8
+          }
+        },
+        "depth_strider": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/foot_armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/boots",
+          "slots": [
+            "feet"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 10
+          }
+        },
+        "efficiency": {
+          "anvil_cost": 1,
+          "max_level": 5,
+          "weight": 10,
+          "supported_items": "#minecraft:enchantable/mining",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 51,
+            "per_level_above_first": 10
+          }
+        },
+        "feather_falling": {
+          "anvil_cost": 2,
+          "max_level": 4,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/foot_armor",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 6
+          },
+          "max_cost": {
+            "base": 11,
+            "per_level_above_first": 6
+          }
+        },
+        "fire_aspect": {
+          "anvil_cost": 4,
+          "max_level": 2,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/fire_aspect",
+          "primary_items": "#minecraft:enchantable/melee_weapon",
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 20
+          },
+          "max_cost": {
+            "base": 60,
+            "per_level_above_first": 20
+          }
+        },
+        "fire_protection": {
+          "anvil_cost": 2,
+          "max_level": 4,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/armor",
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 18,
+            "per_level_above_first": 8
+          }
+        },
+        "flame": {
+          "anvil_cost": 4,
+          "max_level": 1,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/bow",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 20,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "fortune": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/mining_loot",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/mining",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        },
+        "frost_walker": {
+          "anvil_cost": 4,
+          "max_level": 2,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/foot_armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/boots",
+          "slots": [
+            "feet"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 10
+          }
+        },
+        "impaling": {
+          "anvil_cost": 4,
+          "max_level": 5,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/trident",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 21,
+            "per_level_above_first": 8
+          }
+        },
+        "infinity": {
+          "anvil_cost": 8,
+          "max_level": 1,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/bow",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/bow",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 20,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "knockback": {
+          "anvil_cost": 2,
+          "max_level": 2,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/melee_weapon",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 20
+          },
+          "max_cost": {
+            "base": 55,
+            "per_level_above_first": 20
+          }
+        },
+        "looting": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/melee_weapon",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        },
+        "loyalty": {
+          "anvil_cost": 2,
+          "max_level": 3,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/trident",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 12,
+            "per_level_above_first": 7
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "luck_of_the_sea": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/fishing",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        },
+        "lunge": {
+          "anvil_cost": 2,
+          "max_level": 3,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/lunge",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "hand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 8
+          }
+        },
+        "lure": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/fishing",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        },
+        "mending": {
+          "anvil_cost": 4,
+          "max_level": 1,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/durability",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "any"
+          ],
+          "min_cost": {
+            "base": 25,
+            "per_level_above_first": 25
+          },
+          "max_cost": {
+            "base": 75,
+            "per_level_above_first": 25
+          }
+        },
+        "multishot": {
+          "anvil_cost": 4,
+          "max_level": 1,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/crossbow",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/crossbow",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 20,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "piercing": {
+          "anvil_cost": 1,
+          "max_level": 4,
+          "weight": 10,
+          "supported_items": "#minecraft:enchantable/crossbow",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/crossbow",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "power": {
+          "anvil_cost": 1,
+          "max_level": 5,
+          "weight": 10,
+          "supported_items": "#minecraft:enchantable/bow",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 16,
+            "per_level_above_first": 10
+          }
+        },
+        "projectile_protection": {
+          "anvil_cost": 2,
+          "max_level": 4,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/armor",
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 3,
+            "per_level_above_first": 6
+          },
+          "max_cost": {
+            "base": 9,
+            "per_level_above_first": 6
+          }
+        },
+        "protection": {
+          "anvil_cost": 1,
+          "max_level": 4,
+          "weight": 10,
+          "supported_items": "#minecraft:enchantable/armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/armor",
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 11
+          },
+          "max_cost": {
+            "base": 12,
+            "per_level_above_first": 11
+          }
+        },
+        "punch": {
+          "anvil_cost": 4,
+          "max_level": 2,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/bow",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 12,
+            "per_level_above_first": 20
+          },
+          "max_cost": {
+            "base": 37,
+            "per_level_above_first": 20
+          }
+        },
+        "quick_charge": {
+          "anvil_cost": 2,
+          "max_level": 3,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/crossbow",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand",
+            "offhand"
+          ],
+          "min_cost": {
+            "base": 12,
+            "per_level_above_first": 20
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "respiration": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/head_armor",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "head"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 40,
+            "per_level_above_first": 10
+          }
+        },
+        "riptide": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/trident",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/riptide",
+          "slots": [
+            "hand"
+          ],
+          "min_cost": {
+            "base": 17,
+            "per_level_above_first": 7
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "sharpness": {
+          "anvil_cost": 1,
+          "max_level": 5,
+          "weight": 10,
+          "supported_items": "#minecraft:enchantable/sharp_weapon",
+          "primary_items": "#minecraft:enchantable/melee_weapon",
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 11
+          },
+          "max_cost": {
+            "base": 21,
+            "per_level_above_first": 11
+          }
+        },
+        "silk_touch": {
+          "anvil_cost": 8,
+          "max_level": 1,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/mining_loot",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/mining",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 0
+          }
+        },
+        "smite": {
+          "anvil_cost": 2,
+          "max_level": 5,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/weapon",
+          "primary_items": "#minecraft:enchantable/melee_weapon",
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 8
+          }
+        },
+        "soul_speed": {
+          "anvil_cost": 8,
+          "max_level": 3,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/foot_armor",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "feet"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 10
+          }
+        },
+        "sweeping_edge": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/sweeping",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 20,
+            "per_level_above_first": 9
+          }
+        },
+        "swift_sneak": {
+          "anvil_cost": 8,
+          "max_level": 3,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/leg_armor",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "legs"
+          ],
+          "min_cost": {
+            "base": 25,
+            "per_level_above_first": 25
+          },
+          "max_cost": {
+            "base": 75,
+            "per_level_above_first": 25
+          }
+        },
+        "thorns": {
+          "anvil_cost": 8,
+          "max_level": 3,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/armor",
+          "primary_items": "#minecraft:enchantable/chest_armor",
+          "exclusive_set": null,
+          "slots": [
+            "any"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 20
+          },
+          "max_cost": {
+            "base": 60,
+            "per_level_above_first": 20
+          }
+        },
+        "unbreaking": {
+          "anvil_cost": 2,
+          "max_level": 3,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/durability",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "any"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 55,
+            "per_level_above_first": 8
+          }
+        },
+        "vanishing_curse": {
+          "anvil_cost": 8,
+          "max_level": 1,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/vanishing",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "any"
+          ],
+          "min_cost": {
+            "base": 25,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "wind_burst": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/mace",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        }
+      },
+      "enchantmentJsonSha256": {
+        "aqua_affinity": "7891558814f8eeda757dad2d8e808e5adca1c76dbb8855438277338acf64d14f",
+        "bane_of_arthropods": "3efc073a73fd953a4c5b4dc1079b17d4a92375fbb6d0138e806cb29c59a8c0d8",
+        "binding_curse": "2ff984b904c26c703587bf45d292b7a2ce023c31ce5866bc42e5e761d1e895fb",
+        "blast_protection": "476b06d6f27a1a221f93e1c6c21137a04875f84dbc6c736eaea0bc1b5753f7ea",
+        "breach": "c544d3d3c784e15ae35cac1a13e49ebea2116530687afc8b160f0d940efabe79",
+        "channeling": "8c3601cd73dab4bf02575aa73045311e7bf8555a0881203173e0aa8cbc370256",
+        "density": "25978206e9711302ab22fe605b24d84edb99ad253bac53e4bdc39005c92efb61",
+        "depth_strider": "a19a75083ed4229e1890333b5bfb71639e81c2fda5dbe80aee43251f05d5a934",
+        "efficiency": "b585e8dd85f798559a5249bb044a497dbc1c47895c35de033d1b4e8c3b443a7f",
+        "feather_falling": "1efe718f829ad197513275a307cc4b183b0748c471cfd6607989c713e1b79d9a",
+        "fire_aspect": "82329917c0aaf045540cab97a7ffb03f8cf060b27298281b5a7736c8a1cf2d1e",
+        "fire_protection": "099abc97ee0d9af987a682ed8487d4ad7461592e68d62618bba77624e2b554c3",
+        "flame": "338003454b39a365100cf1e8962917dd62659185ecc7d8655743ab287223e40b",
+        "fortune": "0ab69b0bfcd4a66ea99c3c467d1150cf921df7ad8098f9067682a209bb5509fc",
+        "frost_walker": "c2c470492b0ad4b55af872526aa8223914f9e97f573aa7632c0575c01a5af78b",
+        "impaling": "7320240da1893d068b395cddda1dc525c9b593d339ecb50ca2ae22fe9c557dc8",
+        "infinity": "d9d5a277e8372b2ab6b959d8a8a7cb9d2cd1b1e66596226f838232a108c78154",
+        "knockback": "7892a8396728dac97b7b2601d7c88a2c657ffcd7dca171334ef48e2f75b2a746",
+        "looting": "998e3bcae1c7e5f6744ee3a3488589e90a988816e3f114be4271bc9921382d8b",
+        "loyalty": "41314bdf2b900245e76754344cbcf7ca378a21e75680eff267171115ed1f09fe",
+        "luck_of_the_sea": "6234d00b2f67b1ce8b0aed8326ed2a1df5ec658aa3238b8d54834e75bc56fa73",
+        "lunge": "763e8339607b0119e7bf43ccc71c8ea012fd0bdf444dac12734e0fda70f49c25",
+        "lure": "bd79052bf9bc94073cc6d0669bb6971bc9047d6760d4249727a2f5e0d405b8db",
+        "mending": "68a6f0c5a989b52d9bc4d82fc687a4714ea5d945204c2c961317282471120726",
+        "multishot": "b675e37e5032539a32bf8a2982c8369f649437e6cd742083066574b9547f9849",
+        "piercing": "0fd43734db941bdc6bf2ca8beea7c2d3c3878918426da5dcc58fd9bb9acafb0a",
+        "power": "f591e36336ba2a77d12f6999ce1234a38b7d9a160fcff94e4487d75e8b84236e",
+        "projectile_protection": "f0f20d2e3711d405a4794b33d37a846f8788813ebf7c832ab52bf79620f71b90",
+        "protection": "5f9d6280dfca32334d21c2d95343080f82ead923bb0cd4ac46f30ac1d498fcb0",
+        "punch": "dd772b67da2341953e487b2751aa4881f90d9382463a7478838cccde1d352d47",
+        "quick_charge": "7800b30845ead5e058022ae38587ca90ca7c59cd8051fe946e700f253b488be3",
+        "respiration": "7110ed45b0aa50f6b45c5488ce66008634628a42f1cda54c43615628024c830d",
+        "riptide": "9d1bb93c765a78dcd0c31cb82e9b8d167919fae3d57dcd96b420e9e55e1fc08a",
+        "sharpness": "3207d40f8205a97deffcd7cb95c60d8fae2e10fb4321e882a5df8ba6a8d97ef4",
+        "silk_touch": "e539a002ab7ddccfc62421e54cc49a9274055b3df6eb94e1eb224a2dfb0e487c",
+        "smite": "fc96ad54567e3f32b770e359c13e6f34ff8f366ab619f37a63b8c44ae39086d5",
+        "soul_speed": "4b803b9defb5c1b442e872929e8d07d6f18d49ad23da5a56b5b0c3cf3bfa770e",
+        "sweeping_edge": "77fcf58fddeb7df6185b06abaf6b7f3d972165a1d4724080f812f41f2dc659d3",
+        "swift_sneak": "b5417e7c4e8705c897751ae6d0ed377030216af39c788519aaf00be8d3865956",
+        "thorns": "ada95d949dc7870f0af699eef7991226104c0c0bca443fcf6b8f4e6ca6455393",
+        "unbreaking": "dc9d0674cbf7945eea245788a5e6c18401be89ff9ab985296f50f55f067d2e69",
+        "vanishing_curse": "0cf95bbaa382b11f70065955c9160b38f86f3429382f8ef8ffd81e2bb93f948c",
+        "wind_burst": "9c3e0ec814cd854cba81055a7dba7d52f36ff227aa84576eee88e587e694d286"
+      },
+      "itemTagRoots": [
+        "#minecraft:enchantable/armor",
+        "#minecraft:enchantable/bow",
+        "#minecraft:enchantable/chest_armor",
+        "#minecraft:enchantable/crossbow",
+        "#minecraft:enchantable/durability",
+        "#minecraft:enchantable/equippable",
+        "#minecraft:enchantable/fire_aspect",
+        "#minecraft:enchantable/fishing",
+        "#minecraft:enchantable/foot_armor",
+        "#minecraft:enchantable/head_armor",
+        "#minecraft:enchantable/leg_armor",
+        "#minecraft:enchantable/lunge",
+        "#minecraft:enchantable/mace",
+        "#minecraft:enchantable/melee_weapon",
+        "#minecraft:enchantable/mining",
+        "#minecraft:enchantable/mining_loot",
+        "#minecraft:enchantable/sharp_weapon",
+        "#minecraft:enchantable/sweeping",
+        "#minecraft:enchantable/trident",
+        "#minecraft:enchantable/vanishing",
+        "#minecraft:enchantable/weapon"
+      ],
+      "itemTags": {
+        "minecraft:axes": {
+          "path": "data/minecraft/tags/item/axes.json",
+          "sha256": "4dc13f17ecde45525b8eb37f208173d0fe1b17f6bbe4411a0d6f6573b226b807",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "fd5d1ba6ac7a49193436e7f54ebb7e72f9bbd6385b0bfd751b3afc98a10f4c32"
+        },
+        "minecraft:chest_armor": {
+          "path": "data/minecraft/tags/item/chest_armor.json",
+          "sha256": "1f881b3d670b98bb3bc3ce7a7260abdbd2bbda85986f75686b70940d106e6341",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "dbe55370444b8a88d2157bfa0fdc05b8dd897d0ffec529670c5af62e2577bbe9"
+        },
+        "minecraft:enchantable/armor": {
+          "path": "data/minecraft/tags/item/enchantable/armor.json",
+          "sha256": "9c90eb2c840b66d6abff0a17ff6dd9b4e455e193dbd31f5cc1d5c10ee829fd1f",
+          "references": [
+            "#minecraft:enchantable/chest_armor",
+            "#minecraft:enchantable/foot_armor",
+            "#minecraft:enchantable/head_armor",
+            "#minecraft:enchantable/leg_armor"
+          ],
+          "resolvedCount": 29,
+          "resolvedSha256": "c1484ba4d0af87943507ebe496284f22344288797f7805907b9a776f1b57810c"
+        },
+        "minecraft:enchantable/bow": {
+          "path": "data/minecraft/tags/item/enchantable/bow.json",
+          "sha256": "28abfba45e3d4df0a42599be07bf20baf20bb1ed939767dfb90069c32e21cbde",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "029721597cba5fd3df4ba0a70d7d5aad1c9808fbb8e06ef121c8d8d9dc51adee"
+        },
+        "minecraft:enchantable/chest_armor": {
+          "path": "data/minecraft/tags/item/enchantable/chest_armor.json",
+          "sha256": "cd6d9feabaf81aff9f9aa03daa167a6983a02a33b6d0a4f9248df473bd0607ac",
+          "references": [
+            "#minecraft:chest_armor"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "dbe55370444b8a88d2157bfa0fdc05b8dd897d0ffec529670c5af62e2577bbe9"
+        },
+        "minecraft:enchantable/crossbow": {
+          "path": "data/minecraft/tags/item/enchantable/crossbow.json",
+          "sha256": "fcedcf93c400d817260ab32259f9473880db9c2286d97bb8c0aed777c340b556",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "b564d2b4a39ba8955ee840c92e486e664a58d5411d17af9b0e65804277912114"
+        },
+        "minecraft:enchantable/durability": {
+          "path": "data/minecraft/tags/item/enchantable/durability.json",
+          "sha256": "b50e4bfbc0805d39745e53de73d08ced0f41ca2a898f35a6a790d24db189d8e8",
+          "references": [
+            "#minecraft:axes",
+            "#minecraft:chest_armor",
+            "#minecraft:foot_armor",
+            "#minecraft:head_armor",
+            "#minecraft:hoes",
+            "#minecraft:leg_armor",
+            "#minecraft:pickaxes",
+            "#minecraft:shovels",
+            "#minecraft:spears",
+            "#minecraft:swords"
+          ],
+          "resolvedCount": 83,
+          "resolvedSha256": "2854d5c187c043e67b2339c1043bc60fb304cf60731a2267b52ac4b2db5e02fb"
+        },
+        "minecraft:enchantable/equippable": {
+          "path": "data/minecraft/tags/item/enchantable/equippable.json",
+          "sha256": "97050cc03bd933a642109b283fbcfa1885b31e5975cfbc0180604a917d57b9c8",
+          "references": [
+            "#minecraft:chest_armor",
+            "#minecraft:foot_armor",
+            "#minecraft:head_armor",
+            "#minecraft:leg_armor",
+            "#minecraft:skulls"
+          ],
+          "resolvedCount": 38,
+          "resolvedSha256": "cc15b35b997cb0535024f90b7b25619ca64c2566de55a22461775e8c96a6e931"
+        },
+        "minecraft:enchantable/fire_aspect": {
+          "path": "data/minecraft/tags/item/enchantable/fire_aspect.json",
+          "sha256": "c2f5d6246b3373580ed09d02cdc7f7cb936c4c67db693249985270ee1da30b64",
+          "references": [
+            "#minecraft:enchantable/melee_weapon"
+          ],
+          "resolvedCount": 15,
+          "resolvedSha256": "77b007ebd6fe191e8b184da1a6d601ba9afc50634baf6505aa44918ba127e4ad"
+        },
+        "minecraft:enchantable/fishing": {
+          "path": "data/minecraft/tags/item/enchantable/fishing.json",
+          "sha256": "445e21a24270f0a5cb7d4f4f540ec20729a97468043f21ba071dc4e55c4f81fa",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "2c4faf376007067afbe8650f64b5b5c87d593f103d2245157337da2193a9164e"
+        },
+        "minecraft:enchantable/foot_armor": {
+          "path": "data/minecraft/tags/item/enchantable/foot_armor.json",
+          "sha256": "849645e1ac79d7b11ad1c06dd370ab00ee05e237ae47634caf829446e1f98d45",
+          "references": [
+            "#minecraft:foot_armor"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "2f64baaee465d90bea419815723a1dcb88cdd6d8253cae16b1f4bce307e2bd61"
+        },
+        "minecraft:enchantable/head_armor": {
+          "path": "data/minecraft/tags/item/enchantable/head_armor.json",
+          "sha256": "bc2bbdd62819641bf89d7699db629bff502f382f6159ca06bc175486b1cd52ee",
+          "references": [
+            "#minecraft:head_armor"
+          ],
+          "resolvedCount": 8,
+          "resolvedSha256": "1b5ee7a394c9b272f8d2f88d9368ef5f104eb70086f277c3d1aab97f130e5ab5"
+        },
+        "minecraft:enchantable/leg_armor": {
+          "path": "data/minecraft/tags/item/enchantable/leg_armor.json",
+          "sha256": "eb588169cf0b0cf65673b607740792413be94efc19fa9c8ebc84f55626c0f468",
+          "references": [
+            "#minecraft:leg_armor"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "be956693da363e206b2f0901b8b2d70613940c7e67c10d9a688a1720d083f1e9"
+        },
+        "minecraft:enchantable/lunge": {
+          "path": "data/minecraft/tags/item/enchantable/lunge.json",
+          "sha256": "5eb9954a1916934292690bde39d8c3ce487f7e078d781add95bcdb654e2f112b",
+          "references": [
+            "#minecraft:spears"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "80605c73e833e3320dc616a6710fb0edeb0b0ee1ca9d0df1677502aa4732b30b"
+        },
+        "minecraft:enchantable/mace": {
+          "path": "data/minecraft/tags/item/enchantable/mace.json",
+          "sha256": "8678d6ef9b0cd32527d2b49f7e0230b26f18f5409de32bb9c4e7b603882f5306",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "7f8f02cb5b2b181ec59c3b6970f7c0029f8728efb46a51834b860a46723202ad"
+        },
+        "minecraft:enchantable/melee_weapon": {
+          "path": "data/minecraft/tags/item/enchantable/melee_weapon.json",
+          "sha256": "922d540f4a3e1e0dad0710ed3e47bc018020a88efc489fff16e1fd1e0b0a8a8b",
+          "references": [
+            "#minecraft:spears",
+            "#minecraft:swords"
+          ],
+          "resolvedCount": 14,
+          "resolvedSha256": "b1c2d7ab60fb6bdb87d82bba3d0e2503b38d9eeb9ad1df8e66809bf18693a9ca"
+        },
+        "minecraft:enchantable/mining": {
+          "path": "data/minecraft/tags/item/enchantable/mining.json",
+          "sha256": "25c10a21a66a70cf08ea593131fb6364dfee41c47866303deb6d1632ab88d619",
+          "references": [
+            "#minecraft:axes",
+            "#minecraft:hoes",
+            "#minecraft:pickaxes",
+            "#minecraft:shovels"
+          ],
+          "resolvedCount": 29,
+          "resolvedSha256": "965356fdb3bfdcddb16f134bfa14b59a8e2aba899d97c48b724176288b183391"
+        },
+        "minecraft:enchantable/mining_loot": {
+          "path": "data/minecraft/tags/item/enchantable/mining_loot.json",
+          "sha256": "b915f701b89d6f2addd95ed1d68bf7498ef18849a71c8e7d9d18ce8d5eb71e08",
+          "references": [
+            "#minecraft:axes",
+            "#minecraft:hoes",
+            "#minecraft:pickaxes",
+            "#minecraft:shovels"
+          ],
+          "resolvedCount": 28,
+          "resolvedSha256": "424cccaffd6d83788b8524a950653ccf36fe07329777892682ca6961f85b0fa4"
+        },
+        "minecraft:enchantable/sharp_weapon": {
+          "path": "data/minecraft/tags/item/enchantable/sharp_weapon.json",
+          "sha256": "7cb86f140d5fc25ced4a05a21624edc79a2c13c4ae531573597687205fdef82e",
+          "references": [
+            "#minecraft:axes",
+            "#minecraft:enchantable/melee_weapon"
+          ],
+          "resolvedCount": 21,
+          "resolvedSha256": "9587e4f219b3bbc9a0e0422171bf1787f5134a9f252d0fd45f8398cbdb97d4b5"
+        },
+        "minecraft:enchantable/sweeping": {
+          "path": "data/minecraft/tags/item/enchantable/sweeping.json",
+          "sha256": "18c94bdd9c37c13d9a1de6b4d52df2ae2d195e3a264fd0b7bdef016f9a2035a2",
+          "references": [
+            "#minecraft:swords"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "03c3006004cbcbe6aba07c8a6135a30c7f19ac7c0cf56eeb36a04c504c1679be"
+        },
+        "minecraft:enchantable/trident": {
+          "path": "data/minecraft/tags/item/enchantable/trident.json",
+          "sha256": "5cd0a665d2a509b7c56276975e35911e142c966766c03d16c00debc6fcdd8b0a",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "0aa6f393be81c294423a68a89d11235ccd60d6ffc8492c5ee99bbccb492eedce"
+        },
+        "minecraft:enchantable/vanishing": {
+          "path": "data/minecraft/tags/item/enchantable/vanishing.json",
+          "sha256": "c9c100920f875a4c6582ec3f3be6bb7ae376e1ae58b54095318691eca1a70b79",
+          "references": [
+            "#minecraft:enchantable/durability",
+            "#minecraft:skulls"
+          ],
+          "resolvedCount": 92,
+          "resolvedSha256": "bac09cb7deab7e0ab8b8fb244e31d8a5d19732fd4f99e606b77ca1f335eb6718"
+        },
+        "minecraft:enchantable/weapon": {
+          "path": "data/minecraft/tags/item/enchantable/weapon.json",
+          "sha256": "4bac4e231383da37b8d75594afe08f3a34e653240a57200549ca08f68298afc2",
+          "references": [
+            "#minecraft:enchantable/sharp_weapon"
+          ],
+          "resolvedCount": 22,
+          "resolvedSha256": "e220512c0c1a8e2554a06544b103f74e6932eba0232cf4abfed9ce745bff3af6"
+        },
+        "minecraft:foot_armor": {
+          "path": "data/minecraft/tags/item/foot_armor.json",
+          "sha256": "b03467c44390a46930150cb771a0a8b13c90c6896c1269142d2d21fb4ffaf43d",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "2f64baaee465d90bea419815723a1dcb88cdd6d8253cae16b1f4bce307e2bd61"
+        },
+        "minecraft:head_armor": {
+          "path": "data/minecraft/tags/item/head_armor.json",
+          "sha256": "c4829a39400d6d9afcb882baaccecb695de7231e69780ff1445ef5983c5947b1",
+          "references": [],
+          "resolvedCount": 8,
+          "resolvedSha256": "1b5ee7a394c9b272f8d2f88d9368ef5f104eb70086f277c3d1aab97f130e5ab5"
+        },
+        "minecraft:hoes": {
+          "path": "data/minecraft/tags/item/hoes.json",
+          "sha256": "ffb37ab6fdc123b30a2bb5439d30745f2e707e88e61cc7bcc0bb9d54c44f494d",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "7e793843649ae4b2e4df54da6a0d964e4d8466a7a0211c1e059de38af156d930"
+        },
+        "minecraft:leg_armor": {
+          "path": "data/minecraft/tags/item/leg_armor.json",
+          "sha256": "68c72808cc85a7583078a7703be484b6c1badf9d66de79f5bc63e2f89aa0e718",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "be956693da363e206b2f0901b8b2d70613940c7e67c10d9a688a1720d083f1e9"
+        },
+        "minecraft:pickaxes": {
+          "path": "data/minecraft/tags/item/pickaxes.json",
+          "sha256": "dca672e67abe32362238d717d8ef6a2f26b5314c7d5890356ae926848a502d74",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "c97c0d050f24fe067c87d6ed13e983a7f1ffba62545b211ca04ad3427d57ceac"
+        },
+        "minecraft:shovels": {
+          "path": "data/minecraft/tags/item/shovels.json",
+          "sha256": "d851867b34b2ef75b403db804d9263bc72f71007f774e990acc3b1b0fabb4698",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "caa55582dcb24e60432bad2dc14c0693042322b3d7d178d1e8496f9c481efa6d"
+        },
+        "minecraft:skulls": {
+          "path": "data/minecraft/tags/item/skulls.json",
+          "sha256": "9d95ce3eff65efe58e979dd82eb66fcbf224c8d583a28a12f6f9ed8499e2c987",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "728e92fc35c48d263d593ec32060ac0caabba285dda94725ff4dc97c3e8397e0"
+        },
+        "minecraft:spears": {
+          "path": "data/minecraft/tags/item/spears.json",
+          "sha256": "edd95be149dc35508f5675d5d9c2a3cd29de13fcac01904d1c73573b51bd2a2b",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "80605c73e833e3320dc616a6710fb0edeb0b0ee1ca9d0df1677502aa4732b30b"
+        },
+        "minecraft:swords": {
+          "path": "data/minecraft/tags/item/swords.json",
+          "sha256": "ceb7c2a02dc75559eff74dd6211137633adb99e6aaf9dea3760dc11532d963c4",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "03c3006004cbcbe6aba07c8a6135a30c7f19ac7c0cf56eeb36a04c504c1679be"
+        }
+      },
+      "enchantmentTags": {
+        "minecraft:curse": {
+          "path": "data/minecraft/tags/enchantment/curse.json",
+          "sha256": "a7ca4f2e2e7aea2e459dcda3ddf38d6cf10b0592fedc1a62bc91edf00c0c164f",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "8c3008e5c9e912ce0bec9c3e27de3736728cc27d04595a92c4881a9784ce9124"
+        },
+        "minecraft:double_trade_price": {
+          "path": "data/minecraft/tags/enchantment/double_trade_price.json",
+          "sha256": "52cb63aa8471644c2cd74a1927ecec8c76f8c6f845d6435d87394f5dfa8e08ee",
+          "references": [
+            "#minecraft:treasure"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "deec202e0d5f80e89e8516cb09d1b4b2ebbf59e16fcfb1074ce5f206b1ca16d0"
+        },
+        "minecraft:exclusive_set/armor": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/armor.json",
+          "sha256": "d5ab0729054d254ab474ffe31f2c065c09f642f01a6b17fc9a9b8a6bcbfdfd60",
+          "references": [],
+          "resolvedCount": 4,
+          "resolvedSha256": "11321674025b2abb91e8b5c3bcf25167bba80811174cacb755ef858f0d1d6fdc"
+        },
+        "minecraft:exclusive_set/boots": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/boots.json",
+          "sha256": "c83340128937b499d2e4becefbce42ca0134fbbf77d551ce3d1ca1adcfb5b5ef",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "0b5ac31d5b5c792f72419bf600695d16013c1f7e0eb304cfc269360117f1b2ba"
+        },
+        "minecraft:exclusive_set/bow": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/bow.json",
+          "sha256": "dd4bbd1cdb317f31e076a2fe7932aea98d0c97af5b8b1c4040e4d3d29d73f7e7",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "cf258df1a0998946110f932262fe5bb1e29348dbc27db2ab381c0a6b97089123"
+        },
+        "minecraft:exclusive_set/crossbow": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/crossbow.json",
+          "sha256": "e2b8d8b02f6e8304b36f4a83fc331e333da37920f77087b96dd50cae7cc5a1aa",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "137765bb74bd073420cf25575690846c35665e2c1b0448911293bb90e00b185f"
+        },
+        "minecraft:exclusive_set/damage": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/damage.json",
+          "sha256": "b8f49a77123e2647d19e1d238f756eed1b6b7409bf5bae96b4e60de5d26b3fc8",
+          "references": [],
+          "resolvedCount": 6,
+          "resolvedSha256": "8096adfb6427a2c2c9030d84ef7fa8050aee6116800d8bab071455384e760126"
+        },
+        "minecraft:exclusive_set/mining": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/mining.json",
+          "sha256": "56c3686f9efcecfe4b96eb18a4a0a226f6945cf3df212e69dcd11c55a95743f4",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "d5b21e457ddea2f8c64e4e5ed5d00c78f9ddd0ecd4a657f940e12a29e9f7cab5"
+        },
+        "minecraft:exclusive_set/riptide": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/riptide.json",
+          "sha256": "907bc30a1d7deb128dc8d423b4c887f252d05d9c64910f6f04b3b969b2d9f1dc",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "d67dbc6fe986aa728c2c2f1a1b08261822a8e601ba28aadba67e28aa1c55d850"
+        },
+        "minecraft:in_enchanting_table": {
+          "path": "data/minecraft/tags/enchantment/in_enchanting_table.json",
+          "sha256": "1a8538c54f0d04f70b0a9d6823cf8e710f5dd61cb3648d3d759c31289b163d31",
+          "references": [
+            "#minecraft:non_treasure"
+          ],
+          "resolvedCount": 36,
+          "resolvedSha256": "ca7b9733eebec6c5248e9dce5521f848f22b7f914124a69be9b22ebab2a4f3c0"
+        },
+        "minecraft:non_treasure": {
+          "path": "data/minecraft/tags/enchantment/non_treasure.json",
+          "sha256": "56f3f20abce93524d19f607914f9462e02689a8f725531317d6351da7901861e",
+          "references": [],
+          "resolvedCount": 36,
+          "resolvedSha256": "ca7b9733eebec6c5248e9dce5521f848f22b7f914124a69be9b22ebab2a4f3c0"
+        },
+        "minecraft:on_mob_spawn_equipment": {
+          "path": "data/minecraft/tags/enchantment/on_mob_spawn_equipment.json",
+          "sha256": "1a8538c54f0d04f70b0a9d6823cf8e710f5dd61cb3648d3d759c31289b163d31",
+          "references": [
+            "#minecraft:non_treasure"
+          ],
+          "resolvedCount": 36,
+          "resolvedSha256": "ca7b9733eebec6c5248e9dce5521f848f22b7f914124a69be9b22ebab2a4f3c0"
+        },
+        "minecraft:on_random_loot": {
+          "path": "data/minecraft/tags/enchantment/on_random_loot.json",
+          "sha256": "0392038331e3801d2bfb16097e063dbc2cba217f87f6e20ff8732708f9e361cc",
+          "references": [
+            "#minecraft:non_treasure"
+          ],
+          "resolvedCount": 40,
+          "resolvedSha256": "3b87dec8f4b1ab9f0d1d99227b52d78e45bf3150c303c5c58cd1e2417514e397"
+        },
+        "minecraft:on_traded_equipment": {
+          "path": "data/minecraft/tags/enchantment/on_traded_equipment.json",
+          "sha256": "1a8538c54f0d04f70b0a9d6823cf8e710f5dd61cb3648d3d759c31289b163d31",
+          "references": [
+            "#minecraft:non_treasure"
+          ],
+          "resolvedCount": 36,
+          "resolvedSha256": "ca7b9733eebec6c5248e9dce5521f848f22b7f914124a69be9b22ebab2a4f3c0"
+        },
+        "minecraft:prevents_bee_spawns_when_mining": {
+          "path": "data/minecraft/tags/enchantment/prevents_bee_spawns_when_mining.json",
+          "sha256": "deaf788cfa7724914b2a4083973a2c94044990f3e315a95bc0d609fe3a9c2dfe",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "d83c38a0f4fc0b2a7ddda411ebef45f00942f64bba4948b0e718160257f99bdd"
+        },
+        "minecraft:prevents_decorated_pot_shattering": {
+          "path": "data/minecraft/tags/enchantment/prevents_decorated_pot_shattering.json",
+          "sha256": "deaf788cfa7724914b2a4083973a2c94044990f3e315a95bc0d609fe3a9c2dfe",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "d83c38a0f4fc0b2a7ddda411ebef45f00942f64bba4948b0e718160257f99bdd"
+        },
+        "minecraft:prevents_ice_melting": {
+          "path": "data/minecraft/tags/enchantment/prevents_ice_melting.json",
+          "sha256": "deaf788cfa7724914b2a4083973a2c94044990f3e315a95bc0d609fe3a9c2dfe",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "d83c38a0f4fc0b2a7ddda411ebef45f00942f64bba4948b0e718160257f99bdd"
+        },
+        "minecraft:prevents_infested_spawns": {
+          "path": "data/minecraft/tags/enchantment/prevents_infested_spawns.json",
+          "sha256": "deaf788cfa7724914b2a4083973a2c94044990f3e315a95bc0d609fe3a9c2dfe",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "d83c38a0f4fc0b2a7ddda411ebef45f00942f64bba4948b0e718160257f99bdd"
+        },
+        "minecraft:smelts_loot": {
+          "path": "data/minecraft/tags/enchantment/smelts_loot.json",
+          "sha256": "7c3274f03f4ae2912358dbf6fd960bd2983190fcc97411675612a70799ebfdb2",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "9f102caf0e01a21f4705e83f6cbecdfed1d2b74cdbd8695c76648765fe681e3a"
+        },
+        "minecraft:tooltip_order": {
+          "path": "data/minecraft/tags/enchantment/tooltip_order.json",
+          "sha256": "c77a818e63417077e18c4a59d06bd51face662752c90a5ae39fb0b55b3e69256",
+          "references": [],
+          "resolvedCount": 43,
+          "resolvedSha256": "1ffb04da67d05c20c0a304b2356afa0746844407dc452960bdcec8a191eaf873"
+        },
+        "minecraft:tradeable": {
+          "path": "data/minecraft/tags/enchantment/tradeable.json",
+          "sha256": "0392038331e3801d2bfb16097e063dbc2cba217f87f6e20ff8732708f9e361cc",
+          "references": [
+            "#minecraft:non_treasure"
+          ],
+          "resolvedCount": 40,
+          "resolvedSha256": "3b87dec8f4b1ab9f0d1d99227b52d78e45bf3150c303c5c58cd1e2417514e397"
+        },
+        "minecraft:treasure": {
+          "path": "data/minecraft/tags/enchantment/treasure.json",
+          "sha256": "dae6c227669ddfced5591b80fa4f7863bff49507a1240390156804e7cc603a43",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "deec202e0d5f80e89e8516cb09d1b4b2ebbf59e16fcfb1074ce5f206b1ca16d0"
+        }
+      },
+      "catalogFacts": [
+        {
+          "id": "aqua_affinity",
+          "maxLevel": 1,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "helmet",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "bane_of_arthropods",
+          "maxLevel": 5,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": "#minecraft:enchantable/melee_weapon",
+          "supportedItemIds": [
+            "axe",
+            "mace",
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "binding_curse",
+          "maxLevel": 1,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots",
+            "carved_pumpkin",
+            "chestplate",
+            "elytra",
+            "head",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": true,
+          "curse": true,
+          "tradeable": true,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "blast_protection",
+          "maxLevel": 4,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots",
+            "chestplate",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [
+            "blast_protection",
+            "fire_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "incompatibleWith": [
+            "fire_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "breach",
+          "maxLevel": 4,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "mace"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "bane_of_arthropods",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "channeling",
+          "maxLevel": 1,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "trident"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [
+            "riptide"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "density",
+          "maxLevel": 5,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "mace"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "bane_of_arthropods",
+            "breach",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "depth_strider",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots"
+          ],
+          "exclusiveSet": [
+            "depth_strider",
+            "frost_walker"
+          ],
+          "incompatibleWith": [
+            "frost_walker"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "efficiency",
+          "maxLevel": 5,
+          "anvilCost": 1,
+          "bookCost": 1,
+          "weight": 10,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "hoe",
+            "pickaxe",
+            "shears",
+            "shovel"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "feather_falling",
+          "maxLevel": 4,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "fire_aspect",
+          "maxLevel": 2,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": "#minecraft:enchantable/melee_weapon",
+          "supportedItemIds": [
+            "mace",
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "fire_protection",
+          "maxLevel": 4,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots",
+            "chestplate",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [
+            "blast_protection",
+            "fire_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "incompatibleWith": [
+            "blast_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "flame",
+          "maxLevel": 1,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "bow"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "fortune",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "hoe",
+            "pickaxe",
+            "shovel"
+          ],
+          "exclusiveSet": [
+            "fortune",
+            "silk_touch"
+          ],
+          "incompatibleWith": [
+            "silk_touch"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "frost_walker",
+          "maxLevel": 2,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots"
+          ],
+          "exclusiveSet": [
+            "depth_strider",
+            "frost_walker"
+          ],
+          "incompatibleWith": [
+            "depth_strider"
+          ],
+          "treasure": true,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "impaling",
+          "maxLevel": 5,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "trident"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "sharpness",
+            "smite"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "infinity",
+          "maxLevel": 1,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "bow"
+          ],
+          "exclusiveSet": [
+            "infinity",
+            "mending"
+          ],
+          "incompatibleWith": [
+            "mending"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "knockback",
+          "maxLevel": 2,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "looting",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "loyalty",
+          "maxLevel": 3,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "trident"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [
+            "riptide"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "luck_of_the_sea",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "fishing_rod"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "lunge",
+          "maxLevel": 3,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "spear"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "lure",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "fishing_rod"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "mending",
+          "maxLevel": 1,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "boots",
+            "bow",
+            "brush",
+            "carrot_on_a_stick",
+            "chestplate",
+            "crossbow",
+            "elytra",
+            "fishing_rod",
+            "flint_and_steel",
+            "helmet",
+            "hoe",
+            "leggings",
+            "mace",
+            "pickaxe",
+            "shears",
+            "shield",
+            "shovel",
+            "spear",
+            "sword",
+            "trident",
+            "turtle_helmet",
+            "warped_fungus_on_a_stick"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [
+            "infinity"
+          ],
+          "treasure": true,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "multishot",
+          "maxLevel": 1,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "crossbow"
+          ],
+          "exclusiveSet": [
+            "multishot",
+            "piercing"
+          ],
+          "incompatibleWith": [
+            "piercing"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "piercing",
+          "maxLevel": 4,
+          "anvilCost": 1,
+          "bookCost": 1,
+          "weight": 10,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "crossbow"
+          ],
+          "exclusiveSet": [
+            "multishot",
+            "piercing"
+          ],
+          "incompatibleWith": [
+            "multishot"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "power",
+          "maxLevel": 5,
+          "anvilCost": 1,
+          "bookCost": 1,
+          "weight": 10,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "bow"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "projectile_protection",
+          "maxLevel": 4,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots",
+            "chestplate",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [
+            "blast_protection",
+            "fire_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "incompatibleWith": [
+            "blast_protection",
+            "fire_protection",
+            "protection"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "protection",
+          "maxLevel": 4,
+          "anvilCost": 1,
+          "bookCost": 1,
+          "weight": 10,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots",
+            "chestplate",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [
+            "blast_protection",
+            "fire_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "incompatibleWith": [
+            "blast_protection",
+            "fire_protection",
+            "projectile_protection"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "punch",
+          "maxLevel": 2,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "bow"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "quick_charge",
+          "maxLevel": 3,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "crossbow"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "respiration",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "helmet",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "riptide",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "trident"
+          ],
+          "exclusiveSet": [
+            "channeling",
+            "loyalty"
+          ],
+          "incompatibleWith": [
+            "channeling",
+            "loyalty"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "sharpness",
+          "maxLevel": 5,
+          "anvilCost": 1,
+          "bookCost": 1,
+          "weight": 10,
+          "primaryItemsRef": "#minecraft:enchantable/melee_weapon",
+          "supportedItemIds": [
+            "axe",
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "smite"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "silk_touch",
+          "maxLevel": 1,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "hoe",
+            "pickaxe",
+            "shovel"
+          ],
+          "exclusiveSet": [
+            "fortune",
+            "silk_touch"
+          ],
+          "incompatibleWith": [
+            "fortune"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "smite",
+          "maxLevel": 5,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": "#minecraft:enchantable/melee_weapon",
+          "supportedItemIds": [
+            "axe",
+            "mace",
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "soul_speed",
+          "maxLevel": 3,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": true,
+          "curse": false,
+          "tradeable": false,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "sweeping_edge",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "sword"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "swift_sneak",
+          "maxLevel": 3,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "leggings"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": true,
+          "curse": false,
+          "tradeable": false,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "thorns",
+          "maxLevel": 3,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": "#minecraft:enchantable/chest_armor",
+          "supportedItemIds": [
+            "boots",
+            "chestplate",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "unbreaking",
+          "maxLevel": 3,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "boots",
+            "bow",
+            "brush",
+            "carrot_on_a_stick",
+            "chestplate",
+            "crossbow",
+            "elytra",
+            "fishing_rod",
+            "flint_and_steel",
+            "helmet",
+            "hoe",
+            "leggings",
+            "mace",
+            "pickaxe",
+            "shears",
+            "shield",
+            "shovel",
+            "spear",
+            "sword",
+            "trident",
+            "turtle_helmet",
+            "warped_fungus_on_a_stick"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "vanishing_curse",
+          "maxLevel": 1,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "boots",
+            "bow",
+            "brush",
+            "carrot_on_a_stick",
+            "carved_pumpkin",
+            "chestplate",
+            "compass",
+            "crossbow",
+            "elytra",
+            "fishing_rod",
+            "flint_and_steel",
+            "head",
+            "helmet",
+            "hoe",
+            "leggings",
+            "mace",
+            "pickaxe",
+            "shears",
+            "shield",
+            "shovel",
+            "spear",
+            "sword",
+            "trident",
+            "turtle_helmet",
+            "warped_fungus_on_a_stick"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": true,
+          "curse": true,
+          "tradeable": true,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "wind_burst",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "mace"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": true,
+          "curse": false,
+          "tradeable": false,
+          "inEnchantingTable": false
+        }
+      ],
+      "anvilClassSha256": "105b7c4cc08c8653d578539687f1074bc20db33cb85c8886b4de81661b21d71e",
+      "hasPackedIceBricksRecipe": false,
+      "anvilJavapNormalizedSha256": "6e2babfa417c0f1763daa58b2b8e86478b6b158088eb41dca1eb7a5c9a74a7f1"
+    },
+    "26.3": {
+      "metadataUrl": "https://piston-meta.mojang.com/v1/packages/61fff1316bd50312624a858bbb5eb18fa45208ed/26.3.json",
+      "metadataSha1": "61fff1316bd50312624a858bbb5eb18fa45208ed",
+      "releaseTime": "2026-09-15T11:23:02+00:00",
+      "clientJarUrl": "https://piston-data.mojang.com/v1/objects/e877b6a07acd633fb3bb475002175cec036e7b87/client.jar",
+      "clientJarSha1": "e877b6a07acd633fb3bb475002175cec036e7b87",
+      "clientJarSize": 41483720,
+      "dataPackVersion": "121.0",
+      "enchantmentCount": 43,
+      "relevantFields": {
+        "aqua_affinity": {
+          "anvil_cost": 4,
+          "max_level": 1,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/head_armor",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "head"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 41,
+            "per_level_above_first": 0
+          }
+        },
+        "bane_of_arthropods": {
+          "anvil_cost": 2,
+          "max_level": 5,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/weapon",
+          "primary_items": "#minecraft:enchantable/melee_weapon",
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 8
+          }
+        },
+        "binding_curse": {
+          "anvil_cost": 8,
+          "max_level": 1,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/equippable",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 25,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "blast_protection": {
+          "anvil_cost": 4,
+          "max_level": 4,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/armor",
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 13,
+            "per_level_above_first": 8
+          }
+        },
+        "breach": {
+          "anvil_cost": 4,
+          "max_level": 4,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/mace",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        },
+        "channeling": {
+          "anvil_cost": 8,
+          "max_level": 1,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/trident",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 25,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "density": {
+          "anvil_cost": 2,
+          "max_level": 5,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/mace",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 8
+          }
+        },
+        "depth_strider": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/foot_armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/boots",
+          "slots": [
+            "feet"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 10
+          }
+        },
+        "efficiency": {
+          "anvil_cost": 1,
+          "max_level": 5,
+          "weight": 10,
+          "supported_items": "#minecraft:enchantable/mining",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 51,
+            "per_level_above_first": 10
+          }
+        },
+        "feather_falling": {
+          "anvil_cost": 2,
+          "max_level": 4,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/foot_armor",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 6
+          },
+          "max_cost": {
+            "base": 11,
+            "per_level_above_first": 6
+          }
+        },
+        "fire_aspect": {
+          "anvil_cost": 4,
+          "max_level": 2,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/fire_aspect",
+          "primary_items": "#minecraft:enchantable/melee_weapon",
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 20
+          },
+          "max_cost": {
+            "base": 60,
+            "per_level_above_first": 20
+          }
+        },
+        "fire_protection": {
+          "anvil_cost": 2,
+          "max_level": 4,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/armor",
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 18,
+            "per_level_above_first": 8
+          }
+        },
+        "flame": {
+          "anvil_cost": 4,
+          "max_level": 1,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/bow",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 20,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "fortune": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/mining_loot",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/mining",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        },
+        "frost_walker": {
+          "anvil_cost": 4,
+          "max_level": 2,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/foot_armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/boots",
+          "slots": [
+            "feet"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 10
+          }
+        },
+        "impaling": {
+          "anvil_cost": 4,
+          "max_level": 5,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/trident",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 21,
+            "per_level_above_first": 8
+          }
+        },
+        "infinity": {
+          "anvil_cost": 8,
+          "max_level": 1,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/bow",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/bow",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 20,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "knockback": {
+          "anvil_cost": 2,
+          "max_level": 2,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/melee_weapon",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 20
+          },
+          "max_cost": {
+            "base": 55,
+            "per_level_above_first": 20
+          }
+        },
+        "looting": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/melee_weapon",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        },
+        "loyalty": {
+          "anvil_cost": 2,
+          "max_level": 3,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/trident",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 12,
+            "per_level_above_first": 7
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "luck_of_the_sea": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/fishing",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        },
+        "lunge": {
+          "anvil_cost": 2,
+          "max_level": 3,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/lunge",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "hand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 8
+          }
+        },
+        "lure": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/fishing",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        },
+        "mending": {
+          "anvil_cost": 4,
+          "max_level": 1,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/durability",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "any"
+          ],
+          "min_cost": {
+            "base": 25,
+            "per_level_above_first": 25
+          },
+          "max_cost": {
+            "base": 75,
+            "per_level_above_first": 25
+          }
+        },
+        "multishot": {
+          "anvil_cost": 4,
+          "max_level": 1,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/crossbow",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/crossbow",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 20,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "piercing": {
+          "anvil_cost": 1,
+          "max_level": 4,
+          "weight": 10,
+          "supported_items": "#minecraft:enchantable/crossbow",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/crossbow",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "power": {
+          "anvil_cost": 1,
+          "max_level": 5,
+          "weight": 10,
+          "supported_items": "#minecraft:enchantable/bow",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 16,
+            "per_level_above_first": 10
+          }
+        },
+        "projectile_protection": {
+          "anvil_cost": 2,
+          "max_level": 4,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/armor",
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 3,
+            "per_level_above_first": 6
+          },
+          "max_cost": {
+            "base": 9,
+            "per_level_above_first": 6
+          }
+        },
+        "protection": {
+          "anvil_cost": 1,
+          "max_level": 4,
+          "weight": 10,
+          "supported_items": "#minecraft:enchantable/armor",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/armor",
+          "slots": [
+            "armor"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 11
+          },
+          "max_cost": {
+            "base": 12,
+            "per_level_above_first": 11
+          }
+        },
+        "punch": {
+          "anvil_cost": 4,
+          "max_level": 2,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/bow",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 12,
+            "per_level_above_first": 20
+          },
+          "max_cost": {
+            "base": 37,
+            "per_level_above_first": 20
+          }
+        },
+        "quick_charge": {
+          "anvil_cost": 2,
+          "max_level": 3,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/crossbow",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand",
+            "offhand"
+          ],
+          "min_cost": {
+            "base": 12,
+            "per_level_above_first": 20
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "respiration": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/head_armor",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "head"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 40,
+            "per_level_above_first": 10
+          }
+        },
+        "riptide": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/trident",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/riptide",
+          "slots": [
+            "hand"
+          ],
+          "min_cost": {
+            "base": 17,
+            "per_level_above_first": 7
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "sharpness": {
+          "anvil_cost": 1,
+          "max_level": 5,
+          "weight": 10,
+          "supported_items": "#minecraft:enchantable/sharp_weapon",
+          "primary_items": "#minecraft:enchantable/melee_weapon",
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 1,
+            "per_level_above_first": 11
+          },
+          "max_cost": {
+            "base": 21,
+            "per_level_above_first": 11
+          }
+        },
+        "silk_touch": {
+          "anvil_cost": 8,
+          "max_level": 1,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/mining_loot",
+          "primary_items": null,
+          "exclusive_set": "#minecraft:exclusive_set/mining",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 0
+          }
+        },
+        "smite": {
+          "anvil_cost": 2,
+          "max_level": 5,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/weapon",
+          "primary_items": "#minecraft:enchantable/melee_weapon",
+          "exclusive_set": "#minecraft:exclusive_set/damage",
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 8
+          }
+        },
+        "soul_speed": {
+          "anvil_cost": 8,
+          "max_level": 3,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/foot_armor",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "feet"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 10
+          },
+          "max_cost": {
+            "base": 25,
+            "per_level_above_first": 10
+          }
+        },
+        "sweeping_edge": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/sweeping",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 20,
+            "per_level_above_first": 9
+          }
+        },
+        "swift_sneak": {
+          "anvil_cost": 8,
+          "max_level": 3,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/leg_armor",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "legs"
+          ],
+          "min_cost": {
+            "base": 25,
+            "per_level_above_first": 25
+          },
+          "max_cost": {
+            "base": 75,
+            "per_level_above_first": 25
+          }
+        },
+        "thorns": {
+          "anvil_cost": 8,
+          "max_level": 3,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/armor",
+          "primary_items": "#minecraft:enchantable/chest_armor",
+          "exclusive_set": null,
+          "slots": [
+            "any"
+          ],
+          "min_cost": {
+            "base": 10,
+            "per_level_above_first": 20
+          },
+          "max_cost": {
+            "base": 60,
+            "per_level_above_first": 20
+          }
+        },
+        "unbreaking": {
+          "anvil_cost": 2,
+          "max_level": 3,
+          "weight": 5,
+          "supported_items": "#minecraft:enchantable/durability",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "any"
+          ],
+          "min_cost": {
+            "base": 5,
+            "per_level_above_first": 8
+          },
+          "max_cost": {
+            "base": 55,
+            "per_level_above_first": 8
+          }
+        },
+        "vanishing_curse": {
+          "anvil_cost": 8,
+          "max_level": 1,
+          "weight": 1,
+          "supported_items": "#minecraft:enchantable/vanishing",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "any"
+          ],
+          "min_cost": {
+            "base": 25,
+            "per_level_above_first": 0
+          },
+          "max_cost": {
+            "base": 50,
+            "per_level_above_first": 0
+          }
+        },
+        "wind_burst": {
+          "anvil_cost": 4,
+          "max_level": 3,
+          "weight": 2,
+          "supported_items": "#minecraft:enchantable/mace",
+          "primary_items": null,
+          "exclusive_set": null,
+          "slots": [
+            "mainhand"
+          ],
+          "min_cost": {
+            "base": 15,
+            "per_level_above_first": 9
+          },
+          "max_cost": {
+            "base": 65,
+            "per_level_above_first": 9
+          }
+        }
+      },
+      "enchantmentJsonSha256": {
+        "aqua_affinity": "7891558814f8eeda757dad2d8e808e5adca1c76dbb8855438277338acf64d14f",
+        "bane_of_arthropods": "e6a299b58556ebfba7a1ba02efa34aada8754c2f901e91ed58cdc2fa9a61da94",
+        "binding_curse": "2ff984b904c26c703587bf45d292b7a2ce023c31ce5866bc42e5e761d1e895fb",
+        "blast_protection": "b0595f6a5d71afc87b518e9face79b88208ef25eb302d50f8cb106d611da6368",
+        "breach": "c544d3d3c784e15ae35cac1a13e49ebea2116530687afc8b160f0d940efabe79",
+        "channeling": "4d844929b0424aed215bb6eb2ec2b24375b8cc672488594d48af520a3ca79946",
+        "density": "25978206e9711302ab22fe605b24d84edb99ad253bac53e4bdc39005c92efb61",
+        "depth_strider": "a19a75083ed4229e1890333b5bfb71639e81c2fda5dbe80aee43251f05d5a934",
+        "efficiency": "b585e8dd85f798559a5249bb044a497dbc1c47895c35de033d1b4e8c3b443a7f",
+        "feather_falling": "915bcb7e5ad8f2c72753310f38f02cb4f72644e836b35510b7bbf58ecb85ca47",
+        "fire_aspect": "f7d4b818839114011ef01066019a9939105e1b91192c0d3f568a3eec1ce647d6",
+        "fire_protection": "fd79017ec704b38a7adaa7d471b0c691b5ccb2a109d064485d9f3736075b6dad",
+        "flame": "338003454b39a365100cf1e8962917dd62659185ecc7d8655743ab287223e40b",
+        "fortune": "0ab69b0bfcd4a66ea99c3c467d1150cf921df7ad8098f9067682a209bb5509fc",
+        "frost_walker": "8c05b9c88eb4cd59f280f938180849e1721f0ddc86c46ab9d3e24b15b95e933f",
+        "impaling": "66d071adf22a838939a77793f40ae02d40f5db78812ec0f61bd548b07a48b661",
+        "infinity": "2106ea75ffe0e05ce75dfe559b8c0319967d172da93b6010010aa20e10e09327",
+        "knockback": "7892a8396728dac97b7b2601d7c88a2c657ffcd7dca171334ef48e2f75b2a746",
+        "looting": "525f5b75311d7eb085a16087e8d067addf8775d812a9e79ee41ccb8a9c6d8d4f",
+        "loyalty": "41314bdf2b900245e76754344cbcf7ca378a21e75680eff267171115ed1f09fe",
+        "luck_of_the_sea": "6234d00b2f67b1ce8b0aed8326ed2a1df5ec658aa3238b8d54834e75bc56fa73",
+        "lunge": "3475cf070649eb4e12d65907cf9fd38f154dff5c4c5c4cf63886845353eb9376",
+        "lure": "bd79052bf9bc94073cc6d0669bb6971bc9047d6760d4249727a2f5e0d405b8db",
+        "mending": "68a6f0c5a989b52d9bc4d82fc687a4714ea5d945204c2c961317282471120726",
+        "multishot": "b675e37e5032539a32bf8a2982c8369f649437e6cd742083066574b9547f9849",
+        "piercing": "0fd43734db941bdc6bf2ca8beea7c2d3c3878918426da5dcc58fd9bb9acafb0a",
+        "power": "a7bdf90d5b1d2c72957199c647a9eab65edfa8c8562c31642611189cbfa2a58c",
+        "projectile_protection": "21227e5ad0bd766ec810b5b38f779639c765618b8eb63d0124bf7b479574e352",
+        "protection": "0820faec0698772215acd50c4603edc81c57cfaa36ae629c70dda678a612893d",
+        "punch": "f2eb5a5f0a66cc423fa3b57111575e56d9dbd6ba7da5e2582f019a3317fdc3b9",
+        "quick_charge": "7800b30845ead5e058022ae38587ca90ca7c59cd8051fe946e700f253b488be3",
+        "respiration": "7110ed45b0aa50f6b45c5488ce66008634628a42f1cda54c43615628024c830d",
+        "riptide": "9d1bb93c765a78dcd0c31cb82e9b8d167919fae3d57dcd96b420e9e55e1fc08a",
+        "sharpness": "3207d40f8205a97deffcd7cb95c60d8fae2e10fb4321e882a5df8ba6a8d97ef4",
+        "silk_touch": "e539a002ab7ddccfc62421e54cc49a9274055b3df6eb94e1eb224a2dfb0e487c",
+        "smite": "f1c198f5d6d606c9bf02e1e74c8f2747455f3365da481eaa466adc8c123c0820",
+        "soul_speed": "ca27c443e90581a3c70b95c55c438712ec93225b6b5abb02074f710aa5826fb2",
+        "sweeping_edge": "77fcf58fddeb7df6185b06abaf6b7f3d972165a1d4724080f812f41f2dc659d3",
+        "swift_sneak": "b5417e7c4e8705c897751ae6d0ed377030216af39c788519aaf00be8d3865956",
+        "thorns": "613172de08aedda14cbf22cd19f8801e5eae4bc4552c778e10dde5aee965de22",
+        "unbreaking": "4b51a65fa420d7b55507dae76b49e76b8c4cfa89e92420c1e0e35f7e92ce366d",
+        "vanishing_curse": "0cf95bbaa382b11f70065955c9160b38f86f3429382f8ef8ffd81e2bb93f948c",
+        "wind_burst": "8fed7297b62afcc916d9a3b8a246e20142a7ef165c369a101ea5e9cf3b7bf4d9"
+      },
+      "itemTagRoots": [
+        "#minecraft:enchantable/armor",
+        "#minecraft:enchantable/bow",
+        "#minecraft:enchantable/chest_armor",
+        "#minecraft:enchantable/crossbow",
+        "#minecraft:enchantable/durability",
+        "#minecraft:enchantable/equippable",
+        "#minecraft:enchantable/fire_aspect",
+        "#minecraft:enchantable/fishing",
+        "#minecraft:enchantable/foot_armor",
+        "#minecraft:enchantable/head_armor",
+        "#minecraft:enchantable/leg_armor",
+        "#minecraft:enchantable/lunge",
+        "#minecraft:enchantable/mace",
+        "#minecraft:enchantable/melee_weapon",
+        "#minecraft:enchantable/mining",
+        "#minecraft:enchantable/mining_loot",
+        "#minecraft:enchantable/sharp_weapon",
+        "#minecraft:enchantable/sweeping",
+        "#minecraft:enchantable/trident",
+        "#minecraft:enchantable/vanishing",
+        "#minecraft:enchantable/weapon"
+      ],
+      "itemTags": {
+        "minecraft:axes": {
+          "path": "data/minecraft/tags/item/axes.json",
+          "sha256": "4dc13f17ecde45525b8eb37f208173d0fe1b17f6bbe4411a0d6f6573b226b807",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "fd5d1ba6ac7a49193436e7f54ebb7e72f9bbd6385b0bfd751b3afc98a10f4c32"
+        },
+        "minecraft:chest_armor": {
+          "path": "data/minecraft/tags/item/chest_armor.json",
+          "sha256": "1f881b3d670b98bb3bc3ce7a7260abdbd2bbda85986f75686b70940d106e6341",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "dbe55370444b8a88d2157bfa0fdc05b8dd897d0ffec529670c5af62e2577bbe9"
+        },
+        "minecraft:enchantable/armor": {
+          "path": "data/minecraft/tags/item/enchantable/armor.json",
+          "sha256": "9c90eb2c840b66d6abff0a17ff6dd9b4e455e193dbd31f5cc1d5c10ee829fd1f",
+          "references": [
+            "#minecraft:enchantable/chest_armor",
+            "#minecraft:enchantable/foot_armor",
+            "#minecraft:enchantable/head_armor",
+            "#minecraft:enchantable/leg_armor"
+          ],
+          "resolvedCount": 29,
+          "resolvedSha256": "c1484ba4d0af87943507ebe496284f22344288797f7805907b9a776f1b57810c"
+        },
+        "minecraft:enchantable/bow": {
+          "path": "data/minecraft/tags/item/enchantable/bow.json",
+          "sha256": "28abfba45e3d4df0a42599be07bf20baf20bb1ed939767dfb90069c32e21cbde",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "029721597cba5fd3df4ba0a70d7d5aad1c9808fbb8e06ef121c8d8d9dc51adee"
+        },
+        "minecraft:enchantable/chest_armor": {
+          "path": "data/minecraft/tags/item/enchantable/chest_armor.json",
+          "sha256": "cd6d9feabaf81aff9f9aa03daa167a6983a02a33b6d0a4f9248df473bd0607ac",
+          "references": [
+            "#minecraft:chest_armor"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "dbe55370444b8a88d2157bfa0fdc05b8dd897d0ffec529670c5af62e2577bbe9"
+        },
+        "minecraft:enchantable/crossbow": {
+          "path": "data/minecraft/tags/item/enchantable/crossbow.json",
+          "sha256": "fcedcf93c400d817260ab32259f9473880db9c2286d97bb8c0aed777c340b556",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "b564d2b4a39ba8955ee840c92e486e664a58d5411d17af9b0e65804277912114"
+        },
+        "minecraft:enchantable/durability": {
+          "path": "data/minecraft/tags/item/enchantable/durability.json",
+          "sha256": "b50e4bfbc0805d39745e53de73d08ced0f41ca2a898f35a6a790d24db189d8e8",
+          "references": [
+            "#minecraft:axes",
+            "#minecraft:chest_armor",
+            "#minecraft:foot_armor",
+            "#minecraft:head_armor",
+            "#minecraft:hoes",
+            "#minecraft:leg_armor",
+            "#minecraft:pickaxes",
+            "#minecraft:shovels",
+            "#minecraft:spears",
+            "#minecraft:swords"
+          ],
+          "resolvedCount": 83,
+          "resolvedSha256": "2854d5c187c043e67b2339c1043bc60fb304cf60731a2267b52ac4b2db5e02fb"
+        },
+        "minecraft:enchantable/equippable": {
+          "path": "data/minecraft/tags/item/enchantable/equippable.json",
+          "sha256": "97050cc03bd933a642109b283fbcfa1885b31e5975cfbc0180604a917d57b9c8",
+          "references": [
+            "#minecraft:chest_armor",
+            "#minecraft:foot_armor",
+            "#minecraft:head_armor",
+            "#minecraft:leg_armor",
+            "#minecraft:skulls"
+          ],
+          "resolvedCount": 38,
+          "resolvedSha256": "cc15b35b997cb0535024f90b7b25619ca64c2566de55a22461775e8c96a6e931"
+        },
+        "minecraft:enchantable/fire_aspect": {
+          "path": "data/minecraft/tags/item/enchantable/fire_aspect.json",
+          "sha256": "c2f5d6246b3373580ed09d02cdc7f7cb936c4c67db693249985270ee1da30b64",
+          "references": [
+            "#minecraft:enchantable/melee_weapon"
+          ],
+          "resolvedCount": 15,
+          "resolvedSha256": "77b007ebd6fe191e8b184da1a6d601ba9afc50634baf6505aa44918ba127e4ad"
+        },
+        "minecraft:enchantable/fishing": {
+          "path": "data/minecraft/tags/item/enchantable/fishing.json",
+          "sha256": "445e21a24270f0a5cb7d4f4f540ec20729a97468043f21ba071dc4e55c4f81fa",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "2c4faf376007067afbe8650f64b5b5c87d593f103d2245157337da2193a9164e"
+        },
+        "minecraft:enchantable/foot_armor": {
+          "path": "data/minecraft/tags/item/enchantable/foot_armor.json",
+          "sha256": "849645e1ac79d7b11ad1c06dd370ab00ee05e237ae47634caf829446e1f98d45",
+          "references": [
+            "#minecraft:foot_armor"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "2f64baaee465d90bea419815723a1dcb88cdd6d8253cae16b1f4bce307e2bd61"
+        },
+        "minecraft:enchantable/head_armor": {
+          "path": "data/minecraft/tags/item/enchantable/head_armor.json",
+          "sha256": "bc2bbdd62819641bf89d7699db629bff502f382f6159ca06bc175486b1cd52ee",
+          "references": [
+            "#minecraft:head_armor"
+          ],
+          "resolvedCount": 8,
+          "resolvedSha256": "1b5ee7a394c9b272f8d2f88d9368ef5f104eb70086f277c3d1aab97f130e5ab5"
+        },
+        "minecraft:enchantable/leg_armor": {
+          "path": "data/minecraft/tags/item/enchantable/leg_armor.json",
+          "sha256": "eb588169cf0b0cf65673b607740792413be94efc19fa9c8ebc84f55626c0f468",
+          "references": [
+            "#minecraft:leg_armor"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "be956693da363e206b2f0901b8b2d70613940c7e67c10d9a688a1720d083f1e9"
+        },
+        "minecraft:enchantable/lunge": {
+          "path": "data/minecraft/tags/item/enchantable/lunge.json",
+          "sha256": "5eb9954a1916934292690bde39d8c3ce487f7e078d781add95bcdb654e2f112b",
+          "references": [
+            "#minecraft:spears"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "80605c73e833e3320dc616a6710fb0edeb0b0ee1ca9d0df1677502aa4732b30b"
+        },
+        "minecraft:enchantable/mace": {
+          "path": "data/minecraft/tags/item/enchantable/mace.json",
+          "sha256": "8678d6ef9b0cd32527d2b49f7e0230b26f18f5409de32bb9c4e7b603882f5306",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "7f8f02cb5b2b181ec59c3b6970f7c0029f8728efb46a51834b860a46723202ad"
+        },
+        "minecraft:enchantable/melee_weapon": {
+          "path": "data/minecraft/tags/item/enchantable/melee_weapon.json",
+          "sha256": "922d540f4a3e1e0dad0710ed3e47bc018020a88efc489fff16e1fd1e0b0a8a8b",
+          "references": [
+            "#minecraft:spears",
+            "#minecraft:swords"
+          ],
+          "resolvedCount": 14,
+          "resolvedSha256": "b1c2d7ab60fb6bdb87d82bba3d0e2503b38d9eeb9ad1df8e66809bf18693a9ca"
+        },
+        "minecraft:enchantable/mining": {
+          "path": "data/minecraft/tags/item/enchantable/mining.json",
+          "sha256": "25c10a21a66a70cf08ea593131fb6364dfee41c47866303deb6d1632ab88d619",
+          "references": [
+            "#minecraft:axes",
+            "#minecraft:hoes",
+            "#minecraft:pickaxes",
+            "#minecraft:shovels"
+          ],
+          "resolvedCount": 29,
+          "resolvedSha256": "965356fdb3bfdcddb16f134bfa14b59a8e2aba899d97c48b724176288b183391"
+        },
+        "minecraft:enchantable/mining_loot": {
+          "path": "data/minecraft/tags/item/enchantable/mining_loot.json",
+          "sha256": "b915f701b89d6f2addd95ed1d68bf7498ef18849a71c8e7d9d18ce8d5eb71e08",
+          "references": [
+            "#minecraft:axes",
+            "#minecraft:hoes",
+            "#minecraft:pickaxes",
+            "#minecraft:shovels"
+          ],
+          "resolvedCount": 28,
+          "resolvedSha256": "424cccaffd6d83788b8524a950653ccf36fe07329777892682ca6961f85b0fa4"
+        },
+        "minecraft:enchantable/sharp_weapon": {
+          "path": "data/minecraft/tags/item/enchantable/sharp_weapon.json",
+          "sha256": "7cb86f140d5fc25ced4a05a21624edc79a2c13c4ae531573597687205fdef82e",
+          "references": [
+            "#minecraft:axes",
+            "#minecraft:enchantable/melee_weapon"
+          ],
+          "resolvedCount": 21,
+          "resolvedSha256": "9587e4f219b3bbc9a0e0422171bf1787f5134a9f252d0fd45f8398cbdb97d4b5"
+        },
+        "minecraft:enchantable/sweeping": {
+          "path": "data/minecraft/tags/item/enchantable/sweeping.json",
+          "sha256": "18c94bdd9c37c13d9a1de6b4d52df2ae2d195e3a264fd0b7bdef016f9a2035a2",
+          "references": [
+            "#minecraft:swords"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "03c3006004cbcbe6aba07c8a6135a30c7f19ac7c0cf56eeb36a04c504c1679be"
+        },
+        "minecraft:enchantable/trident": {
+          "path": "data/minecraft/tags/item/enchantable/trident.json",
+          "sha256": "5cd0a665d2a509b7c56276975e35911e142c966766c03d16c00debc6fcdd8b0a",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "0aa6f393be81c294423a68a89d11235ccd60d6ffc8492c5ee99bbccb492eedce"
+        },
+        "minecraft:enchantable/vanishing": {
+          "path": "data/minecraft/tags/item/enchantable/vanishing.json",
+          "sha256": "c9c100920f875a4c6582ec3f3be6bb7ae376e1ae58b54095318691eca1a70b79",
+          "references": [
+            "#minecraft:enchantable/durability",
+            "#minecraft:skulls"
+          ],
+          "resolvedCount": 92,
+          "resolvedSha256": "bac09cb7deab7e0ab8b8fb244e31d8a5d19732fd4f99e606b77ca1f335eb6718"
+        },
+        "minecraft:enchantable/weapon": {
+          "path": "data/minecraft/tags/item/enchantable/weapon.json",
+          "sha256": "4bac4e231383da37b8d75594afe08f3a34e653240a57200549ca08f68298afc2",
+          "references": [
+            "#minecraft:enchantable/sharp_weapon"
+          ],
+          "resolvedCount": 22,
+          "resolvedSha256": "e220512c0c1a8e2554a06544b103f74e6932eba0232cf4abfed9ce745bff3af6"
+        },
+        "minecraft:foot_armor": {
+          "path": "data/minecraft/tags/item/foot_armor.json",
+          "sha256": "b03467c44390a46930150cb771a0a8b13c90c6896c1269142d2d21fb4ffaf43d",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "2f64baaee465d90bea419815723a1dcb88cdd6d8253cae16b1f4bce307e2bd61"
+        },
+        "minecraft:head_armor": {
+          "path": "data/minecraft/tags/item/head_armor.json",
+          "sha256": "c4829a39400d6d9afcb882baaccecb695de7231e69780ff1445ef5983c5947b1",
+          "references": [],
+          "resolvedCount": 8,
+          "resolvedSha256": "1b5ee7a394c9b272f8d2f88d9368ef5f104eb70086f277c3d1aab97f130e5ab5"
+        },
+        "minecraft:hoes": {
+          "path": "data/minecraft/tags/item/hoes.json",
+          "sha256": "ffb37ab6fdc123b30a2bb5439d30745f2e707e88e61cc7bcc0bb9d54c44f494d",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "7e793843649ae4b2e4df54da6a0d964e4d8466a7a0211c1e059de38af156d930"
+        },
+        "minecraft:leg_armor": {
+          "path": "data/minecraft/tags/item/leg_armor.json",
+          "sha256": "68c72808cc85a7583078a7703be484b6c1badf9d66de79f5bc63e2f89aa0e718",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "be956693da363e206b2f0901b8b2d70613940c7e67c10d9a688a1720d083f1e9"
+        },
+        "minecraft:pickaxes": {
+          "path": "data/minecraft/tags/item/pickaxes.json",
+          "sha256": "dca672e67abe32362238d717d8ef6a2f26b5314c7d5890356ae926848a502d74",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "c97c0d050f24fe067c87d6ed13e983a7f1ffba62545b211ca04ad3427d57ceac"
+        },
+        "minecraft:shovels": {
+          "path": "data/minecraft/tags/item/shovels.json",
+          "sha256": "d851867b34b2ef75b403db804d9263bc72f71007f774e990acc3b1b0fabb4698",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "caa55582dcb24e60432bad2dc14c0693042322b3d7d178d1e8496f9c481efa6d"
+        },
+        "minecraft:skulls": {
+          "path": "data/minecraft/tags/item/skulls.json",
+          "sha256": "9d95ce3eff65efe58e979dd82eb66fcbf224c8d583a28a12f6f9ed8499e2c987",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "728e92fc35c48d263d593ec32060ac0caabba285dda94725ff4dc97c3e8397e0"
+        },
+        "minecraft:spears": {
+          "path": "data/minecraft/tags/item/spears.json",
+          "sha256": "edd95be149dc35508f5675d5d9c2a3cd29de13fcac01904d1c73573b51bd2a2b",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "80605c73e833e3320dc616a6710fb0edeb0b0ee1ca9d0df1677502aa4732b30b"
+        },
+        "minecraft:swords": {
+          "path": "data/minecraft/tags/item/swords.json",
+          "sha256": "ceb7c2a02dc75559eff74dd6211137633adb99e6aaf9dea3760dc11532d963c4",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "03c3006004cbcbe6aba07c8a6135a30c7f19ac7c0cf56eeb36a04c504c1679be"
+        }
+      },
+      "enchantmentTags": {
+        "minecraft:curse": {
+          "path": "data/minecraft/tags/enchantment/curse.json",
+          "sha256": "a7ca4f2e2e7aea2e459dcda3ddf38d6cf10b0592fedc1a62bc91edf00c0c164f",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "8c3008e5c9e912ce0bec9c3e27de3736728cc27d04595a92c4881a9784ce9124"
+        },
+        "minecraft:double_trade_price": {
+          "path": "data/minecraft/tags/enchantment/double_trade_price.json",
+          "sha256": "52cb63aa8471644c2cd74a1927ecec8c76f8c6f845d6435d87394f5dfa8e08ee",
+          "references": [
+            "#minecraft:treasure"
+          ],
+          "resolvedCount": 7,
+          "resolvedSha256": "deec202e0d5f80e89e8516cb09d1b4b2ebbf59e16fcfb1074ce5f206b1ca16d0"
+        },
+        "minecraft:exclusive_set/armor": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/armor.json",
+          "sha256": "d5ab0729054d254ab474ffe31f2c065c09f642f01a6b17fc9a9b8a6bcbfdfd60",
+          "references": [],
+          "resolvedCount": 4,
+          "resolvedSha256": "11321674025b2abb91e8b5c3bcf25167bba80811174cacb755ef858f0d1d6fdc"
+        },
+        "minecraft:exclusive_set/boots": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/boots.json",
+          "sha256": "c83340128937b499d2e4becefbce42ca0134fbbf77d551ce3d1ca1adcfb5b5ef",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "0b5ac31d5b5c792f72419bf600695d16013c1f7e0eb304cfc269360117f1b2ba"
+        },
+        "minecraft:exclusive_set/bow": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/bow.json",
+          "sha256": "dd4bbd1cdb317f31e076a2fe7932aea98d0c97af5b8b1c4040e4d3d29d73f7e7",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "cf258df1a0998946110f932262fe5bb1e29348dbc27db2ab381c0a6b97089123"
+        },
+        "minecraft:exclusive_set/crossbow": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/crossbow.json",
+          "sha256": "e2b8d8b02f6e8304b36f4a83fc331e333da37920f77087b96dd50cae7cc5a1aa",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "137765bb74bd073420cf25575690846c35665e2c1b0448911293bb90e00b185f"
+        },
+        "minecraft:exclusive_set/damage": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/damage.json",
+          "sha256": "b8f49a77123e2647d19e1d238f756eed1b6b7409bf5bae96b4e60de5d26b3fc8",
+          "references": [],
+          "resolvedCount": 6,
+          "resolvedSha256": "8096adfb6427a2c2c9030d84ef7fa8050aee6116800d8bab071455384e760126"
+        },
+        "minecraft:exclusive_set/mining": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/mining.json",
+          "sha256": "56c3686f9efcecfe4b96eb18a4a0a226f6945cf3df212e69dcd11c55a95743f4",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "d5b21e457ddea2f8c64e4e5ed5d00c78f9ddd0ecd4a657f940e12a29e9f7cab5"
+        },
+        "minecraft:exclusive_set/riptide": {
+          "path": "data/minecraft/tags/enchantment/exclusive_set/riptide.json",
+          "sha256": "907bc30a1d7deb128dc8d423b4c887f252d05d9c64910f6f04b3b969b2d9f1dc",
+          "references": [],
+          "resolvedCount": 2,
+          "resolvedSha256": "d67dbc6fe986aa728c2c2f1a1b08261822a8e601ba28aadba67e28aa1c55d850"
+        },
+        "minecraft:in_enchanting_table": {
+          "path": "data/minecraft/tags/enchantment/in_enchanting_table.json",
+          "sha256": "1a8538c54f0d04f70b0a9d6823cf8e710f5dd61cb3648d3d759c31289b163d31",
+          "references": [
+            "#minecraft:non_treasure"
+          ],
+          "resolvedCount": 36,
+          "resolvedSha256": "ca7b9733eebec6c5248e9dce5521f848f22b7f914124a69be9b22ebab2a4f3c0"
+        },
+        "minecraft:non_treasure": {
+          "path": "data/minecraft/tags/enchantment/non_treasure.json",
+          "sha256": "56f3f20abce93524d19f607914f9462e02689a8f725531317d6351da7901861e",
+          "references": [],
+          "resolvedCount": 36,
+          "resolvedSha256": "ca7b9733eebec6c5248e9dce5521f848f22b7f914124a69be9b22ebab2a4f3c0"
+        },
+        "minecraft:on_mob_spawn_equipment": {
+          "path": "data/minecraft/tags/enchantment/on_mob_spawn_equipment.json",
+          "sha256": "1a8538c54f0d04f70b0a9d6823cf8e710f5dd61cb3648d3d759c31289b163d31",
+          "references": [
+            "#minecraft:non_treasure"
+          ],
+          "resolvedCount": 36,
+          "resolvedSha256": "ca7b9733eebec6c5248e9dce5521f848f22b7f914124a69be9b22ebab2a4f3c0"
+        },
+        "minecraft:on_random_loot": {
+          "path": "data/minecraft/tags/enchantment/on_random_loot.json",
+          "sha256": "0392038331e3801d2bfb16097e063dbc2cba217f87f6e20ff8732708f9e361cc",
+          "references": [
+            "#minecraft:non_treasure"
+          ],
+          "resolvedCount": 40,
+          "resolvedSha256": "3b87dec8f4b1ab9f0d1d99227b52d78e45bf3150c303c5c58cd1e2417514e397"
+        },
+        "minecraft:on_traded_equipment": {
+          "path": "data/minecraft/tags/enchantment/on_traded_equipment.json",
+          "sha256": "1a8538c54f0d04f70b0a9d6823cf8e710f5dd61cb3648d3d759c31289b163d31",
+          "references": [
+            "#minecraft:non_treasure"
+          ],
+          "resolvedCount": 36,
+          "resolvedSha256": "ca7b9733eebec6c5248e9dce5521f848f22b7f914124a69be9b22ebab2a4f3c0"
+        },
+        "minecraft:prevents_bee_spawns_when_mining": {
+          "path": "data/minecraft/tags/enchantment/prevents_bee_spawns_when_mining.json",
+          "sha256": "deaf788cfa7724914b2a4083973a2c94044990f3e315a95bc0d609fe3a9c2dfe",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "d83c38a0f4fc0b2a7ddda411ebef45f00942f64bba4948b0e718160257f99bdd"
+        },
+        "minecraft:prevents_decorated_pot_shattering": {
+          "path": "data/minecraft/tags/enchantment/prevents_decorated_pot_shattering.json",
+          "sha256": "deaf788cfa7724914b2a4083973a2c94044990f3e315a95bc0d609fe3a9c2dfe",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "d83c38a0f4fc0b2a7ddda411ebef45f00942f64bba4948b0e718160257f99bdd"
+        },
+        "minecraft:prevents_ice_melting": {
+          "path": "data/minecraft/tags/enchantment/prevents_ice_melting.json",
+          "sha256": "deaf788cfa7724914b2a4083973a2c94044990f3e315a95bc0d609fe3a9c2dfe",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "d83c38a0f4fc0b2a7ddda411ebef45f00942f64bba4948b0e718160257f99bdd"
+        },
+        "minecraft:prevents_infested_spawns": {
+          "path": "data/minecraft/tags/enchantment/prevents_infested_spawns.json",
+          "sha256": "deaf788cfa7724914b2a4083973a2c94044990f3e315a95bc0d609fe3a9c2dfe",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "d83c38a0f4fc0b2a7ddda411ebef45f00942f64bba4948b0e718160257f99bdd"
+        },
+        "minecraft:smelts_loot": {
+          "path": "data/minecraft/tags/enchantment/smelts_loot.json",
+          "sha256": "7c3274f03f4ae2912358dbf6fd960bd2983190fcc97411675612a70799ebfdb2",
+          "references": [],
+          "resolvedCount": 1,
+          "resolvedSha256": "9f102caf0e01a21f4705e83f6cbecdfed1d2b74cdbd8695c76648765fe681e3a"
+        },
+        "minecraft:tooltip_order": {
+          "path": "data/minecraft/tags/enchantment/tooltip_order.json",
+          "sha256": "c77a818e63417077e18c4a59d06bd51face662752c90a5ae39fb0b55b3e69256",
+          "references": [],
+          "resolvedCount": 43,
+          "resolvedSha256": "1ffb04da67d05c20c0a304b2356afa0746844407dc452960bdcec8a191eaf873"
+        },
+        "minecraft:tradeable": {
+          "path": "data/minecraft/tags/enchantment/tradeable.json",
+          "sha256": "0392038331e3801d2bfb16097e063dbc2cba217f87f6e20ff8732708f9e361cc",
+          "references": [
+            "#minecraft:non_treasure"
+          ],
+          "resolvedCount": 40,
+          "resolvedSha256": "3b87dec8f4b1ab9f0d1d99227b52d78e45bf3150c303c5c58cd1e2417514e397"
+        },
+        "minecraft:treasure": {
+          "path": "data/minecraft/tags/enchantment/treasure.json",
+          "sha256": "dae6c227669ddfced5591b80fa4f7863bff49507a1240390156804e7cc603a43",
+          "references": [],
+          "resolvedCount": 7,
+          "resolvedSha256": "deec202e0d5f80e89e8516cb09d1b4b2ebbf59e16fcfb1074ce5f206b1ca16d0"
+        }
+      },
+      "catalogFacts": [
+        {
+          "id": "aqua_affinity",
+          "maxLevel": 1,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "helmet",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "bane_of_arthropods",
+          "maxLevel": 5,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": "#minecraft:enchantable/melee_weapon",
+          "supportedItemIds": [
+            "axe",
+            "mace",
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "binding_curse",
+          "maxLevel": 1,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots",
+            "carved_pumpkin",
+            "chestplate",
+            "elytra",
+            "head",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": true,
+          "curse": true,
+          "tradeable": true,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "blast_protection",
+          "maxLevel": 4,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots",
+            "chestplate",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [
+            "blast_protection",
+            "fire_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "incompatibleWith": [
+            "fire_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "breach",
+          "maxLevel": 4,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "mace"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "bane_of_arthropods",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "channeling",
+          "maxLevel": 1,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "trident"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [
+            "riptide"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "density",
+          "maxLevel": 5,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "mace"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "bane_of_arthropods",
+            "breach",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "depth_strider",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots"
+          ],
+          "exclusiveSet": [
+            "depth_strider",
+            "frost_walker"
+          ],
+          "incompatibleWith": [
+            "frost_walker"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "efficiency",
+          "maxLevel": 5,
+          "anvilCost": 1,
+          "bookCost": 1,
+          "weight": 10,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "hoe",
+            "pickaxe",
+            "shears",
+            "shovel"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "feather_falling",
+          "maxLevel": 4,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "fire_aspect",
+          "maxLevel": 2,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": "#minecraft:enchantable/melee_weapon",
+          "supportedItemIds": [
+            "mace",
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "fire_protection",
+          "maxLevel": 4,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots",
+            "chestplate",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [
+            "blast_protection",
+            "fire_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "incompatibleWith": [
+            "blast_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "flame",
+          "maxLevel": 1,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "bow"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "fortune",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "hoe",
+            "pickaxe",
+            "shovel"
+          ],
+          "exclusiveSet": [
+            "fortune",
+            "silk_touch"
+          ],
+          "incompatibleWith": [
+            "silk_touch"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "frost_walker",
+          "maxLevel": 2,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots"
+          ],
+          "exclusiveSet": [
+            "depth_strider",
+            "frost_walker"
+          ],
+          "incompatibleWith": [
+            "depth_strider"
+          ],
+          "treasure": true,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "impaling",
+          "maxLevel": 5,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "trident"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "sharpness",
+            "smite"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "infinity",
+          "maxLevel": 1,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "bow"
+          ],
+          "exclusiveSet": [
+            "infinity",
+            "mending"
+          ],
+          "incompatibleWith": [
+            "mending"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "knockback",
+          "maxLevel": 2,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "looting",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "loyalty",
+          "maxLevel": 3,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "trident"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [
+            "riptide"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "luck_of_the_sea",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "fishing_rod"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "lunge",
+          "maxLevel": 3,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "spear"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "lure",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "fishing_rod"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "mending",
+          "maxLevel": 1,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "boots",
+            "bow",
+            "brush",
+            "carrot_on_a_stick",
+            "chestplate",
+            "crossbow",
+            "elytra",
+            "fishing_rod",
+            "flint_and_steel",
+            "helmet",
+            "hoe",
+            "leggings",
+            "mace",
+            "pickaxe",
+            "shears",
+            "shield",
+            "shovel",
+            "spear",
+            "sword",
+            "trident",
+            "turtle_helmet",
+            "warped_fungus_on_a_stick"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [
+            "infinity"
+          ],
+          "treasure": true,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "multishot",
+          "maxLevel": 1,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "crossbow"
+          ],
+          "exclusiveSet": [
+            "multishot",
+            "piercing"
+          ],
+          "incompatibleWith": [
+            "piercing"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "piercing",
+          "maxLevel": 4,
+          "anvilCost": 1,
+          "bookCost": 1,
+          "weight": 10,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "crossbow"
+          ],
+          "exclusiveSet": [
+            "multishot",
+            "piercing"
+          ],
+          "incompatibleWith": [
+            "multishot"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "power",
+          "maxLevel": 5,
+          "anvilCost": 1,
+          "bookCost": 1,
+          "weight": 10,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "bow"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "projectile_protection",
+          "maxLevel": 4,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots",
+            "chestplate",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [
+            "blast_protection",
+            "fire_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "incompatibleWith": [
+            "blast_protection",
+            "fire_protection",
+            "protection"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "protection",
+          "maxLevel": 4,
+          "anvilCost": 1,
+          "bookCost": 1,
+          "weight": 10,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots",
+            "chestplate",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [
+            "blast_protection",
+            "fire_protection",
+            "projectile_protection",
+            "protection"
+          ],
+          "incompatibleWith": [
+            "blast_protection",
+            "fire_protection",
+            "projectile_protection"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "punch",
+          "maxLevel": 2,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "bow"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "quick_charge",
+          "maxLevel": 3,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "crossbow"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "respiration",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "helmet",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "riptide",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "trident"
+          ],
+          "exclusiveSet": [
+            "channeling",
+            "loyalty"
+          ],
+          "incompatibleWith": [
+            "channeling",
+            "loyalty"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "sharpness",
+          "maxLevel": 5,
+          "anvilCost": 1,
+          "bookCost": 1,
+          "weight": 10,
+          "primaryItemsRef": "#minecraft:enchantable/melee_weapon",
+          "supportedItemIds": [
+            "axe",
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "smite"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "silk_touch",
+          "maxLevel": 1,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "hoe",
+            "pickaxe",
+            "shovel"
+          ],
+          "exclusiveSet": [
+            "fortune",
+            "silk_touch"
+          ],
+          "incompatibleWith": [
+            "fortune"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "smite",
+          "maxLevel": 5,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": "#minecraft:enchantable/melee_weapon",
+          "supportedItemIds": [
+            "axe",
+            "mace",
+            "spear",
+            "sword"
+          ],
+          "exclusiveSet": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness",
+            "smite"
+          ],
+          "incompatibleWith": [
+            "bane_of_arthropods",
+            "breach",
+            "density",
+            "impaling",
+            "sharpness"
+          ],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "soul_speed",
+          "maxLevel": 3,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "boots"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": true,
+          "curse": false,
+          "tradeable": false,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "sweeping_edge",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "sword"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "swift_sneak",
+          "maxLevel": 3,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "leggings"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": true,
+          "curse": false,
+          "tradeable": false,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "thorns",
+          "maxLevel": 3,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": "#minecraft:enchantable/chest_armor",
+          "supportedItemIds": [
+            "boots",
+            "chestplate",
+            "helmet",
+            "leggings",
+            "turtle_helmet"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "unbreaking",
+          "maxLevel": 3,
+          "anvilCost": 2,
+          "bookCost": 1,
+          "weight": 5,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "boots",
+            "bow",
+            "brush",
+            "carrot_on_a_stick",
+            "chestplate",
+            "crossbow",
+            "elytra",
+            "fishing_rod",
+            "flint_and_steel",
+            "helmet",
+            "hoe",
+            "leggings",
+            "mace",
+            "pickaxe",
+            "shears",
+            "shield",
+            "shovel",
+            "spear",
+            "sword",
+            "trident",
+            "turtle_helmet",
+            "warped_fungus_on_a_stick"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": false,
+          "curse": false,
+          "tradeable": true,
+          "inEnchantingTable": true
+        },
+        {
+          "id": "vanishing_curse",
+          "maxLevel": 1,
+          "anvilCost": 8,
+          "bookCost": 4,
+          "weight": 1,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "axe",
+            "boots",
+            "bow",
+            "brush",
+            "carrot_on_a_stick",
+            "carved_pumpkin",
+            "chestplate",
+            "compass",
+            "crossbow",
+            "elytra",
+            "fishing_rod",
+            "flint_and_steel",
+            "head",
+            "helmet",
+            "hoe",
+            "leggings",
+            "mace",
+            "pickaxe",
+            "shears",
+            "shield",
+            "shovel",
+            "spear",
+            "sword",
+            "trident",
+            "turtle_helmet",
+            "warped_fungus_on_a_stick"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": true,
+          "curse": true,
+          "tradeable": true,
+          "inEnchantingTable": false
+        },
+        {
+          "id": "wind_burst",
+          "maxLevel": 3,
+          "anvilCost": 4,
+          "bookCost": 2,
+          "weight": 2,
+          "primaryItemsRef": null,
+          "supportedItemIds": [
+            "mace"
+          ],
+          "exclusiveSet": [],
+          "incompatibleWith": [],
+          "treasure": true,
+          "curse": false,
+          "tradeable": false,
+          "inEnchantingTable": false
+        }
+      ],
+      "anvilClassSha256": "10cdfe6bad88c9756276baeacb53fc796185b61448863aefbdba7ad2d9ffc29a",
+      "hasPackedIceBricksRecipe": false,
+      "anvilJavapNormalizedSha256": "6e2babfa417c0f1763daa58b2b8e86478b6b158088eb41dca1eb7a5c9a74a7f1"
+    }
+  },
+  "comparison": {
+    "relevantFieldsIdentical": true,
+    "itemTagsIdentical": true,
+    "enchantmentTagsIdentical": true,
+    "catalogFactsIdentical": true,
+    "anvilJavapNormalizedSha256Identical": true,
+    "changedEnchantmentJson": [
+      "bane_of_arthropods",
+      "blast_protection",
+      "channeling",
+      "feather_falling",
+      "fire_aspect",
+      "fire_protection",
+      "frost_walker",
+      "impaling",
+      "infinity",
+      "looting",
+      "lunge",
+      "power",
+      "projectile_protection",
+      "protection",
+      "punch",
+      "smite",
+      "soul_speed",
+      "thorns",
+      "unbreaking",
+      "wind_burst"
+    ],
+    "anvilClassIdentical": false
+  }
+}

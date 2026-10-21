@@ -1,3 +1,5 @@
+import { DEFAULT_GAME_VERSION } from "@/data/java/versions";
+
 const canonicalSiteUrl = "https://enchantmentcalculator.com";
 
 export const siteConfig = {
@@ -7,5 +9,5 @@ export const siteConfig = {
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@enchantmentcalculator.com",
   productVersion: "1.0.0",
   edition: "Java Edition",
-  gameVersion: "26.2",
+  gameVersion: DEFAULT_GAME_VERSION,
 } as const;

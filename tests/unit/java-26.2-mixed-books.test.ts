@@ -17,7 +17,7 @@ describe("Java Edition 26.2 mixed enchanted books", () => {
   });
 
   it.each(java262MixedBookFixtures)("$name", ({ target, book, expected }) => {
-    const errors = validateSolveRequest(request({ target, sacrifices: [book] }));
+    const errors = validateSolveRequest(request({ gameVersion: "26.2", target, sacrifices: [book] }));
 
     if (expected.outcome === "invalid-input") {
       expect(errors.join(" ")).toContain("has no enchantment that can apply");

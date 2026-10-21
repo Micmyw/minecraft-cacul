@@ -1,3 +1,8 @@
+import {
+  DEFAULT_GAME_VERSION,
+  LEGACY_GAME_VERSION,
+  isSupportedGameVersion,
+} from "@/data/java/versions";
 import { MAX_PRIOR_WORK, MAX_SACRIFICES } from "@/domain/enchanting/types";
 import type {
   CatalogSnapshot,
@@ -59,6 +64,10 @@ export function parsePlanStateObject(
   if (!isOptimizeMode(value.optimizeMode)) {
     return { ok: false, error: "The plan has an unknown optimization mode." };
   }
+  const gameVersion = value.gameVersion === undefined ? LEGACY_GAME_VERSION : value.gameVersion;
+  if (!isSupportedGameVersion(gameVersion)) {
+    return { ok: false, error: "This plan uses an unsupported Minecraft Java game version." };
+  }
 
   let state: PlanStateV1;
   if (value.plannerMode === "quick") {
@@ -71,6 +80,7 @@ export function parsePlanStateObject(
     }
     state = {
       schemaVersion: 1,
+      gameVersion,
       plannerMode: "quick",
       optimizeMode: value.optimizeMode,
       targetItemId: value.targetItemId,
@@ -86,6 +96,7 @@ export function parsePlanStateObject(
     }
     state = {
       schemaVersion: 1,
+      gameVersion,
       plannerMode: "inventory",
       optimizeMode: value.optimizeMode,
       target: value.target,
@@ -96,6 +107,9 @@ export function parsePlanStateObject(
   }
 
   if (!catalog) return { ok: true, state };
+
+  // 26.2 and 26.3 share the verified catalog. The active UI snapshot can
+  // validate either plan while the plan's own version survives restoration.
 
   const itemId =
     state.plannerMode === "quick" ? state.targetItemId : state.target.itemId;
@@ -305,7 +319,11 @@ function base64UrlToBytes(value: string): Uint8Array {
 }
 
 export function encodePlanState(state: PlanStateV1): string {
-  const bytes = new TextEncoder().encode(JSON.stringify(state));
+  const gameVersion = state.gameVersion ?? DEFAULT_GAME_VERSION;
+  if (!isSupportedGameVersion(gameVersion)) {
+    throw new Error("This plan uses an unsupported Minecraft Java game version.");
+  }
+  const bytes = new TextEncoder().encode(JSON.stringify({ ...state, gameVersion }));
   const encoded = `v1.${bytesToBase64Url(bytes)}`;
   if (encoded.length > MAX_ENCODED_STATE_LENGTH) {
     throw new Error("This plan is too large to share in a URL.");
@@ -337,7 +355,7 @@ export function planStateToSolveRequest(state: PlanStateV1): SolveRequest {
   if (state.plannerMode === "inventory") {
     return {
       edition: "java",
-      gameVersion: "26.2",
+      gameVersion: state.gameVersion ?? DEFAULT_GAME_VERSION,
       target: state.target,
       sacrifices: state.sacrifices,
       optimizeMode: state.optimizeMode,
@@ -346,7 +364,7 @@ export function planStateToSolveRequest(state: PlanStateV1): SolveRequest {
   }
   return {
     edition: "java",
-    gameVersion: "26.2",
+    gameVersion: state.gameVersion ?? DEFAULT_GAME_VERSION,
     target: {
       id: "target",
       kind: "target",

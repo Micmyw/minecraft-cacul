@@ -1,6 +1,6 @@
 // @vitest-environment-options {"url":"https://enchantmentcalculator.com/"}
 
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -18,6 +18,10 @@ import {
   createDefaultPlannerDrafts,
   SAVED_PLAN_KEY,
 } from "@/lib/local-storage";
+import { loadoutPresets } from "@/content/loadout-presets";
+import { rememberGuideClick, consumeGuideAttribution } from "@/lib/product-analytics";
+import { decodePlanState, encodePlanState } from "@/lib/share-state";
+import { createCatalogSnapshot } from "@/workers/protocol";
 import type { CatalogSnapshot } from "@/workers/protocol";
 
 const workerMocks = vi.hoisted(() => ({
@@ -82,7 +86,10 @@ const successResult: SolveResult = {
   statistics: { exploredStates: 10, elapsedMs: 1, exactSearch: true },
 };
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  consumeGuideAttribution("", "");
+});
 
 function saveCalculatorDrafts(plannerMode: "quick" | "inventory" = "quick") {
   const drafts = createDefaultPlannerDrafts();
@@ -365,6 +372,7 @@ describe("calculator product analytics", () => {
         result_quality: "exact_optimal",
         result_status: "success",
         book_count_bucket: "1-3",
+        page_location: "https://enchantmentcalculator.com/",
       }],
     ]);
   });
@@ -434,6 +442,7 @@ describe("calculator product analytics", () => {
         result_quality: "not_applicable",
         result_status: "invalid_input",
         book_count_bucket: "1-3",
+        page_location: "https://enchantmentcalculator.com/",
       },
     ]);
     expect(analyticsCalls().some((call) => call[1] === "calculation_success")).toBe(false);
@@ -542,5 +551,124 @@ describe("calculator product analytics", () => {
       "calculation_success",
       expect.objectContaining({ planner_mode: "inventory" }),
     ]);
+  });
+
+  it("attributes a genuine preset visit only after a user calculate action and keeps it out of saved drafts and shared links", async () => {
+    const fullCatalog = createCatalogSnapshot();
+    workerMocks.getCatalog.mockResolvedValue(fullCatalog);
+    const preset = loadoutPresets.find(({ id }) => id === "silk_touch_pickaxe")!;
+    const encoded = encodePlanState(preset.state);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    rememberGuideClick("packed_ice", preset.id);
+    window.history.replaceState(null, "", `/?keep=present&guide_source=packed_ice&preset_id=${preset.id}#plan=${encoded}`);
+    render(<CalculatorShell />);
+
+    const calculate = await screen.findByRole("button", { name: /Calculate/i });
+    expect(analyticsCalls()).toHaveLength(0);
+    expect(screen.getByLabelText("Java ruleset")).toHaveValue("26.3");
+    expect(window.location.search).toBe("?keep=present");
+    expect(window.location.hash).toBe(`#plan=${encoded}`);
+    expect(localStorage.getItem(SAVED_PLAN_KEY)).not.toContain("guide_source");
+
+    await userEvent.click(calculate);
+    await screen.findByText("Exact Optimal");
+    expect(analyticsCalls()).toEqual([
+      ["event", "calculator_start", expect.objectContaining({ guide_source: "packed_ice", preset_id: preset.id })],
+      ["event", "calculation_success", expect.objectContaining({ guide_source: "packed_ice", preset_id: preset.id })],
+    ]);
+    const serializedEvents = JSON.stringify(analyticsCalls());
+    expect(serializedEvents).not.toMatch(/#plan|keep=|efficiency|silk_touch"|enchantmentId|targetItemId/);
+    await userEvent.click(screen.getByRole("button", { name: "Copy Share Link" }));
+    await screen.findByText("Share link copied.");
+    const copied = new URL(writeText.mock.calls[0][0] as string);
+    expect(copied.search).toBe("?keep=present");
+    expect(decodePlanState(copied.hash.slice(6), fullCatalog)).toMatchObject({
+      ok: true, state: { ...preset.state, gameVersion: "26.3" },
+    });
+    expect(copied.searchParams.has("guide_source")).toBe(false);
+    expect(copied.searchParams.has("preset_id")).toBe(false);
+    expect(analyticsCalls().at(-1)).toEqual(["event", "share_link", expect.objectContaining({ guide_source: "packed_ice", preset_id: preset.id })]);
+  });
+
+  it("ignores forged or mismatched preset provenance and never labels restoration as a start", async () => {
+    saveCalculatorDrafts();
+    window.history.replaceState(null, "", "/?guide_source=private_input&preset_id=private_book");
+    render(<CalculatorShell />);
+    await userEvent.click(await screen.findByRole("button", { name: /Calculate/i }));
+    await screen.findByText("Exact Optimal");
+    expect(analyticsCalls()).toEqual([["event", "calculation_success", expect.not.objectContaining({ guide_source: expect.anything() })]]);
+    expect(window.location.search).toBe("");
+    cleanup();
+    analyticsMock().mockClear();
+    const drafts = createDefaultPlannerDrafts();
+    drafts.quick.targetItemId = "sword";
+    drafts.quick.enchantments = [{ enchantmentId: "sharpness", level: 5 }];
+    rememberGuideClick("packed_ice", "silk_touch_pickaxe");
+    window.history.replaceState(null, "", `/?guide_source=packed_ice&preset_id=silk_touch_pickaxe#plan=${encodePlanState(drafts.quick)}`);
+    render(<CalculatorShell />);
+    await userEvent.click(await screen.findByRole("button", { name: /Calculate/i }));
+    await screen.findByText("Exact Optimal");
+    expect(analyticsCalls()).toEqual([["event", "calculation_success", expect.not.objectContaining({ preset_id: expect.anything() })]]);
+  });
+
+  it("keeps guide attribution on its own draft and clears it when a homepage example replaces that draft", async () => {
+    saveCalculatorDrafts();
+    rememberGuideClick("prior_work");
+    window.history.replaceState(null, "", "/?guide_source=prior_work#calculator");
+    render(<CalculatorShell />);
+    await screen.findByRole("button", { name: /Calculate/i });
+    await userEvent.click(screen.getByRole("tab", { name: "Inventory Plan" }));
+    await userEvent.click(screen.getByRole("button", { name: /Calculate/i }));
+    await screen.findByText("Exact Optimal");
+    expect(analyticsCalls().find((call) => call[1] === "calculation_success")?.[2]).not.toHaveProperty("guide_source");
+    await userEvent.click(screen.getByRole("tab", { name: "Quick Plan" }));
+    await userEvent.click(screen.getByRole("button", { name: "Maxed Sword" }));
+    analyticsMock().mockClear();
+    await userEvent.click(screen.getByRole("button", { name: /Calculate/i }));
+    await screen.findByText("Exact Optimal");
+    expect(analyticsCalls()).toEqual([["event", "calculation_success", expect.not.objectContaining({ guide_source: expect.anything() })]]);
+  });
+
+  it("restores the legacy ruleset and lets users switch rules while keeping inputs and discarding stale share/results", async () => {
+    const drafts = createDefaultPlannerDrafts();
+    drafts.quick = { ...drafts.quick, gameVersion: "26.2", targetItemId: "sword", enchantments: [{ enchantmentId: "sharpness", level: 5 }] };
+    window.history.replaceState(null, "", `/?keep=present#plan=${encodePlanState(drafts.quick)}`);
+    render(<CalculatorShell />);
+    await userEvent.click(await screen.findByRole("button", { name: /Calculate/i }));
+    await screen.findByText("Exact Optimal");
+    expect(screen.getByLabelText("Java ruleset")).toHaveValue("26.2");
+    expect(workerMocks.solve).toHaveBeenLastCalledWith(expect.objectContaining({ gameVersion: "26.2" }), expect.any(Function));
+    await userEvent.selectOptions(screen.getByLabelText("Java ruleset"), "26.3");
+    expect(screen.getByLabelText("Target item")).toHaveValue("sword");
+    expect(screen.getByText("Your steps will appear here")).toBeVisible();
+    expect(screen.getByText("ANVIL WORK ORDER / JAVA 26.3")).toBeVisible();
+    expect(window.location.hash).toBe("");
+    expect(window.location.search).toBe("?keep=present");
+    await userEvent.click(screen.getByRole("button", { name: /Calculate/i }));
+    await screen.findByText("Exact Optimal");
+    expect(workerMocks.solve).toHaveBeenLastCalledWith(expect.objectContaining({ gameVersion: "26.3" }), expect.any(Function));
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    await userEvent.click(screen.getByRole("button", { name: "Copy Share Link" }));
+    await screen.findByText("Share link copied.");
+    const copied = new URL(writeText.mock.calls[0][0] as string);
+    expect(decodePlanState(copied.hash.slice(6), catalog)).toMatchObject({ ok: true, state: { gameVersion: "26.3" } });
+  });
+
+  it("clears earlier guide attribution when a different shared plan is restored by hash navigation", async () => {
+    saveCalculatorDrafts();
+    rememberGuideClick("prior_work");
+    window.history.replaceState(null, "", "/?guide_source=prior_work#calculator");
+    render(<CalculatorShell />);
+    await screen.findByRole("button", { name: /Calculate/i });
+    const drafts = createDefaultPlannerDrafts();
+    drafts.quick.targetItemId = "sword";
+    drafts.quick.enchantments = [{ enchantmentId: "sharpness", level: 5 }];
+    window.history.replaceState(null, "", `/#plan=${encodePlanState(drafts.quick)}`);
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    await userEvent.click(screen.getByRole("button", { name: /Calculate/i }));
+    await screen.findByText("Exact Optimal");
+    expect(analyticsCalls()).toEqual([["event", "calculation_success", expect.not.objectContaining({ guide_source: expect.anything() })]]);
   });
 });

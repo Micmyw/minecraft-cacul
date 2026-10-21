@@ -1190,13 +1190,13 @@ select:focus-visible, input:focus-visible { border-color: var(--rune-cyan); }
 .guide-breadcrumbs { margin-bottom: 20px; font-size: 0.9rem; }
 .guide-breadcrumbs a, .guide-contents a { display: inline-flex; min-height: 44px; align-items: center; color: var(--rune-cyan); }
 .guide-contents { padding-block: 18px; border-bottom: 1px solid var(--line); }
-.packed-ice-guide section[id] { scroll-margin-top: 90px; }
-.packed-ice-guide .guide-header h1 { max-width: 760px; padding-right: 40px; }
-.packed-ice-guide .guide-verification { margin-top: 22px; font-size: 0.9rem; }
-.packed-ice-guide section a:not(.guide-cta a) { color: var(--rune-cyan); text-decoration: underline; text-underline-offset: 4px; }
-.packed-ice-guide .guide-comparison a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
-.packed-ice-guide .guide-cta { margin-block: 24px; }
-.packed-ice-guide .guide-cta h3 { margin: 0 0 8px; font-size: 1.5rem; }
+:is(.packed-ice-guide, .mining-guide) section[id] { scroll-margin-top: 90px; }
+:is(.packed-ice-guide, .mining-guide) .guide-header h1 { max-width: 760px; padding-right: 40px; }
+:is(.packed-ice-guide, .mining-guide) .guide-verification { margin-top: 22px; font-size: 0.9rem; }
+:is(.packed-ice-guide, .mining-guide) section a:not(.guide-cta a) { color: var(--rune-cyan); text-decoration: underline; text-underline-offset: 4px; }
+:is(.packed-ice-guide, .mining-guide) .guide-comparison a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; }
+:is(.packed-ice-guide, .mining-guide) .guide-cta { margin-block: 24px; }
+:is(.packed-ice-guide, .mining-guide) .guide-cta h3 { margin: 0 0 8px; font-size: 1.5rem; }
 .ice-recipe { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px; margin-top: 26px; }
 .ice-recipe > svg { flex-shrink: 0; color: var(--rune-cyan); }
 .ice-recipe-grid { display: grid; grid-template-columns: repeat(2, 64px); gap: 5px; }

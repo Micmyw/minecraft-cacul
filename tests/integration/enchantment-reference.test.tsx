@@ -38,7 +38,7 @@ describe("enchantment reference hub", () => {
     ).toBeVisible();
     expect(screen.getByText("43 enchantments")).toBeVisible();
     expect(screen.getByText("26 item groups")).toBeVisible();
-    expect(screen.getByText(/Verified September 7, 2026/i)).toBeVisible();
+    expect(screen.getByText(/Verified October 21, 2026/i)).toBeVisible();
   });
 
   it("puts catalog lookup before ready-made work orders", () => {
@@ -84,7 +84,10 @@ describe("enchantment reference hub", () => {
     render(<EnchantmentReferencePage />);
     const link = screen.getByRole("link", { name: "Load Maxed Sword in calculator" });
     const href = link.getAttribute("href");
-    expect(href).toMatch(/^\/#plan=v1\./u);
+    const planUrl = new URL(href!, "https://enchantmentcalculator.com");
+    expect(planUrl.hash).toMatch(/^#plan=v1\./u);
+    expect(planUrl.searchParams.get("guide_source")).toBe("enchantments_reference");
+    expect(planUrl.searchParams.get("preset_id")).toBe("maxed_sword");
 
     const encoded = href?.split("#plan=")[1] ?? "";
     const decoded = decodePlanState(encoded, createCatalogSnapshot());

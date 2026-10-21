@@ -10,10 +10,18 @@ import { metadata as homeMetadata } from "@/app/page";
 import sitemap from "@/app/sitemap";
 import { SiteFooter } from "@/components/site-footer";
 import AboutPage from "@/app/about/page";
+import EnchantmentReferencePage, { metadata as referenceMetadata } from "@/app/minecraft-enchantments/page";
 
 afterEach(() => cleanup());
 
 describe("guide page SEO and content contracts", () => {
+  it("publishes the Java 26.3 default while explaining legacy 26.2 support", () => {
+    expect(referenceMetadata.description).toContain("Java 26.3");
+    render(<EnchantmentReferencePage />);
+    expect(screen.getAllByText(/Java 26.3 is the default/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/26.2 links and saved drafts/i)).toBeInTheDocument();
+  });
+
   it("renders the complete Prior Work Penalty guide contract", () => {
     expect(priorWorkMetadata).toMatchObject({
       title: { absolute: "Minecraft Prior Work Penalty – Anvil Cost Table" },
@@ -36,8 +44,10 @@ describe("guide page SEO and content contracts", () => {
     expect(within(table).getByRole("row", { name: "6 63" })).toBeVisible();
     expect(screen.getByRole("heading", { level: 3, name: "Least total levels" })).toBeVisible();
     expect(screen.getByRole("heading", { level: 3, name: "Preserve future work" })).toBeVisible();
-    expect(screen.getByText(/Verified for Java Edition 26.2 on September 7, 2026/i)).toBeVisible();
-    expect(screen.getByRole("link", { name: "Open the Minecraft Enchantment Calculator" })).toHaveAttribute("href", "/#calculator");
+    expect(screen.getByText(/Verified for Java Edition 26.3 on October 21, 2026/i)).toBeVisible();
+    const cta = new URL(screen.getByRole("link", { name: "Open the Minecraft Enchantment Calculator" }).getAttribute("href")!, "https://enchantmentcalculator.com");
+    expect(cta.hash).toBe("#calculator");
+    expect(cta.searchParams.get("guide_source")).toBe("prior_work");
     expect(screen.getByRole("link", { name: /Too Expensive/i })).toHaveAttribute("href", "/minecraft-anvil-too-expensive");
     expect(document.querySelectorAll("details")).toHaveLength(4);
   });
@@ -61,8 +71,10 @@ describe("guide page SEO and content contracts", () => {
     expect(screen.getByText(/single anvil operation costs 40 levels or more/i)).toBeVisible();
     expect(screen.getByText(/does not guarantee that every case can be fixed/i)).toBeVisible();
     expect(screen.getByText(/Highest optimized step/i)).toBeVisible();
-    expect(screen.getByText(/Verified for Java Edition 26.2 on September 7, 2026/i)).toBeVisible();
-    expect(screen.getByRole("link", { name: "Open the Minecraft Enchantment Calculator" })).toHaveAttribute("href", "/#calculator");
+    expect(screen.getByText(/Verified for Java Edition 26.3 on October 21, 2026/i)).toBeVisible();
+    const cta = new URL(screen.getByRole("link", { name: "Open the Minecraft Enchantment Calculator" }).getAttribute("href")!, "https://enchantmentcalculator.com");
+    expect(cta.hash).toBe("#calculator");
+    expect(cta.searchParams.get("guide_source")).toBe("too_expensive");
     expect(screen.getByRole("link", { name: /Prior Work Penalty/i })).toHaveAttribute("href", "/minecraft-prior-work-penalty");
     expect(document.querySelectorAll("details")).toHaveLength(4);
   });
@@ -76,6 +88,8 @@ describe("guide page SEO and content contracts", () => {
       "https://enchantmentcalculator.com/minecraft-anvil-too-expensive",
       "https://enchantmentcalculator.com/minecraft-enchantments",
       "https://enchantmentcalculator.com/minecraft-packed-ice-bricks",
+      "https://enchantmentcalculator.com/minecraft-silk-touch-vs-fortune",
+      "https://enchantmentcalculator.com/minecraft-pickaxe-enchantments",
     ]);
   });
 
@@ -85,6 +99,8 @@ describe("guide page SEO and content contracts", () => {
     expect(screen.getByRole("link", { name: "Too Expensive" })).toHaveAttribute("href", "/minecraft-anvil-too-expensive");
     expect(screen.getByRole("link", { name: "Enchantments" })).toHaveAttribute("href", "/minecraft-enchantments");
     expect(screen.getByRole("link", { name: "Packed Ice Bricks" })).toHaveAttribute("href", "/minecraft-packed-ice-bricks");
+    expect(screen.getByRole("link", { name: "Silk Touch vs Fortune" })).toHaveAttribute("href", "/minecraft-silk-touch-vs-fortune");
+    expect(screen.getByRole("link", { name: "Pickaxe Enchantments" })).toHaveAttribute("href", "/minecraft-pickaxe-enchantments");
   });
 
   it("explains planner modes and result qualities as separate capabilities", () => {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { secondaryPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = secondaryPageMetadata(
   "Disclaimer",
@@ -20,7 +21,7 @@ export default function DisclaimerPage() {
       <h2>Trademarks</h2>
       <p>Minecraft, Mojang, Microsoft, and related names are the property of their respective owners. Their names are used only to describe compatibility and scope.</p>
       <h2>Calculation scope</h2>
-      <p>Results model the supported Java Edition 26.2 rules and inputs shown on the calculator. Bedrock Edition, snapshots, mods, datapacks, repairs, renaming, and durability calculations are outside this version&apos;s scope.</p>
+      <p>New results model Java Edition {siteConfig.gameVersion}. Existing Java 26.2 links and saved drafts retain their ruleset; the active version is shown in the calculator. Bedrock Edition, snapshots, mods, datapacks, repairs, renaming, and durability calculations are outside this version&apos;s scope.</p>
     </article>
   );
 }

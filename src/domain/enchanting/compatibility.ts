@@ -1,4 +1,4 @@
-import { getEnchantmentDefinition } from "@/data/java/26.2/enchantments";
+import { getEnchantmentDefinition } from "@/data/java/catalog";
 import type { EnchantmentId } from "./types";
 
 export function areEnchantmentsCompatible(

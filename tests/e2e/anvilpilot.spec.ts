@@ -74,6 +74,7 @@ test.afterEach(async ({ page }) => {
 test("Quick Plan calculates, focuses results, and restores a share link", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Minecraft Enchantment Calculator");
+  await expect(page.getByLabel("Java ruleset")).toHaveValue("26.3");
   await page.getByLabel("Target item").selectOption("sword");
   await addEnchantment(page, "Sharpness");
   await addEnchantment(page, "Mending");
@@ -97,6 +98,7 @@ test("Quick Plan calculates, focuses results, and restores a share link", async 
   await expect.poll(() => page.evaluate(() => window.location.hash)).toMatch(/^#plan=v1\./u);
   const sharedUrl = page.url();
   await page.goto(sharedUrl);
+  await expect(page.getByLabel("Java ruleset")).toHaveValue("26.3");
   await expect(page.getByLabel("Target item")).toHaveValue("sword");
   await expect(page.getByText("Sharpness", { exact: true })).toBeVisible();
   await expect(
@@ -387,7 +389,9 @@ test("guide pages expose their SEO contract, worked content, and calculator CTA"
       ).toBeVisible();
     }
     const cta = page.getByRole("link", { name: "Open the Minecraft Enchantment Calculator" });
-    await expect(cta).toHaveAttribute("href", "/#calculator");
+    const href = new URL((await cta.getAttribute("href"))!, SEO_ORIGIN);
+    expect(href.hash).toBe("#calculator");
+    expect(href.searchParams.get("guide_source")).toBe(guide.path.endsWith("penalty") ? "prior_work" : "too_expensive");
     await cta.click();
     await expect(page).toHaveURL(/\/#calculator$/u);
     await expect(page.locator("#calculator")).toBeVisible();
@@ -410,7 +414,7 @@ test("the enchantment reference filters data and loads a verified build", async 
   await expect(page.getByTestId("enchantment-ledger").getByRole("heading", { name: "Density" })).toHaveCount(0);
 
   await page.getByRole("link", { name: "Load Maxed Sword in calculator" }).click();
-  await expect(page).toHaveURL(/\/#plan=v1\./u);
+  await expect(page).toHaveURL(/#plan=v1\./u);
   await expect(page.getByLabel("Target item")).toHaveValue("sword");
   await expect(page.getByText("Sharpness", { exact: true })).toBeVisible();
 });
@@ -429,6 +433,9 @@ test("homepage and guide pages have no horizontal overflow at 320px", async ({ p
     "/minecraft-prior-work-penalty",
     "/minecraft-anvil-too-expensive",
     "/minecraft-packed-ice-bricks",
+    "/minecraft-enchantments",
+    "/minecraft-silk-touch-vs-fortune",
+    "/minecraft-pickaxe-enchantments",
   ]) {
     await page.goto(path);
     await expectNoHorizontalOverflow(page);
@@ -457,6 +464,8 @@ test("server HTML, canonical metadata, sitemap, and legal robots match the SEO c
     `${SEO_ORIGIN}/minecraft-anvil-too-expensive`,
     `${SEO_ORIGIN}/minecraft-enchantments`,
     `${SEO_ORIGIN}/minecraft-packed-ice-bricks`,
+    `${SEO_ORIGIN}/minecraft-silk-touch-vs-fortune`,
+    `${SEO_ORIGIN}/minecraft-pickaxe-enchantments`,
   ]);
   for (const noindexPath of ["privacy", "terms", "disclaimer", "licenses"]) {
     expect(sitemap).not.toContain(`<loc>${SEO_ORIGIN}/${noindexPath}</loc>`);

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRightIcon, ToolIcon } from "@/components/icons";
 import { GuideLinks } from "@/components/guide-links";
+import { TrackedGuideLink } from "@/components/tracked-guide-link";
 import { loadoutPresets } from "@/content/loadout-presets";
 import { packedIceGuide, packedIceRecipes } from "@/content/packed-ice-guide";
-import { enchantmentById } from "@/data/java/26.2/enchantments";
+import { enchantmentById } from "@/data/java/catalog";
 import { formatIsoDate } from "@/lib/date-format";
 import { absoluteUrl, secondaryPageMetadata } from "@/lib/seo";
 import { encodePlanState } from "@/lib/share-state";
@@ -140,7 +141,7 @@ export default function PackedIceBricksPage() {
         <aside className="guide-cta">
           <span className="guide-cta-icon" aria-hidden="true"><ToolIcon size={38} /></span>
           <div><span className="section-kicker">READY TO LOAD</span><h3>Silk Touch Pickaxe</h3><p>Starts with a fresh pickaxe and fresh books. Use Inventory Plan if your items have already been worked.</p></div>
-          <a href={planUrl}>Load Silk Touch Pickaxe <ArrowRightIcon size={18} /></a>
+          <TrackedGuideLink href={planUrl} source="packed_ice" presetId="silk_touch_pickaxe">Load Silk Touch Pickaxe <ArrowRightIcon size={18} /></TrackedGuideLink>
         </aside>
         <p className="guide-warning">The calculator uses Java Edition {siteConfig.gameVersion} anvil rules. This is a preparation preset under that supported ruleset; it does not certify Bedrock or snapshot anvil costs.</p>
       </section>
@@ -152,7 +153,7 @@ export default function PackedIceBricksPage() {
           <details><summary>Do Packed Ice Bricks melt?</summary><p>The Bedrock Preview 26.70.21 notes explicitly describe the new bricks as non-melting decorative blocks. Do not confuse them with ordinary Ice, which has different behavior.</p></details>
           <details><summary>Does Fortune replace Silk Touch for gathering Packed Ice?</summary><p>No. The verified raw Packed Ice loot table requires Silk Touch. Fortune is not a substitute, and the two enchantments cannot coexist on a normal Survival pickaxe.</p></details>
           <details><summary>Do I have to craft bricks before using a stonecutter?</summary><p>No. Java 26.4 Snapshot 5 accepts Packed Ice directly for all five outputs. Packed Ice Bricks can also be cut into slabs, stairs, walls, or Chiseled Packed Ice.</p></details>
-          <details><summary>Does the pickaxe button calculate a Bedrock plan?</summary><p>No. It opens the existing Java 26.2 calculator with a Silk Touch pickaxe selected. The content guide and calculator have separate version coverage.</p></details>
+          <details><summary>Does the pickaxe button calculate a Bedrock plan?</summary><p>No. It opens the Java {siteConfig.gameVersion} calculator with a Silk Touch pickaxe selected. The content guide and calculator have separate version coverage.</p></details>
         </div>
       </section>
 

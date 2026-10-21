@@ -1,8 +1,9 @@
 import {
   getEnchantmentDefinition,
   isEnchantmentApplicable,
-} from "@/data/java/26.2/enchantments";
-import { getItemDefinition } from "@/data/java/26.2/items";
+  getItemDefinition,
+  isSupportedGameVersion,
+} from "@/data/java/catalog";
 import {
   areEnchantmentsCompatible,
   findCompatibilityConflicts,
@@ -84,8 +85,8 @@ function validateIngredient(
 
 export function validateSolveRequest(request: SolveRequest): string[] {
   const errors: string[] = [];
-  if (request.edition !== "java" || request.gameVersion !== "26.2") {
-    errors.push("Only Minecraft Java Edition 26.2 is supported.");
+  if (request.edition !== "java" || !isSupportedGameVersion(request.gameVersion)) {
+    return ["Only Minecraft Java Edition 26.2 and 26.3 are supported."];
   }
   if (!request.target || request.target.kind !== "target") {
     errors.push("Select exactly one target item.");

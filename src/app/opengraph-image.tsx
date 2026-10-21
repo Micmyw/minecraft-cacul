@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { siteConfig } from "@/lib/site-config";
 
-export const alt = "AnvilPilot Minecraft Enchantment Calculator for Java Edition 26.2";
+export const alt = `AnvilPilot Minecraft Enchantment Calculator for Java Edition ${siteConfig.gameVersion}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -84,7 +85,7 @@ export default function OpenGraphImage() {
             </span>
           </div>
           <span style={{ color: "#9FE870", fontSize: 24, letterSpacing: 2 }}>
-            JAVA EDITION 26.2
+            JAVA EDITION {siteConfig.gameVersion}
           </span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>

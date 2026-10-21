@@ -1,86 +1,97 @@
 # Product analytics events
 
-AnvilPilot's calculator events are production-only GA4 events. They measure the product funnel without sending a plan, its inputs, or its result steps.
+AnvilPilot's production-only GA4 events measure the calculator funnel using fixed categories. A plan, its inputs, its result steps, query parameters, and encoded URL fragments are excluded from our event payloads.
 
 ## Event catalog
 
 | Event | When it fires |
 | --- | --- |
-| `calculator_start` | Once per planner mode per page view, after the user first creates a meaningful Quick or Inventory draft. It does not fire for page load, hydration, LocalStorage restoration, share-link restoration, or rendering a saved result. |
-| `calculation_success` | Exactly once after a Calculate action returns `success`. |
-| `invalid_input` | Exactly once after a Calculate action returns `invalid-input`; it never accompanies `calculation_success`. |
-| `no_legal_plan` | Exactly once after a Calculate action returns `no-legal-plan`. |
-| `copy_steps` | Only after the result steps have been copied successfully. |
-| `share_link` | Only after the generated share URL has been copied successfully. |
-| `planner_mode_change` | After an explicit user switch between Quick and Inventory. It does not fire during initial hydration or share-link restoration. |
-| `example_loaded` | Once per explicit example-button click. It includes `example_type` and can also cause the first Quick `calculator_start` of the page view. |
+| `guide_cta_click` | An explicit click or keyboard activation on a tracked guide calculator link, including a preset link. A middle-click is also counted. Only controlled `guide_source` and optional `preset_id` are attached, plus the sanitized page address. |
+| `calculator_start` | Once per planner mode per page view, after the first meaningful draft action, homepage example load, or an explicit Calculate action on a guide-attributed draft. Page load, hydration, LocalStorage restoration, and share-link restoration alone do not fire it. |
+| `calculation_success` | Once after a Calculate action returns `success`. |
+| `invalid_input` | Once after a Calculate action returns `invalid-input`; it never accompanies `calculation_success`. |
+| `no_legal_plan` | Once after a Calculate action returns `no-legal-plan`. |
+| `copy_steps` | After result steps have been copied successfully. |
+| `share_link` | After the generated share URL has been copied successfully. |
+| `planner_mode_change` | An explicit switch between Quick and Inventory. Hydration and share restoration do not fire it. |
+| `example_loaded` | An explicit homepage example-button click. It includes `example_type` and may cause the first Quick `calculator_start`. Reference-page and guide presets use `guide_cta_click` instead. |
 
 ## Allowed parameters
 
-Every product event is rebuilt from this fixed allowlist at dispatch time. Extra runtime properties are discarded.
+The dispatcher rebuilds parameters from this fixed allowlist. It rejects invalid required categories and discards extra runtime properties. Calculator events use the first five fields; guide clicks use only source and optional preset. A valid guide attribution is also attached to subsequent events for that draft.
 
 | Parameter | Values | Meaning |
 | --- | --- | --- |
 | `planner_mode` | `quick`, `inventory` | Active planner when the action occurred. |
-| `optimization_mode` | `least_total_levels`, `preserve_future_work` | Selected solver objective. |
-| `result_quality` | `exact_optimal`, `best_found`, `not_applicable` | Solver quality for a completed result, or `not_applicable` before/for invalid input. |
+| `optimization_mode` | `least_total_levels`, `preserve_future_work` | Selected objective. |
+| `result_quality` | `exact_optimal`, `best_found`, `not_applicable` | Solver quality, or `not_applicable` before/for invalid input. |
 | `result_status` | `not_calculated`, `success`, `invalid_input`, `no_legal_plan` | Result state at the time of the action. |
-| `book_count_bucket` | `0`, `1-3`, `4-6`, `7-8`, `9+` | Coarse count of Quick enchantment books or Inventory sacrifices. |
-| `example_type` | `maxed_sword`, `fortune_pickaxe`, `survival_boots` | Optional; present only for a valid `example_loaded` event. |
+| `book_count_bucket` | `0`, `1-3`, `4-6`, `7-8`, `9+` | Coarse count of Quick books or Inventory sacrifices. |
+| `example_type` | `maxed_sword`, `fortune_pickaxe`, `survival_boots` | Only on a valid `example_loaded` event. |
+| `guide_source` | `prior_work`, `too_expensive`, `packed_ice`, `enchantments_reference`, `silk_touch_vs_fortune`, `pickaxe_enchantments` | Controlled editorial source. |
+| `preset_id` | `maxed_sword`, `fortune_pickaxe`, `silk_touch_pickaxe`, `survival_boots`, `infinity_bow`, `mending_bow`, `channeling_trident`, `riptide_trident`, `multishot_crossbow`, `density_mace` | Optional controlled ready-made build, never an arbitrary item or enchantment value. |
+| `page_location` | Production origin plus one known canonical site path | Explicitly overrides GA4's current-location default. Never includes a query or fragment. Unknown paths fall back to the homepage. |
 
-## Dispatch behavior
+## Guide attribution and share links
 
-`trackProductEvent()` returns without throwing and sends nothing unless all of these conditions are true:
+`TrackedGuideLink` retains a real, accessible anchor and a usable calculator URL before hydration. Its API is `href`, `source`, optional `presetId`, children, and normal anchor attributes. It appends only the controlled `guide_source` and optional `preset_id` query fields; the existing query and `#calculator` or `#plan=…` fragment remain usable.
 
-1. It is running in a browser on the exact production hostname `enchantmentcalculator.com`.
-2. `window.gtag` is available.
+The calculator accepts attribution only from a matching in-memory internal click or the matching same-origin guide referrer. Unknown identifiers, duplicate markers, and external/copied provenance are ignored. A claimed preset must match the restored plan's target and enchantment levels before it can attribute that plan. These checks provide bounded editorial attribution, not a signed proof of user origin.
 
-GA4 and Microsoft Clarity load automatically on the production hostname. There is no in-site consent gate or Cookie settings control. Localhost, server rendering, and an unavailable `gtag` suppress product events. Events are not queued, persisted, or backfilled.
+On arrival, the calculator removes only the reserved query fields. Attribution stays in memory for the current draft; it is never placed in LocalStorage, cookies, encoded plans, or copied share links. Switching planner modes does not transfer a source to the other draft. Loading a homepage example, starting over, or restoring another plan clears the replaced draft's attribution. Edits to an attributed draft retain its entry source. A guide visit alone does not count as calculator use; a meaningful edit or explicit Calculate action does.
+
+Copy Share Link keeps all unrelated query fields and the current encoded plan, including its Java ruleset, while excluding attribution markers. Valid legacy links restore Java 26.2; new plans default to Java 26.3. The Java ruleset selector keeps inputs, invalidates results, and removes a stale plan hash when the version changes.
+
+## Dispatch and pageviews
+
+`trackProductEvent()` and `trackGuideCtaClick()` send nothing unless the exact browser hostname is `enchantmentcalculator.com` and `window.gtag` is available. Analytics failures do not interrupt navigation or calculation. Localhost and server rendering are suppressed. There is no event queue, browser persistence, or later backfill.
+
+The production GA4 loader sets `send_page_view: false`, supplies a sanitized `page_location` default, and sends one manual `page_view` for each canonical pathname change through `usePathname`. It does not observe query or hash changes, so changing a private plan alone does not produce an application pageview. Initial referral URLs are reduced to a known canonical internal path or an external origin; query and fragment are removed. Subsequent pageviews use the previous canonical path as `page_referrer`. Each product event also overrides `page_location` explicitly.
+
+**Confirmed remote setting during local implementation, October 21, 2026:** read-only inspection found Enhanced Measurement enabled and **Web data stream → Enhanced measurement → Page views → Page changes based on browser history events** checked for the matching measurement ID. No remote setting was changed at that stage. Private report extracts are kept locally and are not part of the public repository.
+
+Because the application sends manual route pageviews, this history-pageview checkbox must be turned off in coordination with publication to prevent duplicate vendor-generated pageviews. The private property setting is distinct from `send_page_view: false` in source. Until that coordinated change and receipt verification, do not claim that production has no duplicate automatic pageviews.
+
+GA4 and Microsoft Clarity load automatically on the production hostname. There is no in-site consent or Cookie settings control. Calculator DOM is masked for Clarity. The GA4 payload and page-address guarantees above describe application calls; Clarity's vendor-side URL collection/masking was not verified and remains unknown.
 
 ## Privacy exclusions
 
-Product events never include:
+Our product events never include:
 
-- target item or enchantment IDs, names, levels, or compatibility choices;
-- a plan object, plan hash, book contents, or the order in which inputs were entered;
-- prior-work values, per-step costs, total costs, warnings, or result steps;
-- copied step text, a share URL, URL hash contents, or LocalStorage contents;
-- free-form user strings or arbitrary caller-supplied properties.
+- target item or enchantment IDs, names, levels, or compatibility selections;
+- a plan, encoded hash, book contents, input order, or ingredient IDs;
+- prior-work values, per-step or total costs, warnings, or result steps;
+- copied text, share URLs, raw URL/query/hash contents, or LocalStorage contents;
+- free text or arbitrary caller-supplied properties.
 
-Only the fixed categorical parameters documented above are eligible for dispatch.
+The named preset IDs are fixed editorial categories. They are not constructed from the user's plan.
 
-## Verify in GA4 DebugView
+## Local verification and private acceptance
 
-1. Open the GA4 property for `G-9NRJ5W0EF6`, then open **Admin → DebugView**.
-2. Enable the Google Analytics Debugger browser extension for a temporary verification session.
-3. Open `https://enchantmentcalculator.com/`; analytics loads automatically on the production hostname.
-4. Create a meaningful Quick draft, calculate it, load one example, and successfully use Copy Steps or Copy Share Link.
-5. Switch to Inventory and create a meaningful Inventory draft to verify the second `calculator_start` and `planner_mode_change`.
-6. In DebugView, confirm event order and inspect each product event's parameters. Confirm that only the allowlisted categorical fields appear and that no plan-level data is present.
-7. Disable the debugger extension after verification. Do not commit a permanent `debug_mode` setting.
+`tests/unit/product-analytics.test.ts`, `tests/unit/site-analytics.test.tsx`, `tests/integration/tracked-guide-link.test.tsx`, and `tests/integration/planner-ui.test.tsx` use mocked `gtag`. They cover controlled fields, invalid values, hostname suppression, no backfill, actual anchors, all ten presets, attribution-to-calculation/copy, share privacy, route sanitization, and legacy ruleset switching. They do not send synthetic events to the real property.
 
-DebugView receipt proves collection for the test session; it does not by itself prove that a report or dashboard has been configured.
+New `guide_cta_click` / attributed calculation receipt in GA4 DebugView: **NOT_RUN** before deployment. The private property was inspected read-only; event receipt, custom-dimension registration, and funnel configuration remain separate checks. Inspection does not prove receipt of unpublished local code.
 
-## Register event-scoped custom dimensions
+After an authorized release:
 
-In **Admin → Data display → Custom definitions**, create one event-scoped custom dimension for each exact event parameter:
+1. Open GA4 property `G-9NRJ5W0EF6` and coordinate the history-pageview setting above.
+2. Use a temporary Google Analytics Debugger session and open the production site.
+3. Open a tracked guide, click a preset, calculate, and successfully copy steps or a share link. Confirm guide click → calculator start → result → copy events and their controlled source/preset fields.
+4. Check another preset from the reference library and a homepage example. Only the homepage example emits `example_loaded`.
+5. Inspect a restored external share and a localhost session. Restoration alone does not emit a start; external attribution is ignored and localhost product events are suppressed.
+6. Inspect all product events and pageviews for query/hash/plan leakage and route duplicates. Disable the temporary debugger afterward; do not commit permanent `debug_mode`.
 
-- `planner_mode`
-- `optimization_mode`
-- `result_quality`
-- `result_status`
-- `book_count_bucket`
-- `example_type`
+A DebugView receipt proves collection for that test session. It does not prove a report or dashboard has been configured.
 
-Use a readable display name, keep the event parameter spelling exact, and allow normal GA4 processing time before relying on the dimensions in explorations.
+## Custom dimensions and funnel exploration
 
-## Create the manual funnel exploration
+In **Admin → Data display → Custom definitions**, register event-scoped dimensions for `planner_mode`, `optimization_mode`, `result_quality`, `result_status`, `book_count_bucket`, `example_type`, `guide_source`, and `preset_id`. Keep event parameter spelling exact and allow normal processing time before using them in explorations. `page_location` is a built-in GA4 field.
 
-In **Explore → Funnel exploration**, configure an open or closed funnel appropriate to the question being measured:
+An editorial funnel can use these steps:
 
-1. **Landing/session** — `session_start`, or `page_view` filtered to the landing page being evaluated.
-2. **Calculator started** — `calculator_start`.
-3. **Calculation completed** — an OR group containing `calculation_success`, `invalid_input`, and `no_legal_plan`.
-4. **Result used** — an OR group containing `copy_steps` and `share_link`.
+1. `guide_cta_click`.
+2. `calculator_start`.
+3. Any of `calculation_success`, `invalid_input`, or `no_legal_plan`.
+4. `copy_steps` or `share_link`.
 
-Add breakdowns such as `planner_mode`, `optimization_mode`, `result_quality`, and `book_count_bucket` only after the custom dimensions are available. This repository documents the manual setup; it does not create or claim a remote GA4 dashboard.
+Break down by `guide_source` and `preset_id` to inspect entry intent, and by planner/result categories to inspect completion. Use `session_start` or a canonical `page_view` as the first step for a wider site funnel. This repository documents manual setup and does not claim a remote dashboard was created.

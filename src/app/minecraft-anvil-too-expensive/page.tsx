@@ -3,7 +3,7 @@ import { AlertIcon } from "@/components/icons";
 import { GuideCta } from "@/components/guide-cta";
 import { GuideLinks } from "@/components/guide-links";
 import { tooExpensiveGuideExample } from "@/content/guide-examples";
-import { dataMetadata } from "@/data/java/26.2/metadata";
+import { dataMetadata } from "@/data/java/catalog";
 import { formatIsoDate } from "@/lib/date-format";
 import { secondaryPageMetadata } from "@/lib/seo";
 
@@ -119,7 +119,7 @@ export default function TooExpensivePage() {
       </section>
 
       <p className="guide-verification">Verified for Java Edition {dataMetadata.gameVersion} on {formatIsoDate(dataMetadata.verifiedAt)}.</p>
-      <GuideCta />
+      <GuideCta source="too_expensive" />
       <GuideLinks current="too-expensive" />
     </article>
   );

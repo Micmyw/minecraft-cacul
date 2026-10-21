@@ -12,6 +12,7 @@ const catalog = createCatalogSnapshot();
 
 const quickState: PlanStateV1 = {
   schemaVersion: 1,
+  gameVersion: "26.3",
   plannerMode: "quick",
   optimizeMode: "least-total-levels",
   targetItemId: "sword",
@@ -31,6 +32,7 @@ describe("share state", () => {
   it("round trips a versioned Inventory Plan", () => {
     const state: PlanStateV1 = {
       schemaVersion: 1,
+      gameVersion: "26.3",
       plannerMode: "inventory",
       optimizeMode: "preserve-future-work",
       target: ingredient({ id: "target", kind: "target", priorWork: 1 }),

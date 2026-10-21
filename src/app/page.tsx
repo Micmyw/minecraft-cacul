@@ -14,9 +14,7 @@ import {
   ToolIcon,
 } from "@/components/icons";
 import { CalculatorShell } from "@/features/planner/calculator-shell";
-import { enchantments } from "@/data/java/26.2/enchantments";
-import { items } from "@/data/java/26.2/items";
-import { dataMetadata } from "@/data/java/26.2/metadata";
+import { enchantments, items, dataMetadata } from "@/data/java/catalog";
 import { formatIsoDate } from "@/lib/date-format";
 import { siteConfig } from "@/lib/site-config";
 
@@ -140,8 +138,10 @@ export default function Home() {
           <span className="section-kicker">SUPPORTED RULESET</span>
           <h2>Java Edition Scope</h2>
           <p>
-            This version supports Minecraft Java Edition 26.2 enchantment costs,
-            compatibility, prior work, and mixed enchanted books. It does not
+            New plans use Minecraft Java Edition {siteConfig.gameVersion} enchantment costs,
+            compatibility, prior work, and mixed enchanted books. Existing Java 26.2
+            links and saved drafts retain their ruleset. Select the version shown in
+            the workbench before calculating. This tool does not
             calculate Bedrock rules, equipment sacrifices, renaming, material repairs,
             durability merging, mods, datapacks, or snapshots.
           </p>
@@ -160,10 +160,12 @@ export default function Home() {
           <span className="section-kicker">DEEPER GUIDES</span>
           <h2>Enchantment and gathering guides</h2>
           <div className="guide-discovery-links">
-            <Link href="/minecraft-enchantments"><span className="guide-link-icon" aria-hidden="true"><EnchantedBookIcon size={27} /></span><span className="guide-link-copy"><strong>Minecraft Enchantments Reference</strong><span>Browse all 43 Java 26.2 enchantments, item groups, costs, availability, and conflicts.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
+            <Link href="/minecraft-enchantments"><span className="guide-link-icon" aria-hidden="true"><EnchantedBookIcon size={27} /></span><span className="guide-link-copy"><strong>Minecraft Enchantments Reference</strong><span>Browse all {enchantments.length} Java {siteConfig.gameVersion} enchantments, item groups, costs, availability, and conflicts.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
             <Link href="/minecraft-prior-work-penalty"><span className="guide-link-icon" aria-hidden="true"><CompassIcon size={27} /></span><span className="guide-link-copy"><strong>Prior Work Penalty</strong><span>See the 2^n − 1 table and how combined items inherit their next prior-work count.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
             <Link href="/minecraft-anvil-too-expensive"><span className="guide-link-icon danger" aria-hidden="true"><AlertIcon size={25} /></span><span className="guide-link-copy"><strong>Why the Anvil Says Too Expensive</strong><span>Understand the 40-level single-step limit and which order problems can be fixed.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
             <Link href="/minecraft-packed-ice-bricks"><span className="guide-link-icon" aria-hidden="true"><ToolIcon size={27} /></span><span className="guide-link-copy"><strong>Packed Ice Bricks Guide</strong><span>Check preview recipes and versions, then prepare a Silk Touch pickaxe for gathering ice.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
+            <Link href="/minecraft-silk-touch-vs-fortune"><span className="guide-link-icon" aria-hidden="true"><GemIcon size={27} /></span><span className="guide-link-copy"><strong>Silk Touch vs Fortune</strong><span>Choose the right mining tool for ores and intact blocks, then load either pickaxe build.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
+            <Link href="/minecraft-pickaxe-enchantments"><span className="guide-link-icon" aria-hidden="true"><ToolIcon size={27} /></span><span className="guide-link-copy"><strong>Best Pickaxe Enchantments</strong><span>Compare two four-enchantment builds and follow a fresh-book anvil order with checked costs.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
           </div>
         </section>
         <aside className="scope-note">

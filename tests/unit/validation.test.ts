@@ -3,8 +3,8 @@ import { validateSolveRequest } from "@/domain/enchanting/validation";
 import { ingredient, request } from "../fixtures/ingredients";
 
 describe("solve request validation", () => {
-  it("accepts a valid Java 26.2 request", () => {
-    expect(validateSolveRequest(request())).toEqual([]);
+  it.each(["26.2", "26.3"] as const)("accepts a valid Java %s request", (gameVersion) => {
+    expect(validateSolveRequest(request({ gameVersion }))).toEqual([]);
   });
 
   it("requires at least one sacrifice", () => {

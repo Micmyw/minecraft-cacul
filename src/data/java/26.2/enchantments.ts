@@ -34,6 +34,22 @@ const meleeWeapon = ["sword", "spear"];
 const damage = ["sharpness", "smite", "bane_of_arthropods", "impaling", "density", "breach"];
 const armorProtection = ["protection", "blast_protection", "fire_protection", "projectile_protection"];
 
+// Keep the raw resolved exclusive_set distinct from the symmetric compatibility
+// relation below. Vanilla checks both sides; Mending, Channeling and Loyalty
+// have no own exclusive_set even though their counterparts exclude them.
+const officialExclusiveSets: Readonly<Record<string, readonly EnchantmentId[]>> = {
+  ...Object.fromEntries(damage.map((id) => [id, damage])),
+  ...Object.fromEntries(armorProtection.map((id) => [id, armorProtection])),
+  depth_strider: ["depth_strider", "frost_walker"],
+  frost_walker: ["depth_strider", "frost_walker"],
+  fortune: ["fortune", "silk_touch"],
+  silk_touch: ["fortune", "silk_touch"],
+  infinity: ["infinity", "mending"],
+  multishot: ["multishot", "piercing"],
+  piercing: ["multishot", "piercing"],
+  riptide: ["channeling", "loyalty"],
+};
+
 const weight10 = new Set([
   "efficiency", "piercing", "power", "protection", "sharpness",
 ]);
@@ -99,7 +115,7 @@ function definition(
     tradeable: !notTradeableEnchantments.has(id),
     inEnchantingTable: !notInEnchantingTable.has(id),
     supportedItemIds,
-    exclusiveSet: incompatibleWith,
+    exclusiveSet: officialExclusiveSets[id] ?? [],
     incompatibleWith,
   };
 }

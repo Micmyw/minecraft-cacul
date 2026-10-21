@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <header className="legal-header">
         <span className="section-kicker">LEGAL / PRIVACY</span>
         <h1>Privacy</h1>
-        <p className="legal-updated">Last updated: August 21, 2026</p>
+        <p className="legal-updated">Last updated: October 21, 2026</p>
         <p className="page-lede">AnvilPilot performs its calculations in your browser and does not require an account.</p>
       </header>
       <h2>Information stored on your device</h2>
@@ -25,6 +25,8 @@ export default function PrivacyPage() {
       <p>On the production site, we use Google Analytics 4 and Microsoft Clarity automatically to understand site traffic, diagnose usability problems, and improve the calculator.</p>
       <p>These services may process pages visited, referral information, approximate location, browser and device details, and interaction data using cookies or similar browser storage. Microsoft Clarity may provide heatmaps and session replays.</p>
       <p>The calculator interface is masked for Microsoft Clarity recordings. Enchantment calculations still run in your browser, and the site does not send a solver plan to an application server. Google and Microsoft process analytics data under their own privacy terms.</p>
+      <p>Our calculator events use fixed categories for planner mode, optimization, result status and quality, and a broad book-count range. Guide buttons may also identify one of our named guides and ready-made presets. We do not put your item list, enchantments, book contents, prior-work values, result steps, free text, or encoded share plan in those events.</p>
+      <p>Guide attribution lasts only within the current open calculator flow. We remove its link markers on arrival and leave it out of saved plans and copied share links. Our Google Analytics page addresses use a fixed list of site paths and exclude query parameters and URL hashes.</p>
       <h2>Analytics cookies and browser controls</h2>
       <p>AnvilPilot does not provide an in-site analytics consent or Cookie settings control. You can limit analytics through browser privacy settings, content blockers, or by clearing cookies and site data.</p>
       <ul>

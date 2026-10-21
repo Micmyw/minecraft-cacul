@@ -1,5 +1,7 @@
 # 网站升级调研与本地验收 — 2026-10-21
 
+> 后续实施：本报告保留原始审查阶段的范围和证据。Java 26.3、旧方案兼容、指南归因及两篇采矿指南的后续本地改造与验收，见 [升级实施与验收](2026-10-21-site-upgrade-completion.md)。
+
 研究对象：`https://enchantmentcalculator.com` / AnvilPilot。
 日期采用 Asia/Shanghai。依据包括线上页面 HTML、当前仓库、Mojang 官方版本清单、校验过 SHA-1 的客户端数据，以及本地生产构建的真实浏览器检查。
 

@@ -1,4 +1,5 @@
 import type { Ingredient, SolveRequest } from "@/domain/enchanting/types";
+import { DEFAULT_GAME_VERSION } from "@/data/java/versions";
 
 export function ingredient(
   overrides: Partial<Ingredient> & Pick<Ingredient, "id" | "kind">,
@@ -17,7 +18,7 @@ export function ingredient(
 export function request(overrides: Partial<SolveRequest> = {}): SolveRequest {
   return {
     edition: "java",
-    gameVersion: "26.2",
+    gameVersion: DEFAULT_GAME_VERSION,
     target: ingredient({ id: "target", kind: "target" }),
     sacrifices: [
       ingredient({

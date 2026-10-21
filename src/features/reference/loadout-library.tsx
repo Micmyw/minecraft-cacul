@@ -1,6 +1,7 @@
 import { AnvilIcon, ArrowRightIcon } from "@/components/icons";
+import { TrackedGuideLink } from "@/components/tracked-guide-link";
 import { loadoutPresets } from "@/content/loadout-presets";
-import { enchantmentById } from "@/data/java/26.2/enchantments";
+import { enchantmentById } from "@/data/java/catalog";
 import { encodePlanState } from "@/lib/share-state";
 
 const romanLevels = ["", "I", "II", "III", "IV", "V"];
@@ -35,13 +36,15 @@ export function LoadoutLibrary() {
                 </li>
               ))}
             </ul>
-            <a
+            <TrackedGuideLink
               className="loadout-link"
               href={`/#plan=${encodePlanState(preset.state)}`}
+              source="enchantments_reference"
+              presetId={preset.id}
               aria-label={`Load ${preset.label} in calculator`}
             >
               Load in calculator <ArrowRightIcon size={18} />
-            </a>
+            </TrackedGuideLink>
           </article>
         ))}
       </div>

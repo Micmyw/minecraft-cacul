@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { analyticsPageLocation, analyticsPageReferrer } from "@/lib/product-analytics";
 
 const clarityProjectId = "y3tct90a9r";
 const googleAnalyticsId = "G-9NRJ5W0EF6";
@@ -16,14 +18,18 @@ function isAnalyticsHostname(hostname: string): boolean {
   return hostname === productionHostname;
 }
 
-function loadAnalytics() {
+function loadAnalytics(pageContext: { page_location: string; page_referrer: string }) {
   const analyticsWindow = window as AnalyticsGlobals;
 
   if (!document.querySelector("#google-analytics-script")) {
     analyticsWindow.dataLayer ??= [];
     analyticsWindow.gtag ??= (...args: unknown[]) => analyticsWindow.dataLayer?.push(args);
     analyticsWindow.gtag("js", new Date());
-    analyticsWindow.gtag("config", googleAnalyticsId);
+    analyticsWindow.gtag("set", pageContext);
+    analyticsWindow.gtag("config", googleAnalyticsId, {
+      ...pageContext,
+      send_page_view: false,
+    });
 
     const googleScript = document.createElement("script");
     googleScript.id = "google-analytics-script";
@@ -54,13 +60,28 @@ function loadAnalytics() {
 type AnalyticsControlProps = { hostname?: string };
 
 export function SiteAnalytics({ hostname }: AnalyticsControlProps = {}) {
+  const pathname = usePathname();
+  const lastPageRef = useRef<string | null>(null);
   const resolvedHostname =
     hostname ?? (typeof window === "undefined" ? "" : window.location.hostname);
   const enabledHost = isAnalyticsHostname(resolvedHostname);
 
   useEffect(() => {
-    if (enabledHost) loadAnalytics();
-  }, [enabledHost]);
+    if (!enabledHost) return;
+    const location = analyticsPageLocation(pathname ?? window.location.pathname);
+    if (lastPageRef.current === location) return;
+    const pageContext = {
+      page_location: location,
+      page_referrer: lastPageRef.current ?? analyticsPageReferrer(document.referrer),
+    };
+    try {
+      loadAnalytics(pageContext);
+      const analyticsWindow = window as AnalyticsGlobals;
+      analyticsWindow.gtag?.("set", pageContext);
+      analyticsWindow.gtag?.("event", "page_view", pageContext);
+      lastPageRef.current = location;
+    } catch { /* A blocked analytics service must not interrupt the calculator. */ }
+  }, [enabledHost, pathname]);
 
   return null;
 }
