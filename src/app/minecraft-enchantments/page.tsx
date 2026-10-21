@@ -61,7 +61,7 @@ export default function EnchantmentReferencePage() {
           <span className="section-kicker">JAVA 26.2 / FIELD REFERENCE</span>
           <div className="reference-title-row"><span className="reference-title-icon" aria-hidden="true"><EnchantedBookIcon size={48} /></span><h1>Minecraft Enchantments Reference</h1></div>
           <p className="page-lede">
-            Browse the complete current Java catalog, compare book costs and
+          Browse the supported Java 26.2 catalog, compare book costs and
             availability, check conflicts, or load a verified build into the anvil
             calculator.
           </p>
@@ -80,8 +80,9 @@ export default function EnchantmentReferencePage() {
         </div>
         <p>
           IDs, max levels, costs, item tags, availability tags, and exclusive sets
-          were checked against Mojang&apos;s signed 26.2 client data. Java 26.2 remains
-          the latest stable release; snapshots are not mixed into this catalog.
+          were checked against Mojang&apos;s 26.2 client data. This is the calculator&apos;s
+          verified ruleset, not a claim that 26.2 is the latest Minecraft release.
+          New releases and snapshots are not automatically included.
         </p>
         <a href={dataMetadata.versionMetadataUrl}>View Mojang version metadata</a>
       </aside>
@@ -137,8 +138,8 @@ export default function EnchantmentReferencePage() {
             <p>Not on the same target through normal anvil rules. The calculator disables conflicting Quick Plan choices and validates real Inventory inputs.</p>
           </details>
           <details>
-            <summary>Is the 26.3 pre-release included?</summary>
-            <p>No. AnvilPilot keeps prerelease and snapshot data out of the stable 26.2 ruleset until a new release is verified.</p>
+            <summary>Are Java 26.3 and newer versions included?</summary>
+            <p>No. Java 26.3 is a released version, but this calculator still uses the verified 26.2 ruleset. A newer release needs a separate catalog and anvil-rule check before we claim support. Snapshots and Bedrock are also outside the calculator&apos;s scope.</p>
           </details>
         </div>
       </section>
@@ -147,6 +148,7 @@ export default function EnchantmentReferencePage() {
         <Link href="/#calculator">Open the anvil calculator</Link>
         <Link href="/minecraft-prior-work-penalty">Learn prior-work penalties</Link>
         <Link href="/minecraft-anvil-too-expensive">Fix Too Expensive plans</Link>
+        <Link href="/minecraft-packed-ice-bricks">Gather ice for Packed Ice Bricks</Link>
       </nav>
     </article>
   );

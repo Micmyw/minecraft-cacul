@@ -11,6 +11,7 @@ import {
   EnchantedBookIcon,
   GemIcon,
   InventoryCrateIcon,
+  ToolIcon,
 } from "@/components/icons";
 import { CalculatorShell } from "@/features/planner/calculator-shell";
 import { enchantments } from "@/data/java/26.2/enchantments";
@@ -157,11 +158,12 @@ export default function Home() {
         </section>
         <section id="guides" className="guide-discovery">
           <span className="section-kicker">DEEPER GUIDES</span>
-          <h2>Learn the anvil mechanics</h2>
+          <h2>Enchantment and gathering guides</h2>
           <div className="guide-discovery-links">
             <Link href="/minecraft-enchantments"><span className="guide-link-icon" aria-hidden="true"><EnchantedBookIcon size={27} /></span><span className="guide-link-copy"><strong>Minecraft Enchantments Reference</strong><span>Browse all 43 Java 26.2 enchantments, item groups, costs, availability, and conflicts.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
             <Link href="/minecraft-prior-work-penalty"><span className="guide-link-icon" aria-hidden="true"><CompassIcon size={27} /></span><span className="guide-link-copy"><strong>Prior Work Penalty</strong><span>See the 2^n − 1 table and how combined items inherit their next prior-work count.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
             <Link href="/minecraft-anvil-too-expensive"><span className="guide-link-icon danger" aria-hidden="true"><AlertIcon size={25} /></span><span className="guide-link-copy"><strong>Why the Anvil Says Too Expensive</strong><span>Understand the 40-level single-step limit and which order problems can be fixed.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
+            <Link href="/minecraft-packed-ice-bricks"><span className="guide-link-icon" aria-hidden="true"><ToolIcon size={27} /></span><span className="guide-link-copy"><strong>Packed Ice Bricks Guide</strong><span>Check preview recipes and versions, then prepare a Silk Touch pickaxe for gathering ice.</span></span><ArrowRightIcon className="guide-link-arrow" size={18} /></Link>
           </div>
         </section>
         <aside className="scope-note">

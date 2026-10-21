@@ -1,16 +1,16 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import { packedIceGuide } from "@/content/packed-ice-guide";
 
 const contentLastModified = new Date("2026-09-07T00:00:00.000Z");
-const guideLastModified = new Date("2026-09-07T00:00:00.000Z");
-const referenceLastModified = new Date("2026-09-07T00:00:00.000Z");
+const updatedLastModified = new Date(`${packedIceGuide.reviewedAt}T00:00:00.000Z`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteConfig.url.replace(/\/$/u, ""),
-      lastModified: contentLastModified,
+      lastModified: updatedLastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -22,21 +22,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: absoluteUrl("/minecraft-prior-work-penalty"),
-      lastModified: guideLastModified,
+      lastModified: updatedLastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: absoluteUrl("/minecraft-anvil-too-expensive"),
-      lastModified: guideLastModified,
+      lastModified: contentLastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: absoluteUrl("/minecraft-enchantments"),
-      lastModified: referenceLastModified,
+      lastModified: updatedLastModified,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: absoluteUrl(packedIceGuide.pathname),
+      lastModified: updatedLastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
   ];
 }

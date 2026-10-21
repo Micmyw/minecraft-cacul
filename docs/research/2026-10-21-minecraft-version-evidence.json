@@ -1,0 +1,336 @@
+{
+  "checkedOn": "2026-10-21",
+  "manifestUrl": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+  "latest": {
+    "release": "26.3",
+    "snapshot": "26.4-snapshot-5"
+  },
+  "versions": {
+    "26.2": {
+      "metadataUrl": "https://piston-meta.mojang.com/v1/packages/bdfd9856166b7171857c491f15479762f3abda99/26.2.json",
+      "metadataSha1": "bdfd9856166b7171857c491f15479762f3abda99",
+      "releaseTime": "2026-06-16T12:03:33+00:00",
+      "clientSha1": "2dc72797acbc1b63fc16a11c4ac393605f453754"
+    },
+    "26.3": {
+      "metadataUrl": "https://piston-meta.mojang.com/v1/packages/61fff1316bd50312624a858bbb5eb18fa45208ed/26.3.json",
+      "metadataSha1": "61fff1316bd50312624a858bbb5eb18fa45208ed",
+      "releaseTime": "2026-09-15T11:23:02+00:00",
+      "clientSha1": "e877b6a07acd633fb3bb475002175cec036e7b87"
+    },
+    "26.4-snapshot-5": {
+      "metadataUrl": "https://piston-meta.mojang.com/v1/packages/2ee2d20f6e6a37aae39238fff3286ab879a99ce6/26.4-snapshot-5.json",
+      "metadataSha1": "2ee2d20f6e6a37aae39238fff3286ab879a99ce6",
+      "releaseTime": "2026-10-20T12:15:06+00:00",
+      "clientSha1": "dabe2b9759859995565e7d01c4a96d05043718ee"
+    }
+  },
+  "java26_3Comparison": {
+    "data/minecraft/enchantment/": {
+      "oldCount": 43,
+      "newCount": 43,
+      "added": [],
+      "removed": [],
+      "changed": [
+        "data/minecraft/enchantment/bane_of_arthropods.json",
+        "data/minecraft/enchantment/blast_protection.json",
+        "data/minecraft/enchantment/channeling.json",
+        "data/minecraft/enchantment/feather_falling.json",
+        "data/minecraft/enchantment/fire_aspect.json",
+        "data/minecraft/enchantment/fire_protection.json",
+        "data/minecraft/enchantment/frost_walker.json",
+        "data/minecraft/enchantment/impaling.json",
+        "data/minecraft/enchantment/infinity.json",
+        "data/minecraft/enchantment/looting.json",
+        "data/minecraft/enchantment/lunge.json",
+        "data/minecraft/enchantment/power.json",
+        "data/minecraft/enchantment/projectile_protection.json",
+        "data/minecraft/enchantment/protection.json",
+        "data/minecraft/enchantment/punch.json",
+        "data/minecraft/enchantment/smite.json",
+        "data/minecraft/enchantment/soul_speed.json",
+        "data/minecraft/enchantment/thorns.json",
+        "data/minecraft/enchantment/unbreaking.json",
+        "data/minecraft/enchantment/wind_burst.json"
+      ]
+    },
+    "data/minecraft/tags/enchantment/": {
+      "oldCount": 22,
+      "newCount": 22,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "data/minecraft/tags/item/enchantable/": {
+      "oldCount": 21,
+      "newCount": 21,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "anvilClassIdentical": false,
+    "stableHasPackedIceBricksRecipe": false
+  },
+  "calculatorRelevantFieldChanges": {},
+  "normalizedAnvilJavapIdentical": true,
+  "snapshotRecipesAndLoot": {
+    "data/minecraft/loot_table/blocks/chiseled_packed_ice.json": {
+      "type": "minecraft:block",
+      "pools": [
+        {
+          "condition": {
+            "type": "minecraft:survives_explosion"
+          },
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:chiseled_packed_ice"
+            }
+          ],
+          "rolls": 1
+        }
+      ],
+      "random_sequence": "minecraft:blocks/chiseled_packed_ice"
+    },
+    "data/minecraft/loot_table/blocks/packed_ice_brick_slab.json": {
+      "type": "minecraft:block",
+      "pools": [
+        {
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "modifier": [
+                {
+                  "type": "minecraft:set_count",
+                  "condition": {
+                    "type": "minecraft:match_block",
+                    "blocks": "minecraft:packed_ice_brick_slab",
+                    "state": {
+                      "type": "double"
+                    }
+                  },
+                  "count": 2
+                },
+                {
+                  "type": "minecraft:explosion_decay"
+                }
+              ],
+              "name": "minecraft:packed_ice_brick_slab"
+            }
+          ],
+          "rolls": 1
+        }
+      ],
+      "random_sequence": "minecraft:blocks/packed_ice_brick_slab"
+    },
+    "data/minecraft/loot_table/blocks/packed_ice_brick_stairs.json": {
+      "type": "minecraft:block",
+      "pools": [
+        {
+          "condition": {
+            "type": "minecraft:survives_explosion"
+          },
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:packed_ice_brick_stairs"
+            }
+          ],
+          "rolls": 1
+        }
+      ],
+      "random_sequence": "minecraft:blocks/packed_ice_brick_stairs"
+    },
+    "data/minecraft/loot_table/blocks/packed_ice_brick_wall.json": {
+      "type": "minecraft:block",
+      "pools": [
+        {
+          "condition": {
+            "type": "minecraft:survives_explosion"
+          },
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:packed_ice_brick_wall"
+            }
+          ],
+          "rolls": 1
+        }
+      ],
+      "random_sequence": "minecraft:blocks/packed_ice_brick_wall"
+    },
+    "data/minecraft/loot_table/blocks/packed_ice_bricks.json": {
+      "type": "minecraft:block",
+      "pools": [
+        {
+          "condition": {
+            "type": "minecraft:survives_explosion"
+          },
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:packed_ice_bricks"
+            }
+          ],
+          "rolls": 1
+        }
+      ],
+      "random_sequence": "minecraft:blocks/packed_ice_bricks"
+    },
+    "data/minecraft/recipe/chiseled_packed_ice.json": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "key": {
+        "#": "minecraft:packed_ice_brick_slab"
+      },
+      "pattern": [
+        "#",
+        "#"
+      ],
+      "result": {
+        "id": "minecraft:chiseled_packed_ice"
+      }
+    },
+    "data/minecraft/recipe/chiseled_packed_ice_from_packed_ice_bricks_stonecutting.json": {
+      "type": "minecraft:stonecutting",
+      "ingredient": "minecraft:packed_ice_bricks",
+      "result": {
+        "id": "minecraft:chiseled_packed_ice"
+      }
+    },
+    "data/minecraft/recipe/chiseled_packed_ice_from_packed_ice_stonecutting.json": {
+      "type": "minecraft:stonecutting",
+      "ingredient": "minecraft:packed_ice",
+      "result": {
+        "id": "minecraft:chiseled_packed_ice"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_brick_slab.json": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "key": {
+        "#": "minecraft:packed_ice_bricks"
+      },
+      "pattern": [
+        "###"
+      ],
+      "result": {
+        "count": 6,
+        "id": "minecraft:packed_ice_brick_slab"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_brick_slab_from_packed_ice_bricks_stonecutting.json": {
+      "type": "minecraft:stonecutting",
+      "ingredient": "minecraft:packed_ice_bricks",
+      "result": {
+        "count": 2,
+        "id": "minecraft:packed_ice_brick_slab"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_brick_slab_from_packed_ice_stonecutting.json": {
+      "type": "minecraft:stonecutting",
+      "ingredient": "minecraft:packed_ice",
+      "result": {
+        "count": 2,
+        "id": "minecraft:packed_ice_brick_slab"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_brick_stairs.json": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "key": {
+        "#": "minecraft:packed_ice_bricks"
+      },
+      "pattern": [
+        "#  ",
+        "## ",
+        "###"
+      ],
+      "result": {
+        "count": 4,
+        "id": "minecraft:packed_ice_brick_stairs"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_brick_stairs_from_packed_ice_bricks_stonecutting.json": {
+      "type": "minecraft:stonecutting",
+      "ingredient": "minecraft:packed_ice_bricks",
+      "result": {
+        "id": "minecraft:packed_ice_brick_stairs"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_brick_stairs_from_packed_ice_stonecutting.json": {
+      "type": "minecraft:stonecutting",
+      "ingredient": "minecraft:packed_ice",
+      "result": {
+        "id": "minecraft:packed_ice_brick_stairs"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_brick_wall.json": {
+      "type": "minecraft:crafting_shaped",
+      "key": {
+        "#": "minecraft:packed_ice_bricks"
+      },
+      "pattern": [
+        "###",
+        "###"
+      ],
+      "result": {
+        "count": 6,
+        "id": "minecraft:packed_ice_brick_wall"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_brick_wall_from_packed_ice_bricks_stonecutting.json": {
+      "type": "minecraft:stonecutting",
+      "ingredient": "minecraft:packed_ice_bricks",
+      "result": {
+        "id": "minecraft:packed_ice_brick_wall"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_brick_wall_from_packed_ice_stonecutting.json": {
+      "type": "minecraft:stonecutting",
+      "ingredient": "minecraft:packed_ice",
+      "result": {
+        "id": "minecraft:packed_ice_brick_wall"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_bricks.json": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "key": {
+        "#": "minecraft:packed_ice"
+      },
+      "pattern": [
+        "##",
+        "##"
+      ],
+      "result": {
+        "count": 4,
+        "id": "minecraft:packed_ice_bricks"
+      }
+    },
+    "data/minecraft/recipe/packed_ice_bricks_from_packed_ice_stonecutting.json": {
+      "type": "minecraft:stonecutting",
+      "ingredient": "minecraft:packed_ice",
+      "result": {
+        "id": "minecraft:packed_ice_bricks"
+      }
+    },
+    "data/minecraft/loot_table/blocks/packed_ice.json": {
+      "type": "minecraft:block",
+      "pools": [
+        {
+          "condition": "minecraft:tool/can_silk_touch",
+          "entries": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:packed_ice"
+            }
+          ],
+          "rolls": 1
+        }
+      ],
+      "random_sequence": "minecraft:blocks/packed_ice"
+    }
+  },
+  "inGameRuntimeTested": false
+}

@@ -20,6 +20,7 @@ export function SiteFooter() {
           <Link href="/minecraft-enchantments">Enchantments</Link>
           <Link href="/minecraft-prior-work-penalty">Prior Work Penalty</Link>
           <Link href="/minecraft-anvil-too-expensive">Too Expensive</Link>
+          <Link href="/minecraft-packed-ice-bricks">Packed Ice Bricks</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/disclaimer">Disclaimer</Link>

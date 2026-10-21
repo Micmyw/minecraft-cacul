@@ -21,6 +21,11 @@ describe("guide page SEO and content contracts", () => {
         "Learn how Minecraft Java Edition prior work increases anvil costs, use the 2^n − 1 penalty table, and plan a cheaper enchantment order.",
       alternates: { canonical: "/minecraft-prior-work-penalty" },
       robots: { index: true, follow: true },
+      openGraph: {
+        title: "Minecraft Prior Work Penalty – Anvil Cost Table",
+        url: "/minecraft-prior-work-penalty",
+      },
+      twitter: { title: "Minecraft Prior Work Penalty – Anvil Cost Table" },
     });
     render(<PriorWorkPage />);
 
@@ -44,6 +49,11 @@ describe("guide page SEO and content contracts", () => {
         "See why a Minecraft anvil says Too Expensive, how the 40-level Survival limit works, and when a better enchantment order can fix it.",
       alternates: { canonical: "/minecraft-anvil-too-expensive" },
       robots: { index: true, follow: true },
+      openGraph: {
+        title: "Minecraft Anvil Too Expensive – Causes and Fixes",
+        url: "/minecraft-anvil-too-expensive",
+      },
+      twitter: { title: "Minecraft Anvil Too Expensive – Causes and Fixes" },
     });
     render(<TooExpensivePage />);
 
@@ -65,6 +75,7 @@ describe("guide page SEO and content contracts", () => {
       "https://enchantmentcalculator.com/minecraft-prior-work-penalty",
       "https://enchantmentcalculator.com/minecraft-anvil-too-expensive",
       "https://enchantmentcalculator.com/minecraft-enchantments",
+      "https://enchantmentcalculator.com/minecraft-packed-ice-bricks",
     ]);
   });
 
@@ -73,6 +84,7 @@ describe("guide page SEO and content contracts", () => {
     expect(screen.getByRole("link", { name: "Prior Work Penalty" })).toHaveAttribute("href", "/minecraft-prior-work-penalty");
     expect(screen.getByRole("link", { name: "Too Expensive" })).toHaveAttribute("href", "/minecraft-anvil-too-expensive");
     expect(screen.getByRole("link", { name: "Enchantments" })).toHaveAttribute("href", "/minecraft-enchantments");
+    expect(screen.getByRole("link", { name: "Packed Ice Bricks" })).toHaveAttribute("href", "/minecraft-packed-ice-bricks");
   });
 
   it("explains planner modes and result qualities as separate capabilities", () => {

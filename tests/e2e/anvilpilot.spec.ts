@@ -428,6 +428,7 @@ test("homepage and guide pages have no horizontal overflow at 320px", async ({ p
     "/",
     "/minecraft-prior-work-penalty",
     "/minecraft-anvil-too-expensive",
+    "/minecraft-packed-ice-bricks",
   ]) {
     await page.goto(path);
     await expectNoHorizontalOverflow(page);
@@ -455,6 +456,7 @@ test("server HTML, canonical metadata, sitemap, and legal robots match the SEO c
     `${SEO_ORIGIN}/minecraft-prior-work-penalty`,
     `${SEO_ORIGIN}/minecraft-anvil-too-expensive`,
     `${SEO_ORIGIN}/minecraft-enchantments`,
+    `${SEO_ORIGIN}/minecraft-packed-ice-bricks`,
   ]);
   for (const noindexPath of ["privacy", "terms", "disclaimer", "licenses"]) {
     expect(sitemap).not.toContain(`<loc>${SEO_ORIGIN}/${noindexPath}</loc>`);

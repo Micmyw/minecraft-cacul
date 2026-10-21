@@ -16,5 +16,17 @@ export function secondaryPageMetadata(
     description,
     alternates: { canonical: pathname },
     robots: { index, follow: true },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: pathname,
+      siteName: siteConfig.name,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }

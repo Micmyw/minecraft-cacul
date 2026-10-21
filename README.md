@@ -49,7 +49,7 @@ the Playwright suite in desktop Chromium and a Pixel 7 mobile profile.
 ## Data and solver provenance
 
 - Supported ruleset: Minecraft Java Edition 26.2 release
-- Data verified: 2026-08-17
+- Data verified: 2026-09-07
 - Algorithm reference: `iamcal/enchant-order`
 - Pinned upstream commit: `380c9f8639e48c6b1a668b68b6f3228753fe00fe`
 - Upstream MIT license: `licenses/iamcal-enchant-order-MIT.txt`
@@ -79,6 +79,18 @@ The first post-launch validation release adds:
 This release does not change the core solver, the Java Edition 26.2 catalog,
 the eight-book Exact Optimal / nine-or-more Best Found boundary, or the
 homepage title and H1. It also does not add indexable preset or item pages.
+
+## Packed Ice guide and October 2026 review
+
+`/minecraft-packed-ice-bricks` covers the Java 26.4 Snapshot 5 recipes and
+Bedrock Preview 26.70.21 announcement, with an existing Silk Touch pickaxe
+preset link. The guide has its own social card, source references, edition
+boundaries, and a sitemap entry. The calculator continues to support Java 26.2.
+
+The [October 21 upgrade review](docs/audits/2026-10-21-site-upgrade-review.md)
+records the current Java 26.3 release, the comparison of official client data,
+the corrected grindstone explanation, and per-page social metadata fixes.
+Local verification and production publication are recorded separately there.
 
 ## Deployment
 

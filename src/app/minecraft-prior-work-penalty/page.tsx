@@ -142,7 +142,7 @@ export default function PriorWorkPenaltyPage() {
       <section>
         <h2>Prior work FAQ</h2>
         <div className="faq-list guide-faq">
-          <details><summary>Does a grindstone reset prior work?</summary><p>A grindstone removes most enchantments but does not erase an item&apos;s prior-work history. Enter the count the item actually carries.</p></details>
+          <details><summary>Does a grindstone reset prior work?</summary><p>For an item without curses, yes: disenchanting it with a grindstone resets its prior-work penalty to zero, but also removes its enchantments. Curses are not removed. This is a way to start over, not a way to keep a finished enchanted build and erase its anvil history.</p></details>
           <details><summary>Does combining two fresh books create prior work?</summary><p>Yes. Both inputs start at zero, and the result becomes max(0, 0) + 1, so the combined book has prior work 1.</p></details>
           <details><summary>Why combine books before the target?</summary><p>A balanced book tree can transfer several enchantments while increasing the target through fewer prior-work generations.</p></details>
           <details><summary>Is a high prior-work item always impossible?</summary><p>No. The enchantment transfer cost and both input penalties determine the step. It becomes blocked in Survival only when a single operation reaches 40 or more.</p></details>
@@ -150,6 +150,7 @@ export default function PriorWorkPenaltyPage() {
       </section>
 
       <p className="guide-verification">Verified for Java Edition {dataMetadata.gameVersion} on {formatIsoDate(dataMetadata.verifiedAt)}.</p>
+      <p className="guide-verification">Grindstone explanation corrected October 21, 2026. Mojang documented the reset in the <a href="https://feedback.minecraft.net/hc/en-us/articles/360026407492-Minecraft-Java-Edition-1-14-PRE-RELEASE-5">MC-140236 fix in Java 1.14 Pre-Release 5</a>.</p>
       <GuideCta />
       <GuideLinks current="prior-work" />
     </article>
