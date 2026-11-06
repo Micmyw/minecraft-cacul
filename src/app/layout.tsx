@@ -63,6 +63,9 @@ export const metadata: Metadata = {
     title: siteConfig.productName,
     description: "Plan Minecraft Java Edition anvil combinations with clear costs and shareable steps.",
   },
+  other: {
+    "toolfound-verify": "554f8254e9b5300613edd755fd5529fce7225e3871343ded",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
