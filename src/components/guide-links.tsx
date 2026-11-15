@@ -8,6 +8,7 @@ const guideSources = {
   "packed-ice": "packed_ice",
   "silk-touch-vs-fortune": "silk_touch_vs_fortune",
   "pickaxe-enchantments": "pickaxe_enchantments",
+  "throwing-disc": "throwing_disc",
 } as const;
 
 export function GuideLinks({
@@ -32,6 +33,9 @@ export function GuideLinks({
       )}
       {current !== "pickaxe-enchantments" && (
         <Link href="/minecraft-pickaxe-enchantments">Best Pickaxe Enchantments <ArrowRightIcon size={15} /></Link>
+      )}
+      {current !== "throwing-disc" && (
+        <Link href="/minecraft-throwing-disc">Throwing Disc Guide <ArrowRightIcon size={15} /></Link>
       )}
       <Link href="/minecraft-enchantments">Minecraft Enchantments Reference <ArrowRightIcon size={15} /></Link>
       <TrackedGuideLink href="/#calculator" source={guideSources[current]}>Minecraft Enchantment Calculator <ArrowRightIcon size={15} /></TrackedGuideLink>

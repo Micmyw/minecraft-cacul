@@ -3,6 +3,7 @@ import { absoluteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { packedIceGuide } from "@/content/packed-ice-guide";
 import { miningGuides } from "@/content/mining-guides";
+import { throwingDiscGuide } from "@/content/throwing-disc-guide";
 
 const updatedLastModified = new Date(`${packedIceGuide.reviewedAt}T00:00:00.000Z`);
 
@@ -50,5 +51,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    {
+      url: absoluteUrl(throwingDiscGuide.pathname),
+      lastModified: new Date(`${throwingDiscGuide.reviewedAt}T00:00:00.000Z`),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 }

@@ -90,6 +90,7 @@ describe("guide page SEO and content contracts", () => {
       "https://enchantmentcalculator.com/minecraft-packed-ice-bricks",
       "https://enchantmentcalculator.com/minecraft-silk-touch-vs-fortune",
       "https://enchantmentcalculator.com/minecraft-pickaxe-enchantments",
+      "https://enchantmentcalculator.com/minecraft-throwing-disc",
     ]);
   });
 
@@ -101,6 +102,7 @@ describe("guide page SEO and content contracts", () => {
     expect(screen.getByRole("link", { name: "Packed Ice Bricks" })).toHaveAttribute("href", "/minecraft-packed-ice-bricks");
     expect(screen.getByRole("link", { name: "Silk Touch vs Fortune" })).toHaveAttribute("href", "/minecraft-silk-touch-vs-fortune");
     expect(screen.getByRole("link", { name: "Pickaxe Enchantments" })).toHaveAttribute("href", "/minecraft-pickaxe-enchantments");
+    expect(screen.getByRole("link", { name: "Throwing Disc" })).toHaveAttribute("href", "/minecraft-throwing-disc");
   });
 
   it("explains planner modes and result qualities as separate capabilities", () => {

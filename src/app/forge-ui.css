@@ -1187,6 +1187,10 @@ select:focus-visible, input:focus-visible { border-color: var(--rune-cyan); }
 .guide-links a { color: var(--rune-cyan); }
 
 .guide-breadcrumbs, .guide-contents { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; color: var(--muted); }
+.throwing-disc-status { margin-top: 8px; padding: 16px !important; }
+.throwing-disc-status .section-kicker { margin-bottom: 8px; }
+.throwing-disc-status .guide-checklist { gap: 2px; }
+.throwing-disc-status .guide-verification { margin: 8px 0 0; }
 .guide-breadcrumbs { margin-bottom: 20px; font-size: 0.9rem; }
 .guide-breadcrumbs a, .guide-contents a { display: inline-flex; min-height: 44px; align-items: center; color: var(--rune-cyan); }
 .guide-contents { padding-block: 18px; border-bottom: 1px solid var(--line); }

@@ -426,6 +426,13 @@ test("the open-source license is available without runtime filesystem access", a
   await expect(page.getByText(/Copyright \(c\) 2021 Cal Henderson/i)).toBeVisible();
 });
 
+test("throwing disc announcement status fits in the first desktop screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/minecraft-throwing-disc");
+  await expect(page.locator(".page-lede")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("complementary", { name: "Throwing disc announcement status" })).toBeInViewport({ ratio: 1 });
+});
+
 test("homepage and guide pages have no horizontal overflow at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   for (const path of [
@@ -436,6 +443,7 @@ test("homepage and guide pages have no horizontal overflow at 320px", async ({ p
     "/minecraft-enchantments",
     "/minecraft-silk-touch-vs-fortune",
     "/minecraft-pickaxe-enchantments",
+    "/minecraft-throwing-disc",
   ]) {
     await page.goto(path);
     await expectNoHorizontalOverflow(page);
@@ -466,6 +474,7 @@ test("server HTML, canonical metadata, sitemap, and legal robots match the SEO c
     `${SEO_ORIGIN}/minecraft-packed-ice-bricks`,
     `${SEO_ORIGIN}/minecraft-silk-touch-vs-fortune`,
     `${SEO_ORIGIN}/minecraft-pickaxe-enchantments`,
+    `${SEO_ORIGIN}/minecraft-throwing-disc`,
   ]);
   for (const noindexPath of ["privacy", "terms", "disclaimer", "licenses"]) {
     expect(sitemap).not.toContain(`<loc>${SEO_ORIGIN}/${noindexPath}</loc>`);

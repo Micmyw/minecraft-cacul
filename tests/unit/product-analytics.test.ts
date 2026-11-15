@@ -125,7 +125,7 @@ describe("controlled guide attribution", () => {
 
   it.each<GuideSource>([
     "prior_work", "too_expensive", "packed_ice", "enchantments_reference",
-    "silk_touch_vs_fortune", "pickaxe_enchantments",
+    "silk_touch_vs_fortune", "pickaxe_enchantments", "throwing_disc",
   ])("dispatches only the source and optional preset for %s", (source) => {
     const { gtag } = stubAnalyticsWindow();
     expect(trackGuideCtaClick(source, "silk_touch_pickaxe")).toBe(true);

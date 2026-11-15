@@ -18,7 +18,8 @@ export type GuideSource =
   | "packed_ice"
   | "enchantments_reference"
   | "silk_touch_vs_fortune"
-  | "pickaxe_enchantments";
+  | "pickaxe_enchantments"
+  | "throwing_disc";
 
 export type GuideAttribution = Readonly<{
   guide_source: GuideSource;
@@ -73,6 +74,7 @@ const guidePaths: Record<GuideSource, string> = {
   enchantments_reference: "/minecraft-enchantments",
   silk_touch_vs_fortune: "/minecraft-silk-touch-vs-fortune",
   pickaxe_enchantments: "/minecraft-pickaxe-enchantments",
+  throwing_disc: "/minecraft-throwing-disc",
 };
 const analyticsPaths = new Set([
   "/", "/about", "/privacy", "/terms", "/disclaimer", "/licenses",

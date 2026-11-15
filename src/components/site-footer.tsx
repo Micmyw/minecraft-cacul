@@ -23,6 +23,7 @@ export function SiteFooter() {
           <Link href="/minecraft-packed-ice-bricks">Packed Ice Bricks</Link>
           <Link href="/minecraft-silk-touch-vs-fortune">Silk Touch vs Fortune</Link>
           <Link href="/minecraft-pickaxe-enchantments">Pickaxe Enchantments</Link>
+          <Link href="/minecraft-throwing-disc">Throwing Disc</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/disclaimer">Disclaimer</Link>

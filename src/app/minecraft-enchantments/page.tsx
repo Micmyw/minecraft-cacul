@@ -89,6 +89,8 @@ export default function EnchantmentReferencePage() {
       <EnchantmentExplorer />
       <LoadoutLibrary />
 
+      <p className="guide-warning">Looking ahead to First Drop 2027? The <Link className="inline-link" href="/minecraft-throwing-disc">Minecraft throwing disc guide</Link> covers the upcoming weapon&apos;s announced mechanics and material tiers. Its usable enchantments are Not announced, and it is not in this Java {siteConfig.gameVersion} catalog.</p>
+
       <section className="reference-notes" aria-labelledby="reference-notes-title">
         <div>
           <span className="section-kicker">READ THE LEDGER</span>
