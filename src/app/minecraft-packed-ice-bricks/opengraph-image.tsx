@@ -13,7 +13,7 @@ export default function PackedIceGuideImage() {
         <span style={{ fontSize: 82, fontWeight: 700, lineHeight: 1.04 }}>Packed Ice Bricks</span>
         <span style={{ fontSize: 34, color: "#c7d7e2", marginTop: 16 }}>Recipes, stonecutter yields &amp; Silk Touch</span>
       </div>
-      <div style={{ display: "flex", color: "#9fe870", fontSize: 24 }}>4 Packed Ice → 4 Packed Ice Bricks · Java snapshot recipe</div>
+      <div style={{ display: "flex", color: "#9fe870", fontSize: 24 }}>4 Packed Ice → 4 Packed Ice Bricks · Java 26.4 + Bedrock 26.70</div>
     </div>,
     size,
   );

@@ -1,0 +1,36 @@
+.ice-versions { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.ice-versions li { padding: 5px 11px; border: 1px solid var(--line-bright); border-radius: 999px; color: var(--rune-cyan); background: var(--panel); font-size: 0.85rem; }
+.packed-ice-guide .ice-quick { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+.ice-quick .ice-recipe { margin: 0; }
+.ice-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.packed-ice-guide .ice-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line-bright); border-radius: 8px; background: var(--panel); text-decoration: none; }
+.packed-ice-guide .ice-shortcuts a:first-child { border-color: var(--rune-cyan); }
+.packed-ice-guide .ice-shortcuts a:hover { border-color: var(--rune-cyan); text-decoration: underline; }
+.ice-recipe-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.ice-recipe-list li { min-width: 0; padding: 15px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.packed-ice-guide .ice-recipe-list h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.packed-ice-guide .ice-recipe-list p { margin: 0; }
+.packed-ice-guide .ice-yield { margin-top: 8px; color: var(--xp-green); }
+.ice-yield-table { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--panel); }
+.ice-yield-table caption { padding: 10px 0; color: var(--muted); text-align: left; }
+.ice-yield-table th, .ice-yield-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; overflow-wrap: break-word; }
+.ice-yield-table th:first-child { width: 37%; }
+.ice-yield-table thead th { color: var(--rune-cyan); }
+.ice-tip { margin-top: 16px; padding: 12px 14px; border-inline-start: 3px solid var(--xp-green); background: var(--panel); }
+@media (max-width: 680px) {
+  .packed-ice-guide { padding-top: 18px; }
+  .packed-ice-guide .guide-header { padding: 18px 16px; }
+  .packed-ice-guide .guide-header-icon { display: none; }
+  .packed-ice-guide .guide-header h1 { padding-right: 0; margin-bottom: 12px; font-size: clamp(1.95rem, 8vw, 2.7rem); }
+  .packed-ice-guide .guide-header .page-lede { margin-bottom: 0; font-size: 1rem; }
+  .packed-ice-guide .ice-versions { margin-top: 12px; }
+  .packed-ice-guide .ice-shortcuts { margin-top: 12px; }
+  .packed-ice-guide .ice-quick { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .ice-quick .ice-recipe { justify-content: flex-start; gap: 12px; }
+  .ice-quick .ice-recipe-grid { grid-template-columns: repeat(2, 44px); }
+  .ice-quick .ice-recipe-grid span { height: 44px; font-size: 0.68rem; }
+  .ice-quick .ice-recipe-result { gap: 6px; }
+  .ice-quick .ice-recipe-result strong { font-size: 2.15rem; }
+  .ice-recipe-list { grid-template-columns: 1fr; }
+  .ice-yield-table th, .ice-yield-table td { padding: 8px; font-size: 0.88rem; }
+}
