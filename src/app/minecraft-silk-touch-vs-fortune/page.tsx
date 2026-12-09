@@ -64,7 +64,7 @@ export default function SilkTouchVsFortunePage() {
           <li>If carrying Silk Touch ore home, place only the ore you intend to process, then swap to Fortune before mining it again.</li>
           <li>Watch durability. Mending needs collected experience orbs; Silk Touch itself sets mined-block experience to zero in the verified Java data.</li>
         </ol>
-        <p>For the newer ice decoration family, read the <Link className="inline-link" href="/minecraft-packed-ice-bricks">Packed Ice Bricks guide</Link>. Its snapshot and preview availability has a separate scope from this stable-version comparison.</p>
+        <p>For the newer ice decoration family, read the <Link className="inline-link" href="/minecraft-packed-ice-bricks">Packed Ice Bricks guide</Link>. It covers the stable Deep Freeze recipes in Java 26.4 and Bedrock 26.70.</p>
       </section>
 
       <section id="pickaxe-plans">

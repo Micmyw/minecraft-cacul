@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import PackedIceBricksPage, { metadata } from "@/app/minecraft-packed-ice-bricks/page";
 import { loadoutPresets } from "@/content/loadout-presets";
@@ -28,14 +28,26 @@ describe("Packed Ice guide integration", () => {
     expect(result.highestStepCost).toBeLessThan(40);
   });
 
-  it("keeps test-version content separate from the calculator's supported ruleset", () => {
-    render(<PackedIceBricksPage />);
+  it("gives the same checked recipes for stable Java and Bedrock without upgrading the calculator", () => {
+    const { container } = render(<PackedIceBricksPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("table", { name: "Packed Ice crafting recipes" })).toBeVisible();
+    expect(screen.getByText("Java 26.4", { exact: true })).toBeVisible();
+    expect(screen.getByText("Bedrock 26.70", { exact: true })).toBeVisible();
+    const nav = screen.getByRole("navigation", { name: "Recipe shortcuts" });
+    for (const [label, target] of [["Crafting table", "#recipes"], ["Stonecutter", "#stonecutter"], ["Silk Touch rules", "#gathering"]]) {
+      expect(within(nav).getByRole("link", { name: label })).toHaveAttribute("href", target);
+      expect(container.querySelector(target)).not.toBeNull();
+    }
+    expect(screen.getByRole("list", { name: "Packed Ice crafting recipes" })).toBeVisible();
+    const stonecutter = screen.getByRole("table", { name: "Outputs per stonecutter input" });
+    const brick = within(stonecutter).getByRole("row", { name: /^Bricks /u });
+    const slab = within(stonecutter).getByRole("row", { name: /^Slabs /u });
+    expect(within(brick).getAllByRole("cell").map((cell) => cell.textContent)).toEqual(["1", "Not available"]);
+    expect(within(slab).getAllByRole("cell").map((cell) => cell.textContent)).toEqual(["2", "2"]);
     expect(screen.getByText(/The calculator uses Java Edition 26.3 anvil rules/)).toBeVisible();
-    expect(screen.getByText(/not part of Java 26.3 stable/)).toBeVisible();
-    expect(screen.getByRole("link", { name: "Mojang: Java 26.4 Snapshot 5" })).toHaveAttribute("href", "https://www.minecraft.net/en-us/article/minecraft-26-4-snapshot-5");
-    expect(screen.getByRole("link", { name: "Mojang: Bedrock Preview 26.70.21" })).toHaveAttribute("href", "https://www.minecraft.net/en-us/article/minecraft-preview-26-70-21");
+    expect(screen.getByRole("link", { name: "Mojang: Java 26.4" })).toHaveAttribute("href", "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4");
+    expect(screen.getByRole("link", { name: "Mojang: Bedrock recipe data (1.26.70.3)" })).toHaveAttribute("href", "https://github.com/Mojang/bedrock-samples/tree/8f675ac1018d3c170a8cc1027421275c7867ad2b/behavior_pack/recipes");
+    expect(container).not.toHaveTextContent(/snapshot|preview/i);
   });
 
   it("publishes its own canonical, share card, and matching article and breadcrumb data", () => {
