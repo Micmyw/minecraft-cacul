@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("finds the stable ice recipes and uses the guide without horizontal scrolling", async ({ page }) => {
+  if (test.info().project.name === "mobile-chromium") await page.setViewportSize({ width: 360, height: 640 });
   await page.goto("/minecraft-packed-ice-bricks");
   await expect(page.getByRole("heading", { name: "Minecraft Packed Ice Bricks" })).toBeVisible();
   const versions = page.getByRole("list", { name: "Checked game versions" });
@@ -10,6 +11,7 @@ test("finds the stable ice recipes and uses the guide without horizontal scrolli
   const shortcuts = page.getByRole("navigation", { name: "Recipe shortcuts" });
   for (const label of ["Crafting table", "Stonecutter", "Silk Touch rules"]) {
     const target = shortcuts.getByRole("link", { name: label });
+    await expect(target).toBeInViewport();
     const bounds = await target.boundingBox();
     expect(bounds?.height).toBeGreaterThanOrEqual(44);
   }

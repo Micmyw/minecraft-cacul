@@ -80,17 +80,17 @@ export default function PackedIceBricksPage() {
           <li>Java {packedIceGuide.javaVersion}</li>
           <li>Bedrock {packedIceGuide.bedrockVersion}</li>
         </ul>
+        <nav className="ice-shortcuts" aria-label="Recipe shortcuts">
+          <a href="#recipes">Crafting table</a>
+          <a href="#stonecutter">Stonecutter</a>
+          <a href="#gathering">Silk Touch rules</a>
+        </nav>
       </header>
 
       <section className="guide-callout ice-quick" aria-labelledby="ice-short-answer">
         <div>
           <h2 id="ice-short-answer">4 Packed Ice → 4 Packed Ice Bricks</h2>
           <p>Put 4 Packed Ice in a 2 × 2 square. Making stairs or slabs? Put the raw ice straight into a stonecutter instead.</p>
-          <nav className="ice-shortcuts" aria-label="Recipe shortcuts">
-            <a href="#recipes">Crafting table</a>
-            <a href="#stonecutter">Stonecutter</a>
-            <a href="#gathering">Silk Touch rules</a>
-          </nav>
         </div>
         <div className="ice-recipe" aria-hidden="true">
           <div className="ice-recipe-grid">{[0, 1, 2, 3].map((cell) => <span key={cell}>Packed<br />Ice</span>)}</div>
