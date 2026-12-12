@@ -46,7 +46,7 @@ export function PlannerTabs({
           onClick={() => onChange(mode)}
           onKeyDown={(event) => handleKeyDown(event, mode)}
         >
-          <span className="planner-tab-icon" aria-hidden="true"><Icon size={24} /></span>
+          <span className="planner-tab-icon" aria-hidden="true"><Icon size={22} /></span>
           <span className="planner-tab-copy"><strong>{label}</strong><small aria-hidden="true">{description}</small></span>
         </button>
       ))}

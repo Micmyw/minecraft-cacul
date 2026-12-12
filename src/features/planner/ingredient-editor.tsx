@@ -1,5 +1,7 @@
 import { useId, useState } from "react";
-import { EditIcon, EnchantedBookIcon, ExpandIcon, RemoveIcon } from "@/components/icons";
+import { GearPixel } from "@/components/icons/gear-pixel";
+import { romanLevels } from "./planner-format";
+import { DuplicateIcon, EditIcon, ExpandIcon, RemoveIcon } from "@/components/icons";
 import { MAX_PRIOR_WORK, type Ingredient } from "@/domain/enchanting/types";
 import { priorWorkPenalty } from "@/domain/enchanting/prior-work";
 import type { CatalogSnapshot } from "@/workers/protocol";
@@ -11,6 +13,8 @@ export function IngredientEditor({
   catalog,
   onChange,
   onRemove,
+  onDuplicate,
+  initiallyCollapsed,
   position,
 }: {
   ingredient: Ingredient;
@@ -18,21 +22,25 @@ export function IngredientEditor({
   catalog: CatalogSnapshot;
   onChange: (ingredient: Ingredient) => void;
   onRemove: () => void;
+  onDuplicate?: () => void;
+  initiallyCollapsed: boolean;
   position: number;
 }) {
   const editorId = useId();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(initiallyCollapsed);
   const label = `Book ${position}`;
-  const enchantmentCount = ingredient.enchantments.length;
+  const summary = ingredient.enchantments.map(({ enchantmentId, level }) =>
+    `${catalog.enchantments.find((entry) => entry.id === enchantmentId)?.name ?? enchantmentId} ${romanLevels[level]}`,
+  ).join(", ");
 
   return (
     <section className={`ingredient-card${collapsed ? " is-collapsed" : ""}`}>
       <div className="ingredient-title">
-        <span className="ingredient-item-icon" aria-hidden="true"><EnchantedBookIcon size={27} /></span>
+        <span className="ingredient-item-icon" aria-hidden="true"><GearPixel itemId="book" size={28} /></span>
         <div className="ingredient-title-copy">
-          <strong>{label} · Enchanted Book</strong>
+          <strong>{label}</strong>
           <small>
-            {enchantmentCount} {enchantmentCount === 1 ? "enchantment" : "enchantments"}
+            {summary || "No enchantments yet"}
             {" · "}prior work {ingredient.priorWork}
           </small>
         </div>
@@ -47,6 +55,11 @@ export function IngredientEditor({
           {collapsed ? <EditIcon size={16} /> : <ExpandIcon size={16} />}
           {collapsed ? "Edit" : "Collapse"}
         </button>
+        {summary && onDuplicate && (
+          <button type="button" className="ingredient-toggle" aria-label={`Duplicate ${label}`} onClick={onDuplicate}>
+            <DuplicateIcon size={16} /> Duplicate
+          </button>
+        )}
         <button
           type="button"
           className="text-button danger"
@@ -63,6 +76,7 @@ export function IngredientEditor({
         </label>
         <input
           id={`${ingredient.id}-prior-work`}
+          aria-label={`${label} Prior-work count`}
           type="number"
           inputMode="numeric"
           min={0}

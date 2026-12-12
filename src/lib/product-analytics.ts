@@ -1,6 +1,16 @@
 import type { PlanStateV1, SolveResult } from "@/domain/enchanting/types";
 import type { LoadoutPresetId } from "@/content/loadout-presets";
 
+const sharingEvents = [
+  "card_open", "card_download", "card_copy", "card_native",
+  "help_copy", "build_link_open", "build_remix",
+  "challenge_open", "challenge_start", "challenge_complete", "challenge_retry",
+  "challenge_copy", "challenge_native", "challenge_link_open", "challenge_reshare", "challenge_reshare_open",
+] as const;
+const sharingSources = ["calculator", "build_link", "challenge_link"] as const;
+export type SharingEventName = typeof sharingEvents[number];
+export type SharingSource = typeof sharingSources[number];
+
 export type ProductAnalyticsEventName =
   | "calculator_start"
   | "calculation_success"
@@ -10,7 +20,8 @@ export type ProductAnalyticsEventName =
   | "share_link"
   | "planner_mode_change"
   | "example_loaded"
-  | "guide_cta_click";
+  | "guide_cta_click"
+  | SharingEventName;
 
 export type GuideSource =
   | "prior_work"
@@ -269,7 +280,7 @@ export function isMeaningfulDraftAction(
 }
 
 export function trackProductEvent(
-  name: Exclude<ProductAnalyticsEventName, "guide_cta_click">,
+  name: Exclude<ProductAnalyticsEventName, "guide_cta_click" | SharingEventName>,
   params: ProductAnalyticsParams,
 ): boolean {
   if (
@@ -300,9 +311,15 @@ export function trackGuideCtaClick(source: GuideSource, presetId?: LoadoutPreset
   return attribution ? dispatchProductEvent("guide_cta_click", attribution) : false;
 }
 
+/** Keep shared builds, custom names, scores and move sequences out of analytics. */
+export function trackSharingEvent(name: SharingEventName, source: SharingSource): boolean {
+  if (!sharingEvents.includes(name) || !sharingSources.includes(source)) return false;
+  return dispatchProductEvent(name, { share_source: source });
+}
+
 function dispatchProductEvent(
   name: ProductAnalyticsEventName,
-  params: ProductAnalyticsParams | GuideAttribution,
+  params: ProductAnalyticsParams | GuideAttribution | { share_source: SharingSource },
 ): boolean {
   if (typeof window === "undefined" || window.location.hostname !== productionHostname) return false;
   const analyticsWindow = window as ProductAnalyticsWindow;

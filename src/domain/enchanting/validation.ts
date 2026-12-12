@@ -21,6 +21,7 @@ function validateIngredient(
   targetItemId: string,
   targetEnchantments: readonly EnchantmentLevel[],
   errors: string[],
+  label = "Target",
 ): void {
   if (!ingredient.id) errors.push("Each ingredient must have an id.");
   if (
@@ -29,21 +30,21 @@ function validateIngredient(
     ingredient.priorWork > MAX_PRIOR_WORK
   ) {
     errors.push(
-      `${ingredient.id || "Ingredient"} prior work must be a safe integer between 0 and ${MAX_PRIOR_WORK}.`,
+      `${label} prior work must be a safe integer between 0 and ${MAX_PRIOR_WORK}.`,
     );
   }
   if (ingredient.kind === "book") {
     if (ingredient.itemId !== null) {
-      errors.push(`Book ${ingredient.id} cannot have an item type.`);
+      errors.push(`${label} cannot have an item type.`);
     }
   } else if (ingredient.kind === "target" && (!ingredient.itemId || !getItemDefinition(ingredient.itemId))) {
     errors.push(`Unknown item "${ingredient.itemId ?? ""}".`);
   }
   if (ingredient.kind !== "target" && ingredient.kind !== "book") {
-    errors.push(`${ingredient.id || "Ingredient"} must be an enchanted book.`);
+    errors.push(`${label} must be an enchanted book.`);
   }
   if (ingredient.kind !== "target" && ingredient.enchantments.length === 0) {
-    errors.push(`${ingredient.id} must contain at least one enchantment.`);
+    errors.push(`${label} must contain at least one enchantment.`);
   }
 
   const seen = new Set<string>();
@@ -55,7 +56,7 @@ function validateIngredient(
       continue;
     }
     if (seen.has(enchantment.enchantmentId)) {
-      errors.push(`${definition.name} appears more than once in ${ingredient.id}.`);
+      errors.push(`${definition.name} appears more than once in ${label}.`);
     }
     seen.add(enchantment.enchantmentId);
     if (
@@ -78,7 +79,7 @@ function validateIngredient(
   if (ingredient.kind === "book" && ingredient.enchantments.length > 0 && !usableOnTarget) {
     const targetName = getItemDefinition(targetItemId)?.name ?? targetItemId;
     errors.push(
-      `Book ${ingredient.id} has no enchantment that can apply to ${targetName} without conflicting with the target.`,
+      `${label} has no enchantment that can apply to ${targetName} without conflicting with the target.`,
     );
   }
 }
@@ -113,12 +114,13 @@ export function validateSolveRequest(request: SolveRequest): string[] {
     request.target.enchantments,
     errors,
   );
-  for (const sacrifice of request.sacrifices) {
+  for (const [index, sacrifice] of request.sacrifices.entries()) {
     validateIngredient(
       sacrifice,
       request.target.itemId,
       request.target.enchantments,
       errors,
+      `Book ${index + 1}`,
     );
   }
 

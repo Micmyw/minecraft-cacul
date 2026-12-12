@@ -87,11 +87,16 @@ test("Quick Plan calculates, focuses results, and restores a share link", async 
   await expect(page.getByText("Left prior work: 0").first()).toBeVisible();
   await expect(page.getByText("Right prior work: 0").first()).toBeVisible();
   await expect(page.getByText(/New prior work: [1-9]/u).first()).toBeVisible();
+  await expect(page.locator('.step-card[aria-current="step"]')).toContainText("Step 1");
+  await page.getByRole("checkbox", { name: "Mark step 1 complete" }).check();
+  await expect(page.locator('.step-card[aria-current="step"]')).toContainText("From step 1");
+  await expect(page.getByText("1 of 2 steps complete")).toBeVisible();
 
   await page.getByRole("button", { name: "Copy Steps" }).click();
   const copiedSteps = await page.evaluate(() => navigator.clipboard.readText());
   expect(copiedSteps).toContain("Left prior work: 0");
   expect(copiedSteps).toContain("Right prior work: 0");
+  expect(copiedSteps).toContain("[From step 1]");
   expect(copiedSteps).toMatch(/New prior work: [1-9]/u);
 
   await page.getByRole("button", { name: "Copy Share Link" }).click();
@@ -100,10 +105,88 @@ test("Quick Plan calculates, focuses results, and restores a share link", async 
   await page.goto(sharedUrl);
   await expect(page.getByLabel("Java ruleset")).toHaveValue("26.3");
   await expect(page.getByLabel("Target item")).toHaveValue("sword");
-  await expect(page.getByText("Sharpness", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Sharpness level")).toHaveValue("5");
   await expect(
     page.locator(".selected-enchantments").getByText("Mending", { exact: true }),
   ).toBeVisible();
+});
+
+test("a build card downloads as PNG and opens a read-only order before adopting it", async ({ page }) => {
+  await page.goto("/?keep=private");
+  await page.getByRole("button", { name: "Fortune Pickaxe" }).click();
+  await page.getByRole("button", { name: "Calculate Anvil Order" }).click();
+  await page.getByRole("button", { name: "Share build card" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Build name").fill("Midnight");
+  await expect(dialog.locator("canvas")).toHaveAccessibleName(/Midnight.*Pickaxe.*23 levels/);
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    dialog.getByRole("button", { name: "Download PNG" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("anvilpilot-pickaxe.png");
+  expect(await download.failure()).toBeNull();
+  await dialog.getByRole("button", { name: "Copy post" }).click();
+  await expect(dialog.getByRole("status")).toHaveText(/copied/);
+  const post = await page.evaluate(() => navigator.clipboard.readText());
+  expect(post).toContain("Midnight");
+  const url = post.trim().split("\n").at(-1)!;
+  expect(url).toMatch(/^http:\/\/127\.0\.0\.1:3000\/#build=v1-/);
+  expect(url).not.toMatch(/Midnight|private/);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await page.getByRole("button", { name: "Maxed Sword" }).click();
+  await page.goto(url);
+  await expect(dialog.getByText("23 levels", { exact: true })).toBeVisible();
+  await expect(dialog.locator("li")).toHaveCount(4);
+  await expect(page.locator("#quick-target")).toHaveValue("sword");
+  await dialog.getByRole("button", { name: "Use this build" }).click();
+  await expect(page.locator("#quick-target")).toHaveValue("pickaxe");
+  await expect(page.getByText("0 of 4 steps complete")).toBeVisible();
+  await page.getByRole("button", { name: "Restore previous plan" }).click();
+  await expect(page.locator("#quick-target")).toHaveValue("sword");
+});
+
+test("a four-book challenge passes a verified new score to the next player", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Anvil challenge" }).click();
+  const dialog = page.getByRole("dialog");
+  const press = (name: string | RegExp) => dialog.getByRole("button", { name, exact: true }).click();
+  const merge = async (name: string) => {
+    await press(name);
+    await press(/^Merge ·/u);
+  };
+  const invitation = async () => {
+    await press("Copy challenge");
+    await expect(dialog.getByText("Score and challenge link copied.")).toBeVisible();
+    return (await page.evaluate(() => navigator.clipboard.readText())).trim().split("\n").at(-1)!;
+  };
+  for (const name of ["Efficiency V", "Fortune III", "Unbreaking III", "Mending I"]) await merge(name);
+  const first = await invitation();
+  expect(first).toContain("#relay=v1-");
+  await page.goto(first);
+  await expect(dialog.getByText(/Friend’s score/)).toContainText("27 levels");
+  await expect(dialog.getByText(/Best order/)).toHaveCount(0);
+  await merge("Efficiency V");
+  await press("Undo");
+  await merge("Fortune III");
+  await press("Merge books");
+  await press("Mending I");
+  await press("Unbreaking III");
+  await press("Swap slots");
+  await press("Merge · 2 levels");
+  await merge("Mending I + Unbreaking III");
+  await merge("Efficiency V");
+  await expect(dialog.getByText(/Perfect order/)).toBeVisible();
+  const next = await invitation();
+  expect(next).toContain("#relay=v1r-");
+  await page.setViewportSize({ width: 320, height: 670 });
+  await page.goto(next);
+  await expect(dialog.getByText(/Friend’s score/)).toContainText("23 levels");
+  expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await page.goto("/#relay=v1r-damaged");
+  await expect(dialog.getByRole("alert")).toContainText("damaged");
+  await press("Close");
+  await expect(page.locator("#quick-target")).toHaveValue("");
 });
 
 test("all verified examples load their complete draft and calculate successfully", async ({ page }) => {
@@ -194,6 +277,7 @@ test("Inventory Plan accepts a mixed book and warns about discarded enchantments
 
   await expect(page.getByRole("heading", { name: "Your anvil work order" })).toBeVisible();
   await expect(page.getByText("Total Levels").locator("..").getByText("9", { exact: true })).toBeVisible();
+  await expect(page.locator(".anvil-slot").getByText("Book 1", { exact: true })).toBeVisible();
   await expect(page.getByText(/Power V was not applicable to Sword and was discarded/u)).toBeVisible();
 });
 
@@ -213,7 +297,7 @@ test("Quick and Inventory keep independent drafts across tab switches", async ({
 
   await page.getByRole("tab", { name: "Quick Plan" }).click();
   await expect(page.getByLabel("Target item")).toHaveValue("sword");
-  await expect(page.getByText("Sharpness", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Sharpness level")).toHaveValue("5");
 
   await page.getByRole("tab", { name: "Inventory Plan" }).click();
   await expect(page.getByLabel("Target item")).toHaveValue("pickaxe");
@@ -308,6 +392,7 @@ test("validation and Too Expensive diagnostics are visible", async ({ page }) =>
     page.locator(".result-panel").getByText("Too Expensive", { exact: true }),
   ).toBeVisible();
   await expect(page.getByText("40 levels", { exact: true })).toBeVisible();
+  await expect(page.locator(".result-panel").getByRole("checkbox")).toHaveCount(0);
 });
 
 test("LocalStorage restoration and Clear Saved Plan are deterministic", async ({ page }) => {
@@ -318,7 +403,7 @@ test("LocalStorage restoration and Clear Saved Plan are deterministic", async ({
 
   await page.reload();
   await expect(page.getByLabel("Target item")).toHaveValue("sword");
-  await expect(page.getByText("Mending", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Mending / })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Clear Saved Plan" }).click();
   await expect(page.getByRole("status")).toContainText("Saved plan cleared");
   await expect.poll(() => page.evaluate((key) => localStorage.getItem(key), SAVED_PLAN_KEY)).toBeNull();
@@ -416,7 +501,7 @@ test("the enchantment reference filters data and loads a verified build", async 
   await page.getByRole("link", { name: "Load Maxed Sword in calculator" }).click();
   await expect(page).toHaveURL(/#plan=v1\./u);
   await expect(page.getByLabel("Target item")).toHaveValue("sword");
-  await expect(page.getByText("Sharpness", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Sharpness level")).toHaveValue("5");
 });
 
 test("the open-source license is available without runtime filesystem access", async ({ page }) => {
@@ -435,6 +520,15 @@ test("throwing disc announcement status fits in the first desktop screen", async
 
 test("homepage and guide pages have no horizontal overflow at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Maxed Sword" }).click();
+  await page.getByRole("button", { name: "Review 7 books" }).click();
+  await page.getByRole("button", { name: "Calculate Anvil Order" }).click();
+  await expect(page.getByText("0 of 7 steps complete")).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await page.getByRole("button", { name: "Edit as Inventory Plan" }).click();
+  await expect(page.getByText("7 / 32 materials")).toBeVisible();
+  await expectNoHorizontalOverflow(page);
   for (const path of [
     "/",
     "/minecraft-prior-work-penalty",

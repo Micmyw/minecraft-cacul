@@ -1,3 +1,4 @@
+import { formatEnchantmentLevel } from "./combine";
 import { calculateSequentialBaseline } from "./sequential-baseline";
 import { solveExact } from "./solver-exact";
 import { solveHeuristic } from "./solver-heuristic";
@@ -7,6 +8,7 @@ import {
 } from "./search-common";
 import {
   EXACT_SEARCH_MAX_INGREDIENTS,
+  type EnchantmentLevel,
   type PlanQuality,
   type SolveRequest,
   type SolveResult,
@@ -15,6 +17,25 @@ import { validateSolveRequest } from "./validation";
 
 function uniqueWarnings(warnings: string[]): string[] {
   return [...new Set(warnings)];
+}
+
+function describeDifferences(optimized: EnchantmentLevel[], sequential: EnchantmentLevel[]) {
+  // Different merge orders can upgrade duplicate books to different levels.
+  const changed = (source: EnchantmentLevel[], other: EnchantmentLevel[]) =>
+    source
+      .filter(({ enchantmentId, level }) =>
+        !other.some((entry) => entry.enchantmentId === enchantmentId && entry.level === level),
+      )
+      .map(formatEnchantmentLevel)
+      .join(", ");
+  const planned = changed(optimized, sequential);
+  const original = changed(sequential, optimized);
+  if (planned && original) {
+    return `The optimized plan gives ${planned}. The sequential order gives ${original}.`;
+  }
+  if (planned) return `Only the optimized plan gives ${planned}.`;
+  if (original) return `Only the sequential order gives ${original}.`;
+  return null;
 }
 
 export async function solve(
@@ -41,7 +62,12 @@ export async function solve(
     const solution = outcome.solution;
     const baseline = calculateSequentialBaseline(request);
     const baselineTotalLevels = baseline.totalLevels;
+    const sequentialResult = baseline.steps.at(-1)?.result;
+    const differences = baseline.legalInSurvival && sequentialResult
+      ? describeDifferences(solution.ingredient.enchantments, sequentialResult.enchantments)
+      : null;
     const warnings = [...solution.warnings];
+    if (differences) warnings.push(differences);
     if (!exactSearch) {
       warnings.push(
         "This plan is the best deterministic result found; it is not a mathematical proof of the cheapest order.",
@@ -60,7 +86,7 @@ export async function solve(
       legalInSurvival: solution.legal,
       baselineTotalLevels,
       levelsSaved:
-        baselineTotalLevels === null
+        baselineTotalLevels === null || differences !== null
           ? null
           : baselineTotalLevels - solution.totalLevels,
       warnings: uniqueWarnings(warnings),

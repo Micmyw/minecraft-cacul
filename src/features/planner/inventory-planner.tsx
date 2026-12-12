@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState } from "react";
-import { EnchantedBookIcon, InventoryCrateIcon, PlusIcon } from "@/components/icons";
-import type { Ingredient, InventorySacrificeKind } from "@/domain/enchanting/types";
+import { useEffect, useState } from "react";
+import { EnchantedBookIcon, PlusIcon } from "@/components/icons";
+import { MAX_SACRIFICES, type Ingredient } from "@/domain/enchanting/types";
 import type { InventoryPlanStateV1 } from "@/lib/share-state";
 import type { CatalogSnapshot } from "@/workers/protocol";
 import { IngredientEditor } from "./ingredient-editor";
 import { TargetEditor } from "./target-editor";
 
-function nextId(kind: InventorySacrificeKind, ingredients: Ingredient[]): string {
+function nextId(ingredients: Ingredient[]): string {
   let index = 1;
-  while (ingredients.some((item) => item.id === `${kind}-${index}`)) index += 1;
-  return `${kind}-${index}`;
+  while (ingredients.some((item) => item.id === `book-${index}`)) index += 1;
+  return `book-${index}`;
 }
 
 export function InventoryPlanner({
@@ -21,46 +21,31 @@ export function InventoryPlanner({
   catalog: CatalogSnapshot;
   onChange: (state: InventoryPlanStateV1) => void;
 }) {
-  const pendingFocusIdRef = useRef<string | null>(null);
+  const [addedBookId, setAddedBookId] = useState<string>();
   const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
-    const ingredientId = pendingFocusIdRef.current;
-    if (!ingredientId) return;
-    document.getElementById(`${ingredientId}-prior-work`)?.focus();
-    pendingFocusIdRef.current = null;
-  }, [state.sacrifices]);
+    if (addedBookId) document.getElementById(`${addedBookId}-prior-work`)?.focus();
+  }, [addedBookId]);
 
   const updateTarget = (target: Ingredient) => {
     onChange({ ...state, target });
   };
-  const addIngredient = (kind: InventorySacrificeKind) => {
-    if (state.sacrifices.length >= 32) return;
+  const addBook = (source?: Ingredient) => {
+    if (state.sacrifices.length >= MAX_SACRIFICES) return;
     const ingredient: Ingredient = {
-      id: nextId(kind, state.sacrifices),
-      kind,
+      id: nextId([state.target, ...state.sacrifices]),
+      kind: "book",
       itemId: null,
-      enchantments: [],
-      priorWork: 0,
+      enchantments: source?.enchantments.map((entry) => ({ ...entry })) ?? [],
+      priorWork: source?.priorWork ?? 0,
     };
-    pendingFocusIdRef.current = ingredient.id;
+    setAddedBookId(ingredient.id);
     setAnnouncement(`Book ${state.sacrifices.length + 1} added. Prior-work count focused.`);
     onChange({ ...state, sacrifices: [...state.sacrifices, ingredient] });
   };
   const targetReady = Boolean(state.target.itemId);
-  const hasMaterials = state.sacrifices.length > 0;
-  const materialsReady = hasMaterials && state.sacrifices.every(
-    (ingredient) => ingredient.enchantments.length > 0,
-  );
-  const activeStage = !targetReady ? 1 : !hasMaterials ? 2 : !materialsReady ? 3 : 5;
-  const stages = [
-    "Target gear",
-    "Materials",
-    "Books",
-    "Prior work",
-    "Goal",
-    "Review",
-  ];
+  const incomplete = state.sacrifices.findIndex((book) => book.enchantments.length === 0);
   return (
     <div
       id="planner-panel-inventory"
@@ -68,34 +53,11 @@ export function InventoryPlanner({
       role="tabpanel"
       aria-labelledby="planner-tab-inventory"
     >
-      <div className="mode-intro inventory-mode-intro">
-        <span className="mode-glyph" aria-hidden="true"><InventoryCrateIcon size={25} /></span>
-        <div><strong>Use your real inventory</strong><p>Enter the gear and books you already own, including mixed enchantments and prior work.</p></div>
-      </div>
       <p className="sr-only" role="status" aria-live="polite">{announcement}</p>
-      <ol className="inventory-stage-strip" aria-label="Inventory Plan workflow">
-        {stages.map((label, index) => {
-          const stage = index + 1;
-          const isCurrent = stage === activeStage;
-          const isComplete = stage < activeStage;
-          return (
-            <li
-              className={isCurrent ? "is-active" : isComplete ? "is-complete" : undefined}
-              aria-current={isCurrent ? "step" : undefined}
-              key={label}
-            >
-              <span className="stage-number" aria-hidden="true">{String(stage).padStart(2, "0")}</span>
-              <span className="stage-label">{label}</span>
-              <span className="sr-only">{isCurrent ? " — current step" : isComplete ? " — complete" : " — upcoming"}</span>
-            </li>
-          );
-        })}
-      </ol>
-      <div className="inventory-stage-heading"><span>01</span><div><h3>Target gear</h3><p>Describe the item you are keeping.</p></div></div>
       <TargetEditor target={state.target} catalog={catalog} onChange={updateTarget} />
       {targetReady ? (
         <>
-          <div className="inventory-stage-heading materials-heading"><span>02–04</span><div><h3>Available materials</h3><p>Add the enchanted books you own, then record mixed enchantments and prior work on each one.</p></div></div>
+          <div className="section-heading"><h3>Enchanted books</h3></div>
           <p className="field-hint" role="note">
             Sacrifice books must be mutually compatible unless the target item already
             determines which conflicting enchantment is kept.
@@ -108,6 +70,8 @@ export function InventoryPlanner({
                 targetItemId={state.target.itemId}
                 catalog={catalog}
                 position={index + 1}
+                initiallyCollapsed={state.sacrifices.length > 1 && ingredient.id !== addedBookId && ingredient.enchantments.length > 0}
+                onDuplicate={state.sacrifices.length < MAX_SACRIFICES ? () => addBook(ingredient) : undefined}
                 onChange={(updated) =>
                   onChange({
                     ...state,
@@ -116,22 +80,24 @@ export function InventoryPlanner({
                     ),
                   })
                 }
-                onRemove={() =>
+                onRemove={() => {
+                  if (ingredient.id === addedBookId) setAddedBookId(undefined);
                   onChange({
                     ...state,
                     sacrifices: state.sacrifices.filter((_, itemIndex) => itemIndex !== index),
-                  })
-                }
+                  });
+                }}
               />
             ))}
           </div>
+          {incomplete >= 0 && <p className="incomplete-book">Add an enchantment to Book {incomplete + 1} or remove it to continue.</p>}
           <div className="add-ingredient-actions">
-            <button type="button" aria-label="+ Add enchanted book" onClick={() => addIngredient("book")} disabled={state.sacrifices.length >= 32}>
+            <button type="button" aria-label="+ Add enchanted book" onClick={() => addBook()} disabled={state.sacrifices.length >= MAX_SACRIFICES}>
               <PlusIcon size={18} />
               <EnchantedBookIcon size={22} />
               Add enchanted book
             </button>
-            <span>{state.sacrifices.length} / 32 materials</span>
+            <span>{state.sacrifices.length} / {MAX_SACRIFICES} materials</span>
           </div>
         </>
       ) : (

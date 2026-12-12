@@ -131,6 +131,17 @@ describe("searchable enchantment picker", () => {
     expect(screen.queryByRole("option", { name: /Sharpness/i })).not.toBeInTheDocument();
   });
 
+  it("reopens on a second click after Escape and accepts a unique search via Enter", async () => {
+    const { onSelect } = renderSearch();
+    const input = screen.getByRole("combobox", { name: "Add enchantment" });
+    const user = userEvent.setup();
+    await user.type(input, "sharp{Escape}");
+    await user.click(input);
+    expect(input).toHaveAttribute("aria-expanded", "true");
+    await user.type(input, "sharp{Enter}");
+    expect(onSelect).toHaveBeenCalledWith("sharpness");
+  });
+
   it("implements active-descendant arrow navigation and Enter selection", async () => {
     const onSelect = vi.fn();
     renderSearch({ onSelect });

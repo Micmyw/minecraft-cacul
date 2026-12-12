@@ -76,7 +76,7 @@ describe("solve request validation", () => {
           ],
         }),
       ),
-    ).toContain("Book power has no enchantment that can apply to Sword without conflicting with the target.");
+    ).toContain("Book 1 has no enchantment that can apply to Sword without conflicting with the target.");
   });
 
   it("limits Inventory plans to 32 sacrifices", () => {

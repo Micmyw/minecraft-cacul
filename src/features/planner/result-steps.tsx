@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { AnvilIcon, CheckIcon, EnchantedBookIcon, ResetIcon } from "@/components/icons";
+import { GearPixel } from "@/components/icons/gear-pixel";
+import { CheckIcon, ResetIcon } from "@/components/icons";
 import type { CombineStep } from "@/domain/enchanting/types";
 import type { CatalogSnapshot } from "@/workers/protocol";
-import { formatIngredient } from "./planner-format";
+import { formatIngredient, slotOrigin, stepSources } from "./planner-format";
 
 function costBand(cost: number): { className: string; label: string | null; detail: string | null } {
   if (cost >= 40) return {
@@ -28,18 +29,21 @@ function costBand(cost: number): { className: string; label: string | null; deta
 export function ResultSteps({
   steps,
   catalog,
+  diagnostic = false,
+  bookIds = [],
 }: {
   steps: CombineStep[];
   catalog: CatalogSnapshot;
+  diagnostic?: boolean;
+  bookIds?: string[];
 }) {
   const planKey = JSON.stringify(steps);
-  const [checklist, setChecklist] = useState({
-    planKey,
-    completed: new Set<string>(),
-  });
-  const completed = checklist.planKey === planKey
-    ? checklist.completed
-    : new Set<string>();
+  const [checklist, setChecklist] = useState({ planKey, completed: new Set<string>() });
+  const completed = checklist.planKey === planKey ? checklist.completed : new Set<string>();
+  const sources = stepSources(steps);
+  const current = steps.findIndex((step) => !completed.has(step.id));
+  const remaining = steps.reduce((cost, step) =>
+    completed.has(step.id) ? cost : cost + step.levelCost, 0);
   const toggleStep = (stepId: string) => {
     const next = new Set(completed);
     if (next.has(stepId)) next.delete(stepId);
@@ -49,67 +53,72 @@ export function ResultSteps({
 
   return (
     <div className="result-steps">
-      <h3>Step-by-step order</h3>
-      <div className="step-execution-bar">
-        <div>
-          <span>RUN CHECKLIST</span>
-          <p role="status" aria-live="polite">
-            {completed.size} of {steps.length} steps complete
-          </p>
+      {diagnostic ? (
+        <h3>Where this order gets blocked</h3>
+      ) : (
+        <div className="step-execution-bar">
+          <div>
+            <p role="status" aria-live="polite">
+              {completed.size} of {steps.length} steps complete
+            </p>
+            <span>{current === -1 ? "All done!" : `${remaining} ${remaining === 1 ? "level" : "levels"} left · Next up, step ${current + 1}`}</span>
+          </div>
+          <button
+            type="button"
+            disabled={completed.size === 0}
+            aria-label="Reset step checklist"
+            onClick={() => setChecklist({ planKey, completed: new Set() })}
+          >
+            <ResetIcon size={15} /> Reset
+          </button>
+          <progress aria-label="Anvil work order progress" max={steps.length} value={completed.size} />
         </div>
-        <progress
-          aria-label="Anvil work order progress"
-          max={steps.length}
-          value={completed.size}
-        />
-        <button
-          type="button"
-          className="text-button"
-          disabled={completed.size === 0}
-          onClick={() => setChecklist({ planKey, completed: new Set() })}
-        >
-          <ResetIcon size={15} />
-          Reset step checklist
-        </button>
-      </div>
+      )}
       {steps.map((step, index) => {
         const band = costBand(step.levelCost);
-        const isComplete = completed.has(step.id);
+        const done = completed.has(step.id);
         return (
           <article
-            className={`step-card ${band.className}${isComplete ? " is-complete" : ""}`}
+            className={`step-card ${band.className}${done ? " is-complete" : ""}`}
+            aria-current={!diagnostic && index === current ? "step" : undefined}
             key={step.id}
           >
             <div className="step-card-heading">
-              <div className="step-number"><AnvilIcon size={21} />Step {index + 1}</div>
-              <label className="step-complete-control">
-                <input
-                  type="checkbox"
-                  checked={isComplete}
-                  aria-label={`Mark step ${index + 1} complete`}
-                  onChange={() => toggleStep(step.id)}
-                />
-                <span>{isComplete && <CheckIcon size={15} />}{isComplete ? "Done" : "Mark done"}</span>
-              </label>
+              <strong>Step {index + 1}</strong>
+              <span className="step-cost">{step.levelCost} {step.levelCost === 1 ? "level" : "levels"}</span>
+              {!diagnostic && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={done}
+                    aria-label={`Mark step ${index + 1} complete`}
+                    onChange={() => toggleStep(step.id)}
+                  />
+                  {done ? "Done" : "Mark done"}
+                </label>
+              )}
             </div>
             <div className="merge-slots">
-              <div className="anvil-slot left-slot"><span><i aria-hidden="true">L</i>Left slot</span><strong><AnvilIcon size={20} />{formatIngredient(step.left, catalog)}</strong><small>Left prior work: {step.left.priorWork}</small></div>
-              <div className="anvil-slot right-slot"><span><i aria-hidden="true">R</i>Right slot</span><strong><EnchantedBookIcon size={20} />{formatIngredient(step.right, catalog)}</strong><small>Right prior work: {step.right.priorWork}</small></div>
+              {(["left", "right"] as const).map((side) => {
+                const item = step[side];
+                const origin = slotOrigin(item, sources[index][side], bookIds);
+                const name = side === "left" ? "Left" : "Right";
+                return (
+                  <div key={side} className="anvil-slot">
+                    <span><GearPixel itemId={item.itemId ?? "book"} size={23} />{name} slot</span>
+                    {origin && <b>{origin}</b>}
+                    <strong>{formatIngredient(item, catalog)}</strong>
+                    <small>{name} prior work: {item.priorWork}</small>
+                  </div>
+                );
+              })}
             </div>
-            <svg className="merge-rail" viewBox="0 0 240 42" aria-hidden="true">
-              <path d="M4 5h68l28 16h40l28-16h68M120 21v16" />
-              <circle cx="120" cy="21" r="4" />
-            </svg>
             <div className="step-result">
-              <div className="result-slot"><span>Result</span><strong><CheckIcon size={19} />{formatIngredient(step.result, catalog)}</strong><small>New prior work: {step.result.priorWork}</small></div>
-              <div className="step-cost"><span>Cost</span><strong>{step.levelCost} levels</strong></div>
+              <span><CheckIcon size={16} /> Result of step {index + 1}</span>
+              <strong>{formatIngredient(step.result, catalog)}</strong>
+              <small>New prior work: {step.result.priorWork}</small>
             </div>
-            {band.label && (
-              <div className="cost-note">
-                <strong>{band.label}</strong>
-                <span>{band.detail}</span>
-              </div>
-            )}
+            {band.label && <p className="cost-note"><strong>{band.label}</strong> {band.detail}</p>}
           </article>
         );
       })}

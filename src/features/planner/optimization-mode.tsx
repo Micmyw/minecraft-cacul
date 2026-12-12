@@ -1,5 +1,9 @@
 import type { OptimizeMode } from "@/domain/enchanting/types";
-import { CompassIcon, GemIcon } from "@/components/icons";
+
+const goals = [
+  ["least-total-levels", "Least total levels", "Spend fewer levels now."],
+  ["preserve-future-work", "Preserve future work", "Keep the final penalty low."],
+] as const;
 
 export function OptimizationMode({
   value,
@@ -11,26 +15,12 @@ export function OptimizationMode({
   return (
     <fieldset className="optimization-mode">
       <legend>Optimize for</legend>
-      <label>
-        <input
-          type="radio"
-          name="optimize-mode"
-          checked={value === "least-total-levels"}
-          onChange={() => onChange("least-total-levels")}
-        />
-        <span className="optimization-icon" aria-hidden="true"><GemIcon size={25} /></span>
-        <span><strong>Least total levels</strong><small>Spend the fewest levels across every step.</small></span>
-      </label>
-      <label>
-        <input
-          type="radio"
-          name="optimize-mode"
-          checked={value === "preserve-future-work"}
-          onChange={() => onChange("preserve-future-work")}
-        />
-        <span className="optimization-icon" aria-hidden="true"><CompassIcon size={25} /></span>
-        <span><strong>Preserve future work</strong><small>Keep the final item&apos;s prior work as low as possible.</small></span>
-      </label>
+      {goals.map(([mode, label, hint]) => (
+        <label key={mode}>
+          <input type="radio" name="optimize-mode" checked={value === mode} onChange={() => onChange(mode)} />
+          <span><strong>{label}</strong><small>{hint}</small></span>
+        </label>
+      ))}
     </fieldset>
   );
 }

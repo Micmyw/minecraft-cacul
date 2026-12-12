@@ -4,8 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { SearchIcon } from "@/components/icons";
 import type { EnchantmentLevel } from "@/domain/enchanting/types";
 import type { CatalogSnapshot } from "@/workers/protocol";
-
-const romanLevels = ["", "I", "II", "III", "IV", "V"];
+import { romanLevels } from "./planner-format";
 
 type EnchantmentSearchProps = {
   catalog: CatalogSnapshot;
@@ -110,6 +109,8 @@ export function EnchantmentSearch({
         <input
           id={`${id}-input`}
           type="search"
+          placeholder="Search enchantments"
+          onClick={() => setOpen(true)}
           value={query}
           disabled={disabled}
           autoComplete="off"
@@ -148,13 +149,18 @@ export function EnchantmentSearch({
                   : currentIndex > 0
                     ? currentIndex - 1
                     : enabledResults.length - 1;
-              setActiveEnchantmentId(enabledResults[nextIndex].id);
+              const nextId = enabledResults[nextIndex].id;
+              setActiveEnchantmentId(nextId);
+              requestAnimationFrame(() => {
+                document.getElementById(`${id}-option-${nextId}`)?.scrollIntoView?.({ block: "nearest" });
+              });
               return;
             }
 
-            if (event.key === "Enter" && open && activeResult) {
+            if (event.key === "Enter" && open && !event.nativeEvent.isComposing) {
               event.preventDefault();
-              selectEnchantment(activeResult.id);
+              const target = activeResult ?? (enabledResults.length === 1 && normalizedQuery ? enabledResults[0] : null);
+              if (target) selectEnchantment(target.id);
               return;
             }
 

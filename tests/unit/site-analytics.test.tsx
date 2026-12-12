@@ -7,6 +7,14 @@ import { SiteAnalytics } from "@/components/site-analytics";
 const navigation = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => navigation.pathname }));
 
+function getCalls() {
+  const queue = (window as Window & { dataLayer?: IArguments[] }).dataLayer ?? [];
+  for (const command of queue) {
+    expect(Object.prototype.toString.call(command)).toBe("[object Arguments]");
+  }
+  return queue.map(command => Array.from(command));
+}
+
 describe("automatic production analytics", () => {
   beforeEach(() => {
     navigation.pathname = "/";
@@ -39,7 +47,7 @@ describe("automatic production analytics", () => {
     expect(document.querySelector<HTMLScriptElement>("#microsoft-clarity-script")?.src).toContain(
       "clarity.ms/tag/y3tct90a9r",
     );
-    expect((window as Window & { dataLayer?: unknown[][] }).dataLayer).toContainEqual([
+    expect(getCalls()).toContainEqual([
       "config",
       "G-9NRJ5W0EF6",
       expect.objectContaining({ send_page_view: false, page_location: "https://enchantmentcalculator.com/" }),
@@ -53,7 +61,6 @@ describe("automatic production analytics", () => {
   it("overrides automatic location defaults and sends one sanitized pageview per route, excluding plan/hash/query changes", () => {
     window.history.replaceState(null, "", "/?private=user-input#plan=private-book-inventory");
     const { rerender } = render(<SiteAnalytics hostname="enchantmentcalculator.com" />);
-    const getCalls = () => (window as Window & { dataLayer?: unknown[][] }).dataLayer ?? [];
     expect(getCalls().filter((call) => call[0] === "event" && call[1] === "page_view")).toEqual([
       ["event", "page_view", { page_location: "https://enchantmentcalculator.com/", page_referrer: "" }],
     ]);

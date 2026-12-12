@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { BrandMark, MenuIcon } from "@/components/icons";
+import { MenuIcon } from "@/components/icons";
+import { GearPixel } from "@/components/icons/gear-pixel";
 import { siteConfig } from "@/lib/site-config";
 
 const navigation = [
@@ -31,11 +32,10 @@ export function SiteHeader() {
           aria-label={`${siteConfig.name} – ${siteConfig.productName}`}
         >
           <span className="brand-mark" aria-hidden="true">
-            <BrandMark size={38} />
+            <GearPixel itemId="anvil" size={38} />
           </span>
           <span className="brand-copy">
             <strong><span className="brand-name-anvil">Anvil</span><span className="brand-name-pilot">Pilot</span></strong>
-            <small>Enchantment workbench</small>
           </span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
@@ -50,7 +50,19 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <details className="mobile-nav-menu" ref={mobileMenuRef}>
+        <details
+          className="mobile-nav-menu"
+          ref={mobileMenuRef}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector("summary")?.focus();
+            }
+          }}
+        >
           <summary aria-label="More navigation"><MenuIcon size={22} /></summary>
           <nav aria-label="Mobile navigation">
             {navigation.slice(1).map((item) => (

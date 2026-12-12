@@ -1,7 +1,6 @@
 import type { OptimizeMode, SolveResult } from "@/domain/enchanting/types";
 import {
   AlertIcon,
-  CheckIcon,
   CopyIcon,
   ErrorIcon,
   ResetIcon,
@@ -16,12 +15,18 @@ export function ResultSummary({
   onCopyLink,
   onCopySteps,
   onStartOver,
+  onCard,
+  onHelp,
+  onChallenge,
 }: {
   result: SolveResult;
   optimizeMode: OptimizeMode;
   onCopyLink: () => void;
   onCopySteps: () => void;
   onStartOver: () => void;
+  onCard?: () => void;
+  onHelp?: () => void;
+  onChallenge?: () => void;
 }) {
   if (result.status === "invalid-input") {
     return (
@@ -50,6 +55,9 @@ export function ResultSummary({
             : "The bounded search did not find a legal order. This is not proof that no legal order exists; reduce prior work or split the plan and try again."}
         </p>
         {[...new Set(result.warnings)].map((warning) => <p className="result-warning" key={warning}>{warning}</p>)}
+        {onHelp && <button type="button" className="share-highlight" onClick={onHelp}>
+          <CopyIcon size={18} /> Copy a request for help
+        </button>}
         <div className="result-actions">
           <button type="button" className="action-share" onClick={onCopyLink}><ShareIcon size={17} />Copy Share Link</button>
           <button type="button" className="action-copy" onClick={onCopySteps}><CopyIcon size={17} />Copy Steps</button>
@@ -67,28 +75,14 @@ export function ResultSummary({
   );
   return (
     <div className="result-summary">
-      <div className="result-state-label success-state"><CheckIcon size={17} /> Survival-ready</div>
       <div className="result-title-row">
         <h3>Your anvil work order</h3>
         <PlanQualityBadge quality={result.quality} />
       </div>
-      <p className="quality-explanation">
-        {result.quality === "exact-optimal"
-          ? "The complete search was evaluated for this plan, so no better result exists under the selected objective and tie-breakers."
-          : "This is the best result found by the bounded search. A lower-cost order may still exist."}
-      </p>
-      {result.legalInSurvival && (
-        <div className="survival-banner">
-          <span className="survival-icon" aria-hidden="true"><CheckIcon size={18} /></span>
-          <p><strong>Every anvil step costs 39 levels or less.</strong><span>Ready to follow in Survival.</span></p>
-        </div>
-      )}
       <dl className="result-metrics">
         <div><dt>Total Levels</dt><dd>{result.totalLevels}</dd></div>
-        <div><dt>Highest Single Step</dt><dd>{result.highestStepCost}</dd></div>
+        <div><dt>Highest step</dt><dd>{result.highestStepCost}<small> / 39</small></dd></div>
         <div><dt>Final Prior Work</dt><dd>{result.finalPriorWork}</dd></div>
-        <div><dt>Survival Legal</dt><dd>{result.legalInSurvival ? "Yes" : "No"}</dd></div>
-        <div className="result-metric-wide"><dt>Levels Saved</dt><dd>{result.levelsSaved ?? "—"}</dd></div>
       </dl>
       <ComparisonCard
         optimized={result.totalLevels}
@@ -101,9 +95,26 @@ export function ResultSummary({
           {visibleWarnings.map((warning) => <p key={warning}><AlertIcon size={17} />{warning}</p>)}
         </div>
       )}
-      <p className="search-stat">
-        Explored {result.statistics.exploredStates.toLocaleString()} states.
-      </p>
+      <details className="search-stat">
+        <summary>How this order was chosen</summary>
+        <p>
+          {optimizeMode === "preserve-future-work"
+            ? "This plan prioritizes a low final prior-work penalty."
+            : "This plan prioritizes a low total cost."}
+          {" "}{result.quality === "exact-optimal"
+            ? "The full search found no better order for that goal."
+            : "The search was limited, so a better order may exist."}
+          {" "}All steps are within the Survival limit. The calculator checked {result.statistics.exploredStates.toLocaleString("en")} states.
+        </p>
+      </details>
+      {onCard && (
+        <div className="share-tools">
+          <button type="button" className="share-highlight" aria-haspopup="dialog" onClick={onCard}>
+            <ShareIcon size={18} /> Share build card
+          </button>
+          {onChallenge && <button type="button" aria-haspopup="dialog" onClick={onChallenge}>Play challenge</button>}
+        </div>
+      )}
       <div className="result-actions">
         <button type="button" className="action-share" onClick={onCopyLink}><ShareIcon size={17} />Copy Share Link</button>
         <button type="button" className="action-copy" onClick={onCopySteps}><CopyIcon size={17} />Copy Steps</button>

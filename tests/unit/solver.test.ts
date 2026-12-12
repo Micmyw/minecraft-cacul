@@ -46,6 +46,36 @@ const heuristicBootsBooks = distinctBooks([
 ]);
 
 describe("enchantment solver", () => {
+  it("keeps both costs but does not claim savings for a weaker enchantment", async () => {
+    const sharpness = (level: number) => [{ enchantmentId: "sharpness", level }];
+    const result = await solve(request({
+      target: ingredient({ id: "target", kind: "target", enchantments: sharpness(1) }),
+      sacrifices: [
+        ingredient({ id: "first", kind: "book", enchantments: sharpness(1) }),
+        ingredient({ id: "second", kind: "book", enchantments: sharpness(2) }),
+      ],
+    }));
+
+    expect(result).toMatchObject({
+      status: "success",
+      totalLevels: 5,
+      baselineTotalLevels: 6,
+      levelsSaved: null,
+      warnings: [expect.stringMatching(/optimized plan gives Sharpness II\. The sequential order gives Sharpness III\./i)],
+    });
+  });
+
+  it("compares costs when final enchantments match despite different prior work", async () => {
+    const result = await solve(request({ sacrifices: exactSwordBooks.slice(0, 4) }));
+
+    expect(result.status).toBe("success");
+    if (result.status !== "success") return;
+    expect(result.finalPriorWork).toBeLessThan(4);
+    expect(result.baselineTotalLevels).toBeTypeOf("number");
+    expect(result.levelsSaved).toBe(result.baselineTotalLevels! - result.totalLevels);
+    expect(result.warnings).toEqual([]);
+  });
+
   it("returns an exact optimum through eight sacrifices", async () => {
     const result = await solve(request({ sacrifices: exactSwordBooks }));
 

@@ -1,6 +1,6 @@
 // @vitest-environment-options {"url":"https://enchantmentcalculator.com/"}
 
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -113,6 +113,12 @@ function saveCalculatorDrafts(plannerMode: "quick" | "inventory" = "quick") {
     ],
   };
   localStorage.setItem(SAVED_PLAN_KEY, JSON.stringify(drafts));
+  return drafts;
+}
+
+function navigateToHash(hash: string) {
+  window.history.replaceState(null, "", `/?keep=present#${hash}`);
+  fireEvent(window, new HashChangeEvent("hashchange"));
 }
 
 function analyticsCalls() {
@@ -273,6 +279,7 @@ describe("planner UI", () => {
     expect(screen.getByRole("status")).toHaveTextContent("0 of 1 steps complete");
     await userEvent.click(screen.getByRole("checkbox", { name: "Mark step 1 complete" }));
     expect(screen.getByRole("status")).toHaveTextContent("1 of 1 steps complete");
+    expect(screen.getByText("All done!")).toBeVisible();
     expect(screen.getByRole("article")).toHaveClass("is-complete");
 
     rerender(
@@ -422,6 +429,54 @@ describe("calculator product analytics", () => {
     expect(document.querySelector<HTMLInputElement>("#book-1-prior-work")).toHaveValue(2);
   });
 
+  it("explains conflicts and can undo a change that drops books", async () => {
+    render(<CalculatorShell />);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Sword" }));
+    await user.click(screen.getByRole("button", { name: /Sharpness V/ }));
+    await user.selectOptions(screen.getByLabelText("Sharpness level"), "3");
+    expect(screen.getByRole("button", { name: /Smite.*Conflicts with Sharpness/ })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Bow" }));
+    expect(screen.queryByLabelText("Sharpness level")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Undo" }));
+    expect(screen.getByLabelText("Sharpness level")).toHaveValue("3");
+    await user.click(screen.getByRole("button", { name: "Maxed Sword" }));
+    await user.click(screen.getByRole("button", { name: "Restore previous plan" }));
+    expect(screen.getByLabelText("Sharpness level")).toHaveValue("3");
+  });
+
+  it("copies the selected books and version to Inventory and keeps duplicate edits independent", async () => {
+    workerMocks.getCatalog.mockResolvedValueOnce(createCatalogSnapshot());
+    const user = userEvent.setup();
+    render(<CalculatorShell />);
+    await user.click(await screen.findByRole("button", { name: "Fortune Pickaxe" }));
+    await user.selectOptions(screen.getByLabelText("Java ruleset"), "26.2");
+    await user.selectOptions(screen.getByLabelText("Efficiency level"), "4");
+    await user.click(screen.getByRole("button", { name: "Edit as Inventory Plan" }));
+    expect(screen.getByLabelText("Java ruleset")).toHaveValue("26.2");
+    expect(screen.getByLabelText("Target item")).toHaveValue("pickaxe");
+    await user.click(screen.getByRole("button", { name: "Duplicate Book 1" }));
+    expect(screen.getByRole("spinbutton", { name: /Book 5 Prior-work count/ })).toHaveFocus();
+    const copy = screen.getByRole("group", { name: "Book 5 enchantments" });
+    const level = copy.querySelector("select")!;
+    expect(level).toHaveValue("4");
+    await user.selectOptions(level, "2");
+    const saved = JSON.parse(localStorage.getItem(SAVED_PLAN_KEY)!);
+    expect(saved.inventory.sacrifices[0].enchantments[0].level).toBe(4);
+    expect(saved.inventory.sacrifices[4].enchantments[0].level).toBe(2);
+    expect(saved.quick.enchantments[0].level).toBe(4);
+    await user.click(screen.getByRole("tab", { name: "Quick Plan" }));
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    try {
+      await user.click(screen.getByRole("button", { name: "Edit as Inventory Plan" }));
+      expect(confirm).toHaveBeenCalledOnce();
+      expect(screen.getByRole("tab", { name: "Quick Plan" })).toHaveAttribute("aria-selected", "true");
+      expect(JSON.parse(localStorage.getItem(SAVED_PLAN_KEY)!).inventory.sacrifices).toHaveLength(5);
+    } finally {
+      confirm.mockRestore();
+    }
+  });
+
   it("maps invalid input to invalid_input and never calculation_success", async () => {
     saveCalculatorDrafts("quick");
     workerMocks.solve.mockResolvedValueOnce({
@@ -518,6 +573,7 @@ describe("calculator product analytics", () => {
     await userEvent.click(screen.getByRole("button", { name: "Copy Share Link" }));
     await screen.findByText(/Could not copy the share link/i);
     expect(analyticsCalls()).toHaveLength(0);
+    expect(window.location.hash).toBe("");
 
     await userEvent.click(screen.getByRole("button", { name: "Copy Share Link" }));
     await screen.findByText("Share link copied.");
@@ -641,8 +697,9 @@ describe("calculator product analytics", () => {
     expect(workerMocks.solve).toHaveBeenLastCalledWith(expect.objectContaining({ gameVersion: "26.2" }), expect.any(Function));
     await userEvent.selectOptions(screen.getByLabelText("Java ruleset"), "26.3");
     expect(screen.getByLabelText("Target item")).toHaveValue("sword");
-    expect(screen.getByText("Your steps will appear here")).toBeVisible();
-    expect(screen.getByText("ANVIL WORK ORDER / JAVA 26.3")).toBeVisible();
+    expect(screen.queryByText("Your anvil work order")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Books in input order")).toHaveTextContent("Sharpness V");
+    expect(screen.getByLabelText("Java ruleset")).toHaveValue("26.3");
     expect(window.location.hash).toBe("");
     expect(window.location.search).toBe("?keep=present");
     await userEvent.click(screen.getByRole("button", { name: /Calculate/i }));
@@ -670,5 +727,86 @@ describe("calculator product analytics", () => {
     await userEvent.click(screen.getByRole("button", { name: /Calculate/i }));
     await screen.findByText("Exact Optimal");
     expect(analyticsCalls()).toEqual([["event", "calculation_success", expect.not.objectContaining({ guide_source: expect.anything() })]]);
+  });
+
+  it("keeps both saved drafts when a damaged share link is opened", async () => {
+    const saved = saveCalculatorDrafts("inventory");
+    window.history.replaceState(null, "", "/#plan=v1.damaged");
+    render(<CalculatorShell />);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("damaged or incomplete");
+    expect(screen.getByRole("tab", { name: "Inventory Plan" })).toHaveAttribute("aria-selected", "true");
+    expect(document.querySelector("#book-1-prior-work")).toHaveValue(2);
+    expect(JSON.parse(localStorage.getItem(SAVED_PLAN_KEY)!)).toEqual(saved);
+  });
+
+  it("detaches stale share links on edits, mode changes and example loads, retaining other URL parameters", async () => {
+    const { quick } = saveCalculatorDrafts();
+    const hash = `plan=${encodePlanState(quick)}`;
+    window.history.replaceState(null, "", `/?keep=present#${hash}`);
+    render(<CalculatorShell />);
+    await userEvent.selectOptions(await screen.findByLabelText("Target item"), "bow");
+    expect(window.location.hash).toBe("");
+    cleanup();
+    render(<CalculatorShell />);
+    expect(await screen.findByLabelText("Target item")).toHaveValue("bow");
+
+    navigateToHash(hash);
+    await userEvent.click(screen.getByRole("tab", { name: "Inventory Plan" }));
+    expect(window.location.hash).toBe("");
+    navigateToHash(hash);
+    await userEvent.click(screen.getByRole("button", { name: "Maxed Sword" }));
+    expect(window.location.hash).toBe("");
+    expect(window.location.search).toBe("?keep=present");
+  });
+
+  it("preserves results during ordinary anchor navigation and rejects late solves after a shared plan replaces them", async () => {
+    const { inventory } = saveCalculatorDrafts();
+    render(<CalculatorShell />);
+    await userEvent.click(await screen.findByRole("button", { name: /Calculate/i }));
+    await screen.findByText("Exact Optimal");
+    navigateToHash("guides");
+    navigateToHash("calculator");
+    expect(screen.getByText("Exact Optimal")).toBeVisible();
+
+    const lateSolve = Promise.withResolvers<SolveResult>();
+    workerMocks.solve.mockReturnValueOnce(lateSolve.promise);
+    await userEvent.click(screen.getByRole("button", { name: /Calculate/i }));
+    workerMocks.cancelActive.mockClear();
+    analyticsMock().mockClear();
+    navigateToHash(`plan=${encodePlanState(inventory)}`);
+    expect(workerMocks.cancelActive).toHaveBeenCalledOnce();
+    expect(screen.getByRole("tab", { name: "Inventory Plan" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.queryByRole("button", { name: "Cancel calculation" })).not.toBeInTheDocument();
+    await act(async () => lateSolve.resolve(successResult));
+    expect(screen.queryByText("Exact Optimal")).not.toBeInTheDocument();
+    expect(analyticsCalls()).toHaveLength(0);
+  });
+
+  it("lets users retry catalog startup without saving an empty draft", async () => {
+    const saved = saveCalculatorDrafts();
+    workerMocks.getCatalog.mockRejectedValueOnce(new Error("Catalog unavailable"));
+    render(<CalculatorShell />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/could not load/i);
+    expect(workerMocks.terminate).toHaveBeenCalledOnce();
+    expect(JSON.parse(localStorage.getItem(SAVED_PLAN_KEY)!)).toEqual(saved);
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByLabelText("Target item")).toHaveValue("sword");
+  });
+
+  it("stops an unresponsive catalog worker and ignores a late startup", async () => {
+    vi.useFakeTimers();
+    try {
+      const startup = Promise.withResolvers<CatalogSnapshot>();
+      workerMocks.getCatalog.mockReturnValueOnce(startup.promise);
+      render(<CalculatorShell />);
+      await act(() => vi.advanceTimersByTimeAsync(15_000));
+      expect(workerMocks.terminate).toHaveBeenCalledOnce();
+      await act(async () => startup.resolve(catalog));
+      expect(screen.getByRole("alert")).toHaveTextContent(/could not load/i);
+      expect(localStorage.getItem(SAVED_PLAN_KEY)).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

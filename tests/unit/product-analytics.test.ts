@@ -10,9 +10,12 @@ import {
   rememberGuideClick,
   trackGuideCtaClick,
   trackProductEvent,
+  trackSharingEvent,
   withoutGuideAttribution,
   type GuideSource,
   type ProductAnalyticsParams,
+  type SharingEventName,
+  type SharingSource,
 } from "@/lib/product-analytics";
 import { loadoutPresets } from "@/content/loadout-presets";
 
@@ -115,6 +118,63 @@ describe("product analytics privacy boundary", () => {
     vi.stubGlobal("window", undefined);
     expect(() => trackProductEvent("calculator_start", allowedParams)).not.toThrow();
     expect(trackProductEvent("calculator_start", allowedParams)).toBe(false);
+  });
+});
+
+describe("sharing analytics privacy boundary", () => {
+  it.each<[SharingEventName, SharingSource]>([
+    ["card_open", "calculator"],
+    ["card_download", "calculator"],
+    ["card_copy", "calculator"],
+    ["card_native", "calculator"],
+    ["help_copy", "calculator"],
+    ["build_link_open", "build_link"],
+    ["build_remix", "build_link"],
+    ["challenge_open", "build_link"],
+    ["challenge_start", "calculator"],
+    ["challenge_complete", "challenge_link"],
+    ["challenge_retry", "challenge_link"],
+    ["challenge_copy", "calculator"],
+    ["challenge_native", "challenge_link"],
+    ["challenge_link_open", "challenge_link"],
+    ["challenge_reshare", "challenge_link"],
+    ["challenge_reshare_open", "challenge_link"],
+  ])("limits %s to the entry source and canonical page", (event, source) => {
+    const { gtag, getItem } = stubAnalyticsWindow();
+    window.location.hash = source === "challenge_link" ? "#relay=private-moves" : "#build=secret";
+    expect(trackSharingEvent(event, source)).toBe(true);
+    expect(gtag).toHaveBeenCalledExactlyOnceWith("event", event, {
+      share_source: source,
+      page_location: "https://enchantmentcalculator.com/",
+    });
+    expect(getItem).not.toHaveBeenCalled();
+  });
+
+  it("rejects runtime payloads, including events reserved for other dispatchers", () => {
+    const { gtag } = stubAnalyticsWindow();
+    for (const name of ["#relay=private", "share_link", "guide_cta_click", "toString", null]) {
+      expect(trackSharingEvent(name as SharingEventName, "calculator")).toBe(false);
+    }
+    for (const source of ["#build=private", "constructor", { name: "secret", score: 23 }, undefined]) {
+      expect(trackSharingEvent("card_copy", source as SharingSource)).toBe(false);
+    }
+    expect(gtag).not.toHaveBeenCalled();
+  });
+
+  it("uses the same production, missing gtag and failure guards as calculator events", () => {
+    vi.stubGlobal("window", undefined);
+    expect(trackSharingEvent("card_open", "calculator")).toBe(false);
+    for (const hostname of ["localhost", "enchantmentcalculator.com.invalid"]) {
+      const { gtag } = stubAnalyticsWindow({ hostname });
+      expect(trackSharingEvent("challenge_start", "calculator")).toBe(false);
+      expect(gtag).not.toHaveBeenCalled();
+    }
+    stubAnalyticsWindow({ gtag: undefined });
+    expect(trackSharingEvent("build_link_open", "build_link")).toBe(false);
+    stubAnalyticsWindow({ gtag: vi.fn(() => { throw new Error("Blocked"); }) });
+    expect(trackSharingEvent("challenge_copy", "calculator")).toBe(false);
+    const ready = stubAnalyticsWindow();
+    expect(ready.gtag).not.toHaveBeenCalled();
   });
 });
 

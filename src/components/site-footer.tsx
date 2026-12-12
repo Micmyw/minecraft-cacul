@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandMark } from "@/components/icons";
+import { GearPixel } from "@/components/icons/gear-pixel";
 import { siteConfig } from "@/lib/site-config";
 
 export function SiteFooter() {
@@ -9,9 +9,9 @@ export function SiteFooter() {
         <div>
           <Link className="brand footer-brand" href="/">
             <span className="brand-mark" aria-hidden="true">
-              <BrandMark size={40} />
+              <GearPixel itemId="anvil" size={38} />
             </span>
-            <span className="brand-copy"><strong><span className="brand-name-anvil">Anvil</span><span className="brand-name-pilot">Pilot</span></strong><small>Enchantment workbench</small></span>
+            <span className="brand-copy"><strong><span className="brand-name-anvil">Anvil</span><span className="brand-name-pilot">Pilot</span></strong></span>
           </Link>
           <p>Independent anvil planning for Minecraft {siteConfig.edition} {siteConfig.gameVersion}.</p>
         </div>

@@ -25,6 +25,7 @@ export function EnchantmentPicker({
     <fieldset className="enchantment-picker">
       <legend>{label}</legend>
       <EnchantmentSearch
+        key={itemId}
         catalog={catalog}
         itemId={itemId}
         selected={selected}

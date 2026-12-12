@@ -1,5 +1,5 @@
 import { MAX_PRIOR_WORK, type Ingredient } from "@/domain/enchanting/types";
-import { AnvilIcon } from "@/components/icons";
+import { GearPixel } from "@/components/icons/gear-pixel";
 import { priorWorkPenalty } from "@/domain/enchanting/prior-work";
 import type { CatalogSnapshot } from "@/workers/protocol";
 import { EnchantmentPicker } from "./enchantment-picker";
@@ -16,7 +16,7 @@ export function TargetEditor({
   return (
     <section className="ingredient-card target-card">
       <div className="ingredient-title">
-        <span className="ingredient-item-icon" aria-hidden="true"><AnvilIcon size={27} /></span>
+        <span className="ingredient-item-icon" aria-hidden="true"><GearPixel itemId={target.itemId ?? "anvil"} size={30} /></span>
         <div className="ingredient-title-copy"><strong>Target gear</strong><small>The item you keep</small></div>
       </div>
       <label className="field-label" htmlFor="inventory-target">Target item</label>
@@ -27,7 +27,7 @@ export function TargetEditor({
           const itemId = event.target.value;
           onChange({
             ...target,
-            itemId,
+            itemId: itemId || null,
             enchantments: target.enchantments.filter((selected) =>
               catalog.enchantments
                 .find((entry) => entry.id === selected.enchantmentId)

@@ -9,7 +9,7 @@ const googleAnalyticsId = "G-9NRJ5W0EF6";
 const productionHostname = "enchantmentcalculator.com";
 
 type AnalyticsGlobals = Window & {
-  dataLayer?: unknown[][];
+  dataLayer?: IArguments[];
   gtag?: (...args: unknown[]) => void;
   clarity?: ((...args: unknown[]) => void) & { q?: unknown[][] };
 };
@@ -23,7 +23,12 @@ function loadAnalytics(pageContext: { page_location: string; page_referrer: stri
 
   if (!document.querySelector("#google-analytics-script")) {
     analyticsWindow.dataLayer ??= [];
-    analyticsWindow.gtag ??= (...args: unknown[]) => analyticsWindow.dataLayer?.push(args);
+    analyticsWindow.gtag ??= function gtag() {
+      // The Google tag consumes command arguments objects. Plain arrays use a
+      // different dataLayer protocol and silently drop gtag config and events.
+      // eslint-disable-next-line prefer-rest-params
+      analyticsWindow.dataLayer?.push(arguments);
+    };
     analyticsWindow.gtag("js", new Date());
     analyticsWindow.gtag("set", pageContext);
     analyticsWindow.gtag("config", googleAnalyticsId, {
