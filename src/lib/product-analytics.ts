@@ -381,6 +381,19 @@ export function trackSocialShare(
   });
 }
 
+// A shared setup can restore before SiteAnalytics mounts. Hold only the
+// validated labels and canonical page in memory until the first page view.
+type SocialLanding = { share_kind: SocialShareParams["share_kind"]; share_target: SocialTarget };
+let pendingLanding: { page: string; params: SocialLanding } | undefined;
+
+export function flushSocialLanding(page: string): void {
+  const pending = pendingLanding;
+  pendingLanding = undefined;
+  if (pending?.page === page && page === analyticsPageLocation()) {
+    dispatchProductEvent("social_share_landing", pending.params);
+  }
+}
+
 /** Call after decoding a valid shared build, invitation or table setup. The
  * marker describes the link when generated, not the visitor's actual origin. */
 export function trackSocialLanding(kind: SocialShareParams["share_kind"]): boolean {
@@ -394,14 +407,19 @@ export function trackSocialLanding(kind: SocialShareParams["share_kind"]): boole
     const clean = withoutQueryKeys(search, ["via"]);
     window.history.replaceState(window.history.state, "", pathname + clean + hash);
   } catch { /* Restricted history access must not block a shared plan. */ }
-  return dispatchProductEvent("social_share_landing", { share_kind: kind, share_target: target });
+  const params = { share_kind: kind, share_target: target };
+  if (window.location.hostname === productionHostname && typeof (window as ProductAnalyticsWindow).gtag !== "function") {
+    pendingLanding = { page: analyticsPageLocation(), params };
+    return false;
+  }
+  return dispatchProductEvent("social_share_landing", params);
 }
 
 function dispatchProductEvent(
   name: ProductAnalyticsEventName,
   params: ProductAnalyticsParams | GuideAttribution | { guide_source: GuideSource; guide_action: GuideAction }
     | { share_source: SharingSource } | SocialShareParams
-    | { share_kind: SocialShareParams["share_kind"]; share_target: SocialTarget },
+    | SocialLanding,
 ): boolean {
   if (typeof window === "undefined" || window.location.hostname !== productionHostname) return false;
   const analyticsWindow = window as ProductAnalyticsWindow;

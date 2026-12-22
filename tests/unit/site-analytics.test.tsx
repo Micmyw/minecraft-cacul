@@ -1,8 +1,10 @@
 // @vitest-environment-options {"url":"https://enchantmentcalculator.com/"}
 
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SiteAnalytics } from "@/components/site-analytics";
+import { EnchantingTable } from "@/features/table/enchanting-table";
 
 const navigation = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => navigation.pathname }));
@@ -56,6 +58,39 @@ describe("automatic production analytics", () => {
     expect(screen.queryByRole("button", { name: "Allow analytics" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Only necessary" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Cookie settings" })).not.toBeInTheDocument();
+  });
+
+  it("counts a table QR landing once when the setup restores before analytics starts", () => {
+    navigation.pathname = "/minecraft-enchanting-table-calculator";
+    const hash = "#item=sword&material=iron&shelves=9&slot=2&level=8";
+    window.history.replaceState(null, "", navigation.pathname + "?via=tiktok&keep=private" + hash);
+    render(<StrictMode><EnchantingTable /><SiteAnalytics /></StrictMode>);
+
+    expect(window.location.search).toBe("?keep=private");
+    expect(window.location.hash).toBe(hash);
+    const calls = getCalls();
+    expect(calls.filter(([type]) => type === "event").map(([, name]) => name)).toEqual([
+      "page_view", "social_share_landing",
+    ]);
+    expect(calls.at(-1)).toEqual(["event", "social_share_landing", {
+      share_kind: "table", share_target: "tiktok", page_location: window.location.origin + navigation.pathname,
+    }]);
+    expect(JSON.stringify(calls)).not.toMatch(/private|via=|#item|sword/);
+  });
+
+  it("discards an early QR landing if navigation finishes on another page", () => {
+    const path = "/minecraft-enchanting-table-calculator";
+    window.history.replaceState(null, "", path + "?via=instagram#item=sword&material=iron&shelves=9&slot=2");
+    render(<EnchantingTable />).unmount();
+    expect(window.location.search).toBe("");
+    window.history.replaceState(null, "", "/");
+    const { rerender } = render(<SiteAnalytics />);
+    navigation.pathname = path;
+    window.history.replaceState(null, "", path);
+    rerender(<SiteAnalytics />);
+    expect(getCalls().filter(([type]) => type === "event").map(([, name]) => name)).toEqual([
+      "page_view", "page_view",
+    ]);
   });
 
   it("overrides automatic location defaults and sends one sanitized pageview per route, excluding plan/hash/query changes", () => {

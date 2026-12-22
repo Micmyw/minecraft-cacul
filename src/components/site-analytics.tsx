@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { analyticsPageLocation, analyticsPageReferrer } from "@/lib/product-analytics";
+import { analyticsPageLocation, analyticsPageReferrer, flushSocialLanding } from "@/lib/product-analytics";
 
 const clarityProjectId = "y3tct90a9r";
 const googleAnalyticsId = "G-9NRJ5W0EF6";
@@ -85,6 +85,7 @@ export function SiteAnalytics({ hostname }: AnalyticsControlProps = {}) {
       analyticsWindow.gtag?.("set", pageContext);
       analyticsWindow.gtag?.("event", "page_view", pageContext);
       lastPageRef.current = location;
+      flushSocialLanding(location);
     } catch { /* A blocked analytics service must not interrupt the calculator. */ }
   }, [enabledHost, pathname]);
 
