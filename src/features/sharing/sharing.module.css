@@ -16,6 +16,9 @@
   scrollbar-width: thin;
   line-height: 1.4;
 }
+@media (min-width: 780px) {
+  .dialog[data-kind=card] { width: min(calc(100% - 36px), 894px); }
+}
 .dialog::backdrop { background: #070611c9; backdrop-filter: blur(5px); }
 :global(html):has(.dialog[open]) { overflow: hidden; }
 .header, .header h2, .hero, .score, .actions, .finish, .finish b, .total, .pending, .pick {
@@ -29,6 +32,8 @@
 .header h2 { font: 700 clamp(1.05rem, 4.5vw, 1.28rem)/1.2 var(--font-display), sans-serif; }
 .close { width: 44px; margin-right: -10px; font: 400 28px/1 sans-serif; color: var(--muted); border-radius: 10px; }
 .close:hover { background: var(--tile); color: white; }
+.back { color: #d5beff; margin-top: -12px; margin-bottom: 8px; font-weight: 700; }
+.back:hover { color: white; }
 .dialog svg { flex: none; }
 .body { padding: var(--inset); overflow-wrap: anywhere; }
 .hero {
@@ -92,11 +97,9 @@
 .actions .primary:disabled { opacity: 1; background: #39354e; color: #bdb8d1; }
 .finish {margin-top: 17px;}
 .finish b { font: 700 1.7rem var(--font-block),sans-serif; }
-.pass { background: #27223e; border-radius: 12px; border: 1px solid #50426d; padding: 16px; margin-top: 17px; }
-.pass h4 { font: 700 1rem var(--font-display),sans-serif; }
+.pass { background: linear-gradient(125deg,#2a2444,#1f1d34); border-radius: 12px; border: 1px solid #50426d; padding: 16px; margin-top: 17px; }
+.pass h4 { font: 700 1.19rem var(--font-block),sans-serif; color: var(--amber-soft); }
 .pass p { margin-top: 5px; color: #d1cbea; }
-.pass textarea { background: var(--well);padding: 8px; width: 100%; border-radius: 8px; margin-top: 6px; }
-.pass .note { color: var(--xp-green); }
 @media (max-width: 430px) {
   .books button {padding: 8px; font-size: .87rem; gap: 5px;}
   .books button svg:first-child { width: 18px; }
@@ -119,7 +122,7 @@
   .header {min-height: 54px; padding-block: 4px;}
 }
 @media (max-height: 790px), (max-width: 360px) {
-  .books + .actions {
+  .dialog .books + .actions {
     position: sticky; bottom: 0; margin: 4px calc(-1 * var(--inset)) calc(-1 * var(--inset));
     padding: 12px var(--inset); background: var(--panel);
   }

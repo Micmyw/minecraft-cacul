@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { enchantments, getJavaCatalog } from "@/data/java/catalog";
 import evidence from "../../docs/research/2026-10-21-java-26.3-support.json";
+import deepFreeze from "../../docs/research/2026-12-22-java-26.4-support.json";
 
 describe("official 26.3 catalog evidence", () => {
   it("matches all solver and reference facts extracted from the verified official client", () => {
@@ -51,5 +52,26 @@ describe("official 26.3 catalog evidence", () => {
       catalogFactsIdentical: true,
       anvilJavapNormalizedSha256Identical: true,
     });
+  });
+});
+
+describe("Java 26.4 release series", () => {
+  it.each(["26.4", "26.4.1"] as const)("matches the reviewed %s client with its own metadata", (version) => {
+    const current = getJavaCatalog(version);
+    const record = deepFreeze.versions[version];
+    const baseline = deepFreeze.versions["26.3"];
+    expect(baseline.clientJarSha1).toBe(evidence.versions["26.3"].clientJarSha1);
+    expect(record.sha256).toEqual(baseline.sha256);
+    expect(record.matchesReviewedAnvil).toBe(true);
+    expect(record.anvilClassSha256).toBe(deepFreeze.versions["26.4"].anvilClassSha256);
+    expect(current.dataMetadata).toMatchObject({
+      gameVersion: version,
+      clientJarSha1: record.clientJarSha1,
+      versionMetadataSha1: record.metadataSha1,
+      dataPackVersion: record.dataPackVersion,
+      verifiedAt: deepFreeze.checkedOn,
+    });
+    expect(current.enchantments).toEqual(getJavaCatalog("26.3").enchantments);
+    expect(current.items).toEqual(getJavaCatalog("26.3").items);
   });
 });

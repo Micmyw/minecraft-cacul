@@ -2,6 +2,13 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const SAVED_PLAN_KEY = "anvilpilot:planner:v2";
 const SEO_ORIGIN = "https://enchantmentcalculator.com";
+const NEW_GUIDE_PATHS = [
+  "/minecraft-enchanting-table-calculator",
+  "/minecraft-sword-enchantments",
+  "/minecraft-boots-enchantments",
+  "/minecraft-infinity-vs-mending",
+  "/minecraft-anvil-challenge",
+];
 const browserErrors = new WeakMap<Page, string[]>();
 
 function planHash(state: unknown): string {
@@ -74,7 +81,7 @@ test.afterEach(async ({ page }) => {
 test("Quick Plan calculates, focuses results, and restores a share link", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Minecraft Enchantment Calculator");
-  await expect(page.getByLabel("Java ruleset")).toHaveValue("26.3");
+  await expect(page.getByLabel("Java ruleset")).toHaveValue("26.4.1");
   await page.getByLabel("Target item").selectOption("sword");
   await addEnchantment(page, "Sharpness");
   await addEnchantment(page, "Mending");
@@ -103,7 +110,7 @@ test("Quick Plan calculates, focuses results, and restores a share link", async 
   await expect.poll(() => page.evaluate(() => window.location.hash)).toMatch(/^#plan=v1\./u);
   const sharedUrl = page.url();
   await page.goto(sharedUrl);
-  await expect(page.getByLabel("Java ruleset")).toHaveValue("26.3");
+  await expect(page.getByLabel("Java ruleset")).toHaveValue("26.4.1");
   await expect(page.getByLabel("Target item")).toHaveValue("sword");
   await expect(page.getByLabel("Sharpness level")).toHaveValue("5");
   await expect(
@@ -148,7 +155,7 @@ test("a build card downloads as PNG and opens a read-only order before adopting 
 
 test("a four-book challenge passes a verified new score to the next player", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Anvil challenge" }).click();
+  await page.getByRole("button", { name: "Anvil challenge", exact: true }).click();
   const dialog = page.getByRole("dialog");
   const press = (name: string | RegExp) => dialog.getByRole("button", { name, exact: true }).click();
   const merge = async (name: string) => {
@@ -538,8 +545,10 @@ test("homepage and guide pages have no horizontal overflow at 320px", async ({ p
     "/minecraft-silk-touch-vs-fortune",
     "/minecraft-pickaxe-enchantments",
     "/minecraft-throwing-disc",
+    ...NEW_GUIDE_PATHS,
   ]) {
-    await page.goto(path);
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
     await expectNoHorizontalOverflow(page);
   }
 });
@@ -569,6 +578,7 @@ test("server HTML, canonical metadata, sitemap, and legal robots match the SEO c
     `${SEO_ORIGIN}/minecraft-silk-touch-vs-fortune`,
     `${SEO_ORIGIN}/minecraft-pickaxe-enchantments`,
     `${SEO_ORIGIN}/minecraft-throwing-disc`,
+    ...NEW_GUIDE_PATHS.map(path => `${SEO_ORIGIN}${path}`),
   ]);
   for (const noindexPath of ["privacy", "terms", "disclaimer", "licenses"]) {
     expect(sitemap).not.toContain(`<loc>${SEO_ORIGIN}/${noindexPath}</loc>`);

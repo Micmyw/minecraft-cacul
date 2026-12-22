@@ -2,23 +2,35 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MenuIcon } from "@/components/icons";
 import { GearPixel } from "@/components/icons/gear-pixel";
 import { siteConfig } from "@/lib/site-config";
 
 const navigation = [
   { href: "/#calculator", label: "Calculator", className: "nav-calculator" },
+  { href: "/minecraft-enchanting-table-calculator", label: "Table odds" },
   { href: "/minecraft-enchantments", label: "Enchantments" },
   { href: "/#guides", label: "Guides" },
-  { href: "/about", label: "About" },
+  { href: "/minecraft-anvil-challenge", label: "Leaderboard", className: "nav-leaderboard" },
 ] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const [showingGuides, setShowingGuides] = useState(false);
+  useEffect(() => {
+    const index = document.getElementById("guides");
+    if (!index || pathname !== "/") return;
+    const observer = new IntersectionObserver(([entry]) => setShowingGuides(entry.isIntersecting), {
+      rootMargin: "-68px 0px -220px 0px",
+    });
+    observer.observe(index);
+    return () => observer.disconnect();
+  }, [pathname]);
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   const isCurrentPage = (href: string) => {
-    if (href === "/#calculator") return pathname === "/";
+    if (href === "/#calculator") return pathname === "/" && !showingGuides;
+    if (href === "/#guides") return pathname === "/" && showingGuides;
     if (href.includes("#")) return false;
     return pathname === href;
   };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { ArrowDownIcon, EditIcon, ResetIcon, SpinnerIcon } from "@/components/icons";
 import { GearPixel } from "@/components/icons/gear-pixel";
 import { loadoutPresets } from "@/content/loadout-presets";
@@ -69,9 +69,28 @@ function replaceDraft(current: PlannerDraftsV2, state: PlanStateV1): PlannerDraf
     : { ...current, plannerMode: "inventory", inventory: state };
 }
 
+function hasMaterials(draft: PlanStateV1): boolean {
+  return draft.plannerMode === "quick"
+    ? Boolean(draft.targetItemId || draft.enchantments.length)
+    : Boolean(draft.target.itemId || draft.target.priorWork || draft.target.enchantments.length || draft.sacrifices.length);
+}
+
+type PlanReplacement = {
+  current: PlanStateV1;
+  previous: PlanStateV1;
+  previousMode: PlannerMode;
+  previousSource?: SharingSource;
+  previousAttribution?: GuideAttribution;
+};
+
+function plannerModeFromHash(hash: string): PlannerMode | undefined {
+  if (hash === "#quick") return "quick";
+  if (hash === "#inventory") return "inventory";
+}
+
 function detachSharedPlan() {
   const { hash, pathname, search } = window.location;
-  if (hash.startsWith("#plan=")) {
+  if (hash.startsWith("#plan=") || plannerModeFromHash(hash)) {
     window.history.replaceState(null, "", `${pathname}${withoutGuideAttribution(search)}`);
   }
 }
@@ -84,8 +103,7 @@ export function CalculatorShell() {
   const [calculating, setCalculating] = useState(false);
   const [progress, setProgress] = useState(0);
   const [message, setMessage] = useState("");
-  const [replacement, setReplacement] = useState<{ previous: PlanStateV1; current: PlanStateV1 }>();
-  const [imported, setImported] = useState<{ previous: PlanStateV1; current: PlanStateV1 }>();
+  const [replacement, setReplacement] = useState<PlanReplacement>();
   const [origins, setOrigins] = useState<Partial<Record<PlannerMode, SharingSource>>>({});
   const { active, open, close, restoreSharing } = useSharing();
   const [error, setError] = useState("");
@@ -96,6 +114,7 @@ export function CalculatorShell() {
   const attributionRef = useRef<Partial<Record<PlannerMode, GuideAttribution>>>({});
   const state: PlanStateV1 =
     drafts.plannerMode === "quick" ? drafts.quick : drafts.inventory;
+  const currentDrafts = useEffectEvent(() => drafts);
 
   const invalidateCalculation = useCallback(() => {
     runIdRef.current++;
@@ -137,18 +156,29 @@ export function CalculatorShell() {
       setDrafts(saved);
 
       function restoreFromUrl(initial: boolean) {
-        const { pathname, search, hash } = window.location;
+        const { hash } = window.location;
         const shared = hash.startsWith("#plan=");
+        const requestedMode = plannerModeFromHash(hash);
         const preview = restoreSharing(hash, nextCatalog);
-        if (!initial && !shared && !preview) return;
+        if (!initial && !shared && !requestedMode && !preview) return;
+        const { pathname, search } = window.location;
         const attribution = consumeGuideAttribution(search, document.referrer);
         const cleanSearch = withoutGuideAttribution(search);
         if (cleanSearch !== search) {
-          window.history.replaceState(null, "", `${pathname}${cleanSearch}${hash}`);
+          window.history.replaceState(window.history.state, "", `${pathname}${cleanSearch}${hash}`);
         }
         if (preview) return;
+        const existing = initial ? saved : currentDrafts();
         if (!shared) {
-          attributionRef.current = { [saved.plannerMode]: attribution };
+          const mode = requestedMode ?? existing.plannerMode;
+          if (attribution) attributionRef.current[mode] = attribution;
+          if (requestedMode) {
+            if (mode !== existing.plannerMode) {
+              if (!initial) invalidateCalculation();
+              setDrafts(current => ({ ...current, plannerMode: mode }));
+            }
+            document.getElementById("calculator")?.scrollIntoView?.({ block: "start" });
+          }
           return;
         }
         const decoded = decodePlanState(hash.slice(6), nextCatalog);
@@ -156,11 +186,20 @@ export function CalculatorShell() {
           setError(decoded.error);
           return;
         }
+        const mode = decoded.state.plannerMode;
+        const draft = existing[mode];
+        const source = attributionForPlan(attribution, decoded.state);
+        // Suppressed referrers can prevent analytics attribution. Protect the
+        // draft even then, and detach the fragment so reload cannot bypass consent.
+        if (new URLSearchParams(search).has("guide_source") && hasMaterials(draft) &&
+            JSON.stringify(draft) !== JSON.stringify(decoded.state)) {
+          detachSharedPlan();
+          open({ kind: "guide", plan: decoded.state, attribution: source });
+          return;
+        }
         if (!initial) invalidateCalculation();
-        setOrigins(current => ({ ...current, [decoded.state.plannerMode]: undefined }));
-        attributionRef.current = {
-          [decoded.state.plannerMode]: attributionForPlan(attribution, decoded.state),
-        };
+        setOrigins(current => ({ ...current, [mode]: undefined }));
+        attributionRef.current[mode] = source;
         setDrafts((current) => replaceDraft(current, decoded.state));
       }
 
@@ -171,7 +210,7 @@ export function CalculatorShell() {
 
     void initialize().catch(handleLoadFailure);
     return dispose;
-  }, [invalidateCalculation, loadAttempt, restoreSharing]);
+  }, [invalidateCalculation, loadAttempt, open, restoreSharing]);
 
   useEffect(() => {
     if (!catalog) return;
@@ -199,9 +238,32 @@ export function CalculatorShell() {
     setDrafts((current) => replaceDraft(current, nextState));
   };
 
+  const adoptPlan = (plan: PlanStateV1, origin?: SharingSource, attribution?: GuideAttribution) => {
+    const mode = plan.plannerMode;
+    setReplacement(origin || hasMaterials(drafts[mode]) ? {
+      current: plan,
+      previous: drafts[mode],
+      previousMode: drafts.plannerMode,
+      previousSource: origins[mode],
+      previousAttribution: attributionRef.current[mode],
+    } : undefined);
+    attributionRef.current[mode] = attribution;
+    setOrigins(current => ({ ...current, [mode]: origin }));
+    markPlannerStarted(plan);
+    updateState(plan);
+  };
+
+  const undoReplacement = (change: PlanReplacement) => {
+    const mode = change.previous.plannerMode;
+    detachSharedPlan();
+    invalidateCalculation();
+    attributionRef.current[mode] = change.previousAttribution;
+    setOrigins(current => ({ ...current, [mode]: change.previousSource }));
+    setDrafts(current => ({ ...current, [mode]: change.previous, plannerMode: change.previousMode }));
+    setReplacement(undefined);
+  };
+
   const loadExample = (example: ExamplePlan) => {
-    delete attributionRef.current.quick;
-    setOrigins(current => ({ ...current, quick: undefined }));
     const nextState = {
       ...example.state,
       gameVersion: state.gameVersion ?? DEFAULT_GAME_VERSION,
@@ -209,11 +271,7 @@ export function CalculatorShell() {
         ...enchantment,
       })),
     };
-    if (state.plannerMode === "quick" && state.enchantments.length) {
-      setReplacement({ previous: state, current: nextState });
-    }
-    markPlannerStarted(nextState);
-    updateState(nextState);
+    adoptPlan(nextState);
     trackProductEvent("example_loaded", {
       ...createProductAnalyticsParams(nextState),
       example_type: example.id,
@@ -338,16 +396,16 @@ export function CalculatorShell() {
   const editAsInventory = () => {
     if (state.plannerMode !== "quick" || !state.enchantments.length) return;
     const { inventory } = drafts;
-    if ((inventory.target.itemId || inventory.target.priorWork || inventory.sacrifices.length) &&
+    if (hasMaterials(inventory) &&
         !window.confirm("Replace your current Inventory Plan with these books? Your Quick Plan stays saved.")) return;
     const { target, sacrifices } = planStateToSolveRequest(state);
     const next = {
       ...inventory, target, sacrifices, gameVersion: state.gameVersion, optimizeMode: state.optimizeMode,
     };
-    delete attributionRef.current.inventory;
+    attributionRef.current.inventory = attributionRef.current.quick;
     setOrigins(current => ({ ...current, inventory: current.quick }));
     updateState(next);
-    trackProductEvent("planner_mode_change", createProductAnalyticsParams(next));
+    trackProductEvent("planner_mode_change", createProductAnalyticsParams(next, null, attributionRef.current.inventory));
     markPlannerStarted(next);
     focusInputs();
   };
@@ -455,25 +513,10 @@ export function CalculatorShell() {
             </select>
           </div>
         </div>
-        {imported?.current === state && (
+        {replacement?.current === state && (
           <div className="selection-note example-undo">
-            <span role="status">Build loaded.</span>
-            <button type="button" onClick={() => {
-              updateState(imported.previous);
-              setOrigins(current => ({ ...current, [state.plannerMode]: undefined }));
-              setImported(undefined);
-            }}>
-              <ResetIcon size={16} /> Restore previous plan
-            </button>
-          </div>
-        )}
-        {replacement?.current === state && !result && !calculating && (
-          <div className="selection-note example-undo">
-            <span>Loaded a quick build.</span>
-            <button type="button" onClick={() => {
-              updateState(replacement.previous);
-              setReplacement(undefined);
-            }}>
+            <span role="status">Plan loaded.</span>
+            <button type="button" onClick={() => undoReplacement(replacement)}>
               <ResetIcon size={16} /> Restore previous plan
             </button>
           </div>
@@ -584,12 +627,7 @@ export function CalculatorShell() {
         onOpen={open}
         onUse={(plan, solution, origin) => {
           close();
-          delete attributionRef.current[plan.plannerMode];
-          setImported({ previous: drafts[plan.plannerMode], current: plan });
-          setOrigins(current => ({ ...current, [plan.plannerMode]: origin }));
-          setReplacement(undefined);
-          updateState(plan);
-          markPlannerStarted(plan);
+          adoptPlan(plan, origin, active.view.kind === "guide" ? active.view.attribution : undefined);
           if (solution) setResult(solution);
           focusInputs();
         }}

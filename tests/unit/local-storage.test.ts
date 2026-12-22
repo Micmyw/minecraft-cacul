@@ -86,24 +86,28 @@ describe("saved planner drafts", () => {
     });
   });
 
-  it("stores an explicit 26.3 for newly constructed drafts that omit the optional field", () => {
+  it("stores an explicit 26.4.1 for newly constructed drafts that omit the optional field", () => {
     const value = drafts();
     delete value.quick.gameVersion;
     delete value.inventory.gameVersion;
     expect(savePlan(value)).toEqual({ ok: true });
     expect(loadSavedPlan(catalog)).toMatchObject({
-      quick: { gameVersion: "26.3" },
-      inventory: { gameVersion: "26.3" },
+      quick: { gameVersion: "26.4.1" },
+      inventory: { gameVersion: "26.4.1" },
     });
     expect(JSON.parse(localStorage.getItem(SAVED_PLAN_KEY)!)).toMatchObject({
-      quick: { gameVersion: "26.3" },
-      inventory: { gameVersion: "26.3" },
+      quick: { gameVersion: "26.4.1" },
+      inventory: { gameVersion: "26.4.1" },
     });
   });
 
-  it("round trips distinct explicit versions in the independent drafts", () => {
+  it.each([
+    ["26.4.1", "26.2"],
+    ["26.3", "26.4"],
+  ] as const)("round trips independent Quick %s and Inventory %s drafts", (quick, inventory) => {
     const value = drafts();
-    value.inventory.gameVersion = "26.2";
+    value.quick.gameVersion = quick;
+    value.inventory.gameVersion = inventory;
     expect(savePlan(value)).toEqual({ ok: true });
     expect(loadSavedPlan(catalog)).toEqual(value);
   });
@@ -112,7 +116,7 @@ describe("saved planner drafts", () => {
     const value = drafts();
     localStorage.setItem(SAVED_PLAN_KEY, JSON.stringify({
       ...value,
-      quick: { ...value.quick, gameVersion: "26.4" },
+      quick: { ...value.quick, gameVersion: "26.4.2" },
     }));
     expect(loadSavedPlan(catalog)).toBeNull();
   });

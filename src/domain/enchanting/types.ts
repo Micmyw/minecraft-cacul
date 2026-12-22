@@ -1,6 +1,8 @@
+import type { JavaGameVersion } from "@/data/java/versions";
+
+export type { JavaGameVersion };
 export type EnchantmentId = string;
 export type ItemId = string;
-export type JavaGameVersion = "26.2" | "26.3";
 
 export type EnchantmentLevel = {
   enchantmentId: EnchantmentId;

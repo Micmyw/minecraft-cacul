@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
-import { EditIcon, GemIcon, SpinnerIcon } from "@/components/icons";
+import { EditIcon, GemIcon, ShareIcon, SpinnerIcon } from "@/components/icons";
 import { GearPixel } from "@/components/icons/gear-pixel";
 import { DEFAULT_GAME_VERSION } from "@/data/java/versions";
 import type {
@@ -12,7 +12,7 @@ import { trackSharingEvent, type SharingSource } from "@/lib/product-analytics";
 import { planStateToSolveRequest } from "@/lib/share-state";
 import { OrderList, usePreviewSolution } from "./preview";
 import { canPlayRelay } from "./relay";
-import type { SharingView } from "./use-sharing";
+import { buildUrl, type SharingView } from "./use-sharing";
 import styles from "./sharing.module.css";
 
 const BuildCard = dynamic(() => import("./build-card").then(m => m.BuildCard), {
@@ -31,7 +31,8 @@ type Props = {
 };
 
 const headings = {
-  card: "Share your build", challenge: "Anvil challenge", build: "Shared build", broken: "Incomplete link",
+  card: "Share your build", challenge: "Anvil challenge", build: "Shared build",
+  guide: "Preview guide plan", broken: "Incomplete link",
 };
 
 export function SharingDialog({ view, catalog, onClose, onUse, onOpen }: Props) {
@@ -43,11 +44,11 @@ export function SharingDialog({ view, catalog, onClose, onUse, onOpen }: Props) 
   }, []);
 
   return (
-    <dialog className={styles.dialog} ref={dialog} aria-labelledby="sharing-heading"
+    <dialog className={styles.dialog} data-kind={view.kind} ref={dialog} aria-labelledby="sharing-heading"
       data-clarity-mask="true" onCancel={(event) => { event.preventDefault(); onClose(); }}>
       <header className={styles.header}>
         <h2 id="sharing-heading">
-          <GearPixel itemId={view.kind === "card" ? "book" : "anvil"} size={26} />
+          <GearPixel itemId={view.kind === "card" ? view.result.steps.at(-1)?.result.itemId ?? "book" : "anvil"} size={26} />
           {headings[view.kind]}
         </h2>
         <button type="button" onClick={onClose} aria-label="Close" className={styles.close}>×</button>
@@ -57,17 +58,27 @@ export function SharingDialog({ view, catalog, onClose, onUse, onOpen }: Props) 
           <p role="alert">This link is damaged or unsupported. Ask for the full link. Your saved plan is unchanged.</p>
         )}
         {view.kind === "card" && (
-          <BuildCard state={view.plan} result={view.result} catalog={catalog} url={view.url}
-            onAction={(event) => trackSharingEvent(event, view.source)} />
+          <>
+            {view.fromPreview && <button type="button" className={styles.back} onClick={() => onOpen({ kind: "build", plan: view.plan })}>
+              ← Back to shared build
+            </button>}
+            <BuildCard state={view.plan} result={view.result} catalog={catalog} url={view.url}
+              onAction={(event) => trackSharingEvent(event, view.source)} />
+          </>
         )}
-        {view.kind === "build" && <SharedBuild plan={view.plan} catalog={catalog} onOpen={onOpen} onUse={onUse} />}
+        {(view.kind === "build" || view.kind === "guide") && (
+          <PlanPreview plan={view.plan} catalog={catalog} onOpen={onOpen} onUse={onUse}
+            onKeepDraft={view.kind === "guide" ? onClose : undefined} />
+        )}
         {view.kind === "challenge" && <Challenge view={view} catalog={catalog} onUse={onUse} />}
       </div>
     </dialog>
   );
 }
 
-function SharedBuild({ plan, catalog, onUse, onOpen }: Pick<Props, "catalog" | "onUse" | "onOpen"> & { plan: PlanStateV1 }) {
+function PlanPreview({ plan, catalog, onUse, onOpen, onKeepDraft }: Pick<Props, "catalog" | "onUse" | "onOpen"> & {
+  plan: PlanStateV1; onKeepDraft?: () => void;
+}) {
   const { result, failed } = usePreviewSolution(plan);
   const request = planStateToSolveRequest(plan);
   const gear = catalog.items.find(item => item.id === request.target.itemId);
@@ -83,7 +94,7 @@ function SharedBuild({ plan, catalog, onUse, onOpen }: Pick<Props, "catalog" | "
         <GearPixel itemId={gear?.id ?? "anvil"} size={72} />
       </div>
       {!result && !failed && <p className={styles.pending} role="status"><SpinnerIcon size={19} /> Checking the order…</p>}
-      {failed && <p role="alert">Could not calculate the preview. Use this build to try again.</p>}
+      {failed && <p role="alert">Could not calculate the preview. You can try again in the calculator.</p>}
       {result?.status === "success" && (
         <p className={styles.total} role="status">
           <GemIcon size={20} /><b>{result.totalLevels} {result.totalLevels === 1 ? "level" : "levels"}</b> · highest step {result.highestStepCost} / 39
@@ -97,15 +108,29 @@ function SharedBuild({ plan, catalog, onUse, onOpen }: Pick<Props, "catalog" | "
       )}
       {result?.status === "invalid-input" && <p role="alert">{result.errors.join(" ")}</p>}
       <div className={styles.actions}>
-        <button type="button" className={styles.primary} disabled={!result && !failed} onClick={() => {
-          trackSharingEvent("build_remix", "build_link");
-          onUse(plan, result, "build_link");
-        }}><EditIcon size={17} /> Use this build</button>
-        {canPlayRelay(plan, catalog) && <button type="button" onClick={() => onOpen({
-          kind: "challenge", plan: { ...plan, optimizeMode: "least-total-levels" }, source: "build_link",
-        })}>Play challenge</button>}
+        {onKeepDraft ? (
+          <>
+            <button type="button" className={styles.primary} onClick={() => onUse(plan, null, "calculator")}>
+              <EditIcon size={17} /> Use this plan
+            </button>
+            <button type="button" onClick={onKeepDraft}>Keep my draft</button>
+          </>
+        ) : (
+          <>
+            <button type="button" className={styles.primary} disabled={!result && !failed} onClick={() => {
+              trackSharingEvent("build_remix", "build_link");
+              onUse(plan, result, "build_link");
+            }}><EditIcon size={17} /> Use this build</button>
+            {canPlayRelay(plan, catalog) && <button type="button" onClick={() => onOpen({
+              kind: "challenge", plan: { ...plan, optimizeMode: "least-total-levels" }, source: "build_link",
+            })}>Play challenge</button>}
+            {result?.status === "success" && <button type="button" onClick={() => onOpen({
+              kind: "card", plan, result, url: buildUrl(plan), source: "build_link", fromPreview: true,
+            })}><ShareIcon size={17} /> Share this build</button>}
+          </>
+        )}
       </div>
-      <p className={styles.note}>Use this build to replace your {plan.plannerMode === "quick" ? "Quick" : "Inventory"} Plan. You can undo it before editing.</p>
+      <p className={styles.note}>Using this {onKeepDraft ? "plan" : "build"} replaces your {plan.plannerMode === "quick" ? "Quick" : "Inventory"} Plan. You can undo it before editing.</p>
       {result?.status === "success" && <OrderList steps={result.steps} catalog={catalog} plan={plan} />}
       {result?.status === "success" && result.warnings.map(warning => <p key={warning} className={styles.note}>{warning}</p>)}
       <details className={styles.details} open={result?.status === "no-legal-plan"}>

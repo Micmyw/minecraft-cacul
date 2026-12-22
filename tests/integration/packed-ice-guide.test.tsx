@@ -1,8 +1,9 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import PackedIceBricksPage, { metadata } from "@/app/minecraft-packed-ice-bricks/page";
 import { loadoutPresets } from "@/content/loadout-presets";
 import { solve } from "@/domain/enchanting/solver";
+import { iceMaterials } from "@/features/recipes/ice-materials";
 import { decodePlanState, planStateToSolveRequest } from "@/lib/share-state";
 import { createCatalogSnapshot } from "@/workers/protocol";
 
@@ -20,7 +21,7 @@ describe("Packed Ice guide integration", () => {
     const decoded = decodePlanState(planUrl.hash.slice("#plan=".length), createCatalogSnapshot());
     expect(decoded.ok).toBe(true);
     if (!decoded.ok) throw new Error(decoded.error);
-    expect(decoded.state).toEqual({ ...loadoutPresets.find(({ id }) => id === "silk_touch_pickaxe")?.state, gameVersion: "26.3" });
+    expect(decoded.state).toEqual({ ...loadoutPresets.find(({ id }) => id === "silk_touch_pickaxe")?.state, gameVersion: "26.4.1" });
     const result = await solve(planStateToSolveRequest(decoded.state));
     expect(result.status).toBe("success");
     if (result.status !== "success") throw new Error("The gathering preset must solve.");
@@ -28,7 +29,7 @@ describe("Packed Ice guide integration", () => {
     expect(result.highestStepCost).toBeLessThan(40);
   });
 
-  it("gives the same checked recipes for stable Java and Bedrock without upgrading the calculator", () => {
+  it("gives stable Java and Bedrock recipes and scopes the anvil costs to Java", () => {
     const { container } = render(<PackedIceBricksPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByText("Java 26.4", { exact: true })).toBeVisible();
@@ -44,10 +45,43 @@ describe("Packed Ice guide integration", () => {
     const slab = within(stonecutter).getByRole("row", { name: /^Slabs /u });
     expect(within(brick).getAllByRole("cell").map((cell) => cell.textContent)).toEqual(["1", "Not available"]);
     expect(within(slab).getAllByRole("cell").map((cell) => cell.textContent)).toEqual(["2", "2"]);
-    expect(screen.getByText(/The calculator uses Java Edition 26.3 anvil rules/)).toBeVisible();
-    expect(screen.getByRole("link", { name: "Mojang: Java 26.4" })).toHaveAttribute("href", "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4");
-    expect(screen.getByRole("link", { name: "Mojang: Bedrock recipe data (1.26.70.3)" })).toHaveAttribute("href", "https://github.com/Mojang/bedrock-samples/tree/8f675ac1018d3c170a8cc1027421275c7867ad2b/behavior_pack/recipes");
-    expect(container).not.toHaveTextContent(/snapshot|preview/i);
+    expect(screen.getByText(/The calculator uses Java Edition 26\.4\.1 anvil rules/)).toBeVisible();
+    expect(container.querySelector('a[href^="http"]')).toBeNull();
+    expect(screen.getByRole("region", { name: "Sources and version checks" })).toHaveTextContent("Bedrock 1.26.70.3");
+    expect(screen.getByRole("button", { name: "Enlarge screenshot of Silk Touch" })).toBeVisible();
+  });
+
+  it("calculates complete crafting batches, including leftover upstream ingredients", () => {
+    expect(iceMaterials("stairs", 64)).toMatchObject({ table: 96, cutter: 64, saved: 32 });
+    expect(iceMaterials("bricks", 5)).toMatchObject({ table: 8, cutter: 5, saved: 3 });
+    expect(iceMaterials("slabs", 7)).toMatchObject({ table: 8, cutter: 4, cutterSpare: 1 });
+    expect(iceMaterials("walls", 12)).toMatchObject({ table: 12, cutter: 12, saved: 0 });
+    expect(iceMaterials("chiseled", 1)).toMatchObject({
+      table: 4, cutter: 1, saved: 3,
+      steps: [
+        { consumed: 4, made: 4, spare: 1 },
+        { consumed: 3, made: 6, spare: 4 },
+        { consumed: 2, made: 1, spare: 0 },
+      ],
+    });
+    for (const invalid of [NaN, Infinity, 2.5, 0, -1, 100000]) expect(iceMaterials("walls", invalid)).toBeNull();
+  });
+
+  it("updates totals and removes stale savings when a player edits an invalid quantity", () => {
+    const { container } = render(<PackedIceBricksPage />);
+    const tool = within(container.querySelector<HTMLElement>('[data-guide-tool="ice-materials"]')!);
+    expect(tool.getByText("Save 32 Packed Ice with a stonecutter")).toBeVisible();
+    fireEvent.click(tool.getByRole("button", { name: "Packed Ice Brick Slabs" }));
+    fireEvent.click(tool.getByRole("button", { name: "1" }));
+    expect(tool.getByText("Stonecutting leaves one extra slab.")).toBeVisible();
+    expect(tool.getByText("Save 3 Packed Ice with a stonecutter")).toBeVisible();
+    const field = tool.getByRole("spinbutton", { name: "Quantity" });
+    fireEvent.change(field, { target: { value: "2.5" } });
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(tool.queryByText(/Save 3/)).toBeNull();
+    expect(tool.getByText(/Enter a whole number/)).toBeVisible();
+    fireEvent.change(field, { target: { value: "24" } });
+    expect(tool.getByText(/Both methods/)).toBeVisible();
   });
 
   it("publishes its own canonical, share card, and matching article and breadcrumb data", () => {
@@ -61,6 +95,8 @@ describe("Packed Ice guide integration", () => {
     const schema = JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent!);
     const article = schema["@graph"].find((node: { "@type": string }) => node["@type"] === "Article");
     expect(article.mainEntityOfPage).toBe("https://enchantmentcalculator.com/minecraft-packed-ice-bricks");
+    expect(article.citation).toContain("https://www.minecraft.net/en-us/article/minecraft-java-edition-26-4");
+    expect(article.citation).toContain("https://github.com/Mojang/bedrock-samples/tree/8f675ac1018d3c170a8cc1027421275c7867ad2b/behavior_pack/recipes");
     expect(article.dateModified).toBe(document.querySelector("time")?.getAttribute("datetime"));
     const breadcrumbs = schema["@graph"].find((node: { "@type": string }) => node["@type"] === "BreadcrumbList");
     expect(breadcrumbs.itemListElement.at(-1).item).toBe(article.mainEntityOfPage);

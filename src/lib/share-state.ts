@@ -108,8 +108,8 @@ export function parsePlanStateObject(
 
   if (!catalog) return { ok: true, state };
 
-  // 26.2 and 26.3 share the verified catalog. The active UI snapshot can
-  // validate either plan while the plan's own version survives restoration.
+  // The verified catalogs share item and enchantment facts. Validate against the
+  // current UI snapshot while retaining the plan's own version on restoration.
 
   const itemId =
     state.plannerMode === "quick" ? state.targetItemId : state.target.itemId;

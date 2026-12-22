@@ -31,5 +31,5 @@ test("finds the stable ice recipes and uses the guide without horizontal scrolli
   await page.keyboard.press("Enter");
   await expect(page.getByText(/An existing brick can be cut into slabs/)).toBeVisible();
   await expect(page.getByRole("link", { name: "Load Silk Touch Pickaxe" })).toHaveAttribute("href", /#plan=v1\./);
-  await expect(page.getByText(/The calculator uses Java Edition 26.3 anvil rules/)).toBeVisible();
+  await expect(page.getByText("The calculator uses Java Edition 26.4.1 anvil rules.")).toBeVisible();
 });

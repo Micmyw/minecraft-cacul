@@ -1,0 +1,66 @@
+{
+  "ice": [
+    784,
+    466
+  ],
+  "disc": [
+    784,
+    366
+  ],
+  "anvil-budget": [
+    494,
+    428
+  ],
+  "anvil-limit": [
+    494,
+    427
+  ],
+  "pickaxe": [
+    912,
+    481
+  ],
+  "trident": [
+    1042,
+    968
+  ],
+  "table-odds": [
+    643,
+    598
+  ],
+  "table-roll": [
+    1098,
+    177
+  ],
+  "inventory": [
+    647,
+    434
+  ],
+  "bow-inventory": [
+    647,
+    434
+  ],
+  "fortune-result": [
+    487,
+    378
+  ],
+  "silk-result": [
+    487,
+    378
+  ],
+  "boots-result": [
+    487,
+    368
+  ],
+  "challenge": [
+    645,
+    549
+  ],
+  "relay": [
+    645,
+    698
+  ],
+  "sword-challenge": [
+    645,
+    673
+  ]
+}

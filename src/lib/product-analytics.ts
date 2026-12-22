@@ -1,15 +1,33 @@
 import type { PlanStateV1, SolveResult } from "@/domain/enchanting/types";
 import type { LoadoutPresetId } from "@/content/loadout-presets";
+import type { SocialTarget } from "@/features/sharing/social-targets";
 
 const sharingEvents = [
   "card_open", "card_download", "card_copy", "card_native",
   "help_copy", "build_link_open", "build_remix",
   "challenge_open", "challenge_start", "challenge_complete", "challenge_retry",
   "challenge_copy", "challenge_native", "challenge_link_open", "challenge_reshare", "challenge_reshare_open",
+  "leaderboard_view", "leaderboard_post", "challenge_poster",
 ] as const;
-const sharingSources = ["calculator", "build_link", "challenge_link"] as const;
+const sharingSources = ["calculator", "build_link", "challenge_link", "challenge_hub"] as const;
 export type SharingEventName = typeof sharingEvents[number];
 export type SharingSource = typeof sharingSources[number];
+
+// Keep this independent of platform URLs and labels in the sharing UI.
+const socialKinds = ["build", "challenge", "table"] as const;
+const socialPlatforms: readonly SocialTarget[] = [
+  "discord", "whatsapp", "reddit", "x", "telegram", "facebook", "bluesky",
+  "threads", "instagram", "tiktok", "messenger", "line", "weibo", "wechat",
+];
+const socialTargets = [...socialPlatforms, "system", "clipboard", "download"] as const;
+const socialActions = [
+  "open", "copy", "copy_link", "save_card", "save_story", "copy_image", "native", "native_image",
+] as const;
+type SocialShareParams = {
+  share_kind: typeof socialKinds[number];
+  share_target: typeof socialTargets[number];
+  share_action: typeof socialActions[number];
+};
 
 export type ProductAnalyticsEventName =
   | "calculator_start"
@@ -21,6 +39,9 @@ export type ProductAnalyticsEventName =
   | "planner_mode_change"
   | "example_loaded"
   | "guide_cta_click"
+  | "guide_interaction"
+  | "social_share_action"
+  | "social_share_landing"
   | SharingEventName;
 
 export type GuideSource =
@@ -30,7 +51,15 @@ export type GuideSource =
   | "enchantments_reference"
   | "silk_touch_vs_fortune"
   | "pickaxe_enchantments"
+  | "enchanting_table"
+  | "sword_enchantments"
+  | "boots_enchantments"
+  | "infinity_vs_mending"
+  | "anvil_challenge"
   | "throwing_disc";
+
+const guideActions = ["select", "calculate", "step", "complete"] as const;
+export type GuideAction = typeof guideActions[number];
 
 export type GuideAttribution = Readonly<{
   guide_source: GuideSource;
@@ -85,6 +114,11 @@ const guidePaths: Record<GuideSource, string> = {
   enchantments_reference: "/minecraft-enchantments",
   silk_touch_vs_fortune: "/minecraft-silk-touch-vs-fortune",
   pickaxe_enchantments: "/minecraft-pickaxe-enchantments",
+  enchanting_table: "/minecraft-enchanting-table-calculator",
+  sword_enchantments: "/minecraft-sword-enchantments",
+  boots_enchantments: "/minecraft-boots-enchantments",
+  infinity_vs_mending: "/minecraft-infinity-vs-mending",
+  anvil_challenge: "/minecraft-anvil-challenge",
   throwing_disc: "/minecraft-throwing-disc",
 };
 const analyticsPaths = new Set([
@@ -176,9 +210,14 @@ export function consumeGuideAttribution(
 }
 
 export function withoutGuideAttribution(search: string): string {
+  return withoutQueryKeys(search, ["guide_source", "preset_id"]);
+}
+
+// Filtering the original entries avoids rewriting unrelated encoded values.
+function withoutQueryKeys(search: string, keys: readonly string[]): string {
   const remaining = search.replace(/^\?/, "").split("&").filter((entry) => {
     const key = new URLSearchParams(entry).keys().next().value;
-    return key !== "guide_source" && key !== "preset_id";
+    return !key || !keys.includes(key);
   }).join("&");
   return remaining ? `?${remaining}` : "";
 }
@@ -280,7 +319,8 @@ export function isMeaningfulDraftAction(
 }
 
 export function trackProductEvent(
-  name: Exclude<ProductAnalyticsEventName, "guide_cta_click" | SharingEventName>,
+  name: Exclude<ProductAnalyticsEventName,
+    "guide_cta_click" | "guide_interaction" | "social_share_action" | "social_share_landing" | SharingEventName>,
   params: ProductAnalyticsParams,
 ): boolean {
   if (
@@ -311,15 +351,57 @@ export function trackGuideCtaClick(source: GuideSource, presetId?: LoadoutPreset
   return attribution ? dispatchProductEvent("guide_cta_click", attribution) : false;
 }
 
+/** Only record the type of interaction, never a player's choice or input. */
+export function trackGuideInteraction(source: GuideSource, action: GuideAction): boolean {
+  const attribution = controlledGuideAttribution(source);
+  if (!attribution || !guideActions.includes(action)) return false;
+  return dispatchProductEvent("guide_interaction", {
+    guide_source: attribution.guide_source,
+    guide_action: action,
+  });
+}
+
 /** Keep shared builds, custom names, scores and move sequences out of analytics. */
 export function trackSharingEvent(name: SharingEventName, source: SharingSource): boolean {
   if (!sharingEvents.includes(name) || !sharingSources.includes(source)) return false;
   return dispatchProductEvent(name, { share_source: source });
 }
 
+/** A share action cannot confirm publication, delivery or recipient engagement. */
+export function trackSocialShare(
+  kind: SocialShareParams["share_kind"],
+  target: SocialShareParams["share_target"],
+  action: SocialShareParams["share_action"],
+): boolean {
+  if (!socialKinds.includes(kind) || !socialTargets.includes(target) || !socialActions.includes(action)) return false;
+  return dispatchProductEvent("social_share_action", {
+    share_kind: kind,
+    share_target: target,
+    share_action: action,
+  });
+}
+
+/** Call after decoding a valid shared build, invitation or table setup. The
+ * marker describes the link when generated, not the visitor's actual origin. */
+export function trackSocialLanding(kind: SocialShareParams["share_kind"]): boolean {
+  if (typeof window === "undefined" || !socialKinds.includes(kind)) return false;
+  const { pathname, search, hash } = window.location;
+  const markers = new URLSearchParams(search).getAll("via");
+  if (markers.length !== 1) return false;
+  const target = socialPlatforms.find(platform => platform === markers[0]);
+  if (!target) return false;
+  try {
+    const clean = withoutQueryKeys(search, ["via"]);
+    window.history.replaceState(window.history.state, "", pathname + clean + hash);
+  } catch { /* Restricted history access must not block a shared plan. */ }
+  return dispatchProductEvent("social_share_landing", { share_kind: kind, share_target: target });
+}
+
 function dispatchProductEvent(
   name: ProductAnalyticsEventName,
-  params: ProductAnalyticsParams | GuideAttribution | { share_source: SharingSource },
+  params: ProductAnalyticsParams | GuideAttribution | { guide_source: GuideSource; guide_action: GuideAction }
+    | { share_source: SharingSource } | SocialShareParams
+    | { share_kind: SocialShareParams["share_kind"]; share_target: SocialTarget },
 ): boolean {
   if (typeof window === "undefined" || window.location.hostname !== productionHostname) return false;
   const analyticsWindow = window as ProductAnalyticsWindow;

@@ -38,7 +38,13 @@ describe("enchantment reference hub", () => {
     ).toBeVisible();
     expect(screen.getByText("43 enchantments")).toBeVisible();
     expect(screen.getByText("26 item groups")).toBeVisible();
-    expect(screen.getByText(/Verified October 21, 2026/i)).toBeVisible();
+    expect(screen.getByText(/Verified December 22, 2026/i)).toBeVisible();
+    expect(screen.getByText("Java 26.4.1")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Check enchanting table odds" }))
+      .toHaveAttribute("href", "/minecraft-enchanting-table-calculator");
+    for (const link of screen.getAllByRole("link")) {
+      expect(link.getAttribute("href")).toMatch(/^(?:\/(?!\/)|#)/u);
+    }
   });
 
   it("puts catalog lookup before ready-made work orders", () => {
@@ -78,6 +84,61 @@ describe("enchantment reference hub", () => {
     expect(within(ledger).getByRole("heading", { name: "Infinity" })).toBeVisible();
     expect(within(ledger).queryByRole("heading", { name: "Power" })).not.toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(/of 43 enchantments/i);
+  });
+
+  it("distinguishes direct rolls from anvil transfers for the selected item", async () => {
+    const user = userEvent.setup();
+    render(<EnchantmentReferencePage />);
+    const chooseItem = screen.getByRole("combobox", { name: "Filter by item" });
+    const source = screen.getByRole("combobox", { name: "Filter by availability" });
+    const ledger = within(screen.getByTestId("enchantment-ledger"));
+    await user.click(screen.getByRole("button", { name: "Boots" }));
+    expect(chooseItem).toHaveValue("boots");
+    const thorns = ledger.getByRole("button", { name: "Thorns" });
+    expect(thorns.closest("article")).toHaveTextContent("Book via anvil");
+    await user.click(thorns);
+    expect(thorns).toHaveAttribute("aria-expanded", "true");
+    expect(thorns.closest("article")).toHaveTextContent(/Direct at the table Chestplate/);
+    await user.selectOptions(source, "table");
+    expect(ledger.queryByRole("heading", { name: "Thorns" })).toBeNull();
+    expect(ledger.getByRole("heading", { name: "Feather Falling" })).toBeVisible();
+    await user.selectOptions(chooseItem, "chestplate");
+    expect(ledger.getByRole("heading", { name: "Thorns" })).toBeVisible();
+    await user.selectOptions(chooseItem, "axe");
+    expect(ledger.queryByRole("heading", { name: "Sharpness" })).toBeNull();
+    await user.selectOptions(source, "book");
+    expect(ledger.getByRole("heading", { name: "Sharpness" })).toBeVisible();
+    expect(ledger.queryByRole("heading", { name: "Efficiency" })).toBeNull();
+    await user.selectOptions(chooseItem, "elytra");
+    expect(ledger.getByRole("heading", { name: "Unbreaking" })).toBeVisible();
+    await user.selectOptions(source, "table");
+    expect(screen.getByText(/Elytra cannot go on an enchanting table/)).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Check enchanting table odds" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Show all for Elytra" }));
+    expect(chooseItem).toHaveValue("elytra");
+    expect(source).toHaveValue("all");
+    expect(screen.getByRole("heading", { name: "Unbreaking" })).toBeVisible();
+  });
+
+  it("promotes matching plans, forwards the item to odds and excludes irrelevant conflicts", async () => {
+    const user = userEvent.setup();
+    render(<EnchantmentReferencePage />);
+    await user.click(screen.getByRole("button", { name: "Trident" }));
+    const suggestions = within(screen.getByRole("complementary", { name: "Anvil builds for this item" }));
+    expect(suggestions.getAllByRole("link")).toHaveLength(2);
+    expect(suggestions.getByRole("link", { name: "Load Riptide Trident in calculator" }))
+      .toHaveAttribute("href", expect.stringContaining("preset_id=riptide_trident"));
+    expect(screen.getAllByRole("link", { name: /Load .* in calculator/ })).toHaveLength(10);
+    expect(screen.getByRole("link", { name: "Check enchanting table odds" }))
+      .toHaveAttribute("href", "/minecraft-enchanting-table-calculator#item=trident");
+    await user.click(screen.getByRole("checkbox", { name: "Has conflicts only" }));
+    const ledger = within(screen.getByTestId("enchantment-ledger"));
+    expect(ledger.getByRole("heading", { name: "Riptide" }).closest("article"))
+      .toHaveTextContent("Channeling, Loyalty");
+    expect(ledger.queryByRole("heading", { name: "Impaling" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(screen.queryByRole("complementary", { name: "Anvil builds for this item" })).toBeNull();
+    expect(ledger.getAllByRole("article")).toHaveLength(43);
   });
 
   it("provides solver-valid calculator links for ready-made builds", () => {

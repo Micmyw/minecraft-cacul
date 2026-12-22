@@ -36,9 +36,9 @@ test("legacy links retain 26.2 and an intentional version change survives sharin
 });
 
 test("unsupported versions fail closed without replacing the default draft", async ({ page }) => {
-  await page.goto(`/${planHash({ ...state, gameVersion: "26.4" })}`);
+  await page.goto(`/${planHash({ ...state, gameVersion: "26.4.2" })}`);
   await expect(page.locator(".inline-alert")).toContainText(/version|supported/i);
-  await expect(page.getByLabel("Java ruleset")).toHaveValue("26.3");
+  await expect(page.getByLabel("Java ruleset")).toHaveValue("26.4.1");
   await expect(page.getByLabel("Target item")).toHaveValue("");
 });
 
@@ -49,7 +49,7 @@ test("mining guides publish distinct SEO, images and usable preset calculations"
     { path: "/minecraft-silk-touch-vs-fortune", preset: "Silk Touch Pickaxe", enchantment: "Silk Touch", total: "21" },
     { path: "/minecraft-pickaxe-enchantments", preset: "Fortune Pickaxe", enchantment: "Fortune", total: "23" },
   ];
-  for (const guide of guides) {
+  for (const [index, guide] of guides.entries()) {
     await page.goto(guide.path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SEO_ORIGIN}${guide.path}`);
@@ -66,7 +66,17 @@ test("mining guides publish distinct SEO, images and usable preset calculations"
     expect(bytes.readUInt32BE(20)).toBe(630);
     await page.screenshot({ path: testInfo.outputPath(`${guide.path.slice(1)}.png`), fullPage: true });
     await page.getByRole("link", { name: new RegExp(`Load ${guide.preset}`, "i") }).first().click();
-    await expect(page.getByLabel("Java ruleset")).toHaveValue("26.3");
+    if (index > 0) {
+      const preview = page.getByRole("dialog", { name: "Preview guide plan" });
+      await expect(preview).toBeVisible();
+      await expect(preview.getByRole("button", { name: "Keep my draft" })).toBeVisible();
+      await expect(page.locator(".selected-enchantments")
+        .getByText(guides[index - 1].enchantment, { exact: true })).toBeVisible();
+      await preview.getByRole("button", { name: "Use this plan" }).click();
+      await expect(preview).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "Restore previous plan" })).toBeVisible();
+    }
+    await expect(page.getByLabel("Java ruleset")).toHaveValue("26.4.1");
     await expect(page.getByLabel("Target item")).toHaveValue("pickaxe");
     await expect(page.locator(".selected-enchantments").getByText(guide.enchantment, { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Calculate Anvil Order" }).click();

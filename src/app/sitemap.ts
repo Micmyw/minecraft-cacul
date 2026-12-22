@@ -5,7 +5,7 @@ import { packedIceGuide } from "@/content/packed-ice-guide";
 import { miningGuides } from "@/content/mining-guides";
 import { throwingDiscGuide } from "@/content/throwing-disc-guide";
 
-const updatedLastModified = new Date(`${packedIceGuide.reviewedAt}T00:00:00.000Z`);
+const updatedLastModified = new Date("2026-12-22T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: absoluteUrl(packedIceGuide.pathname),
-      lastModified: updatedLastModified,
+      lastModified: new Date(`${packedIceGuide.reviewedAt}T00:00:00.000Z`),
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -57,5 +57,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...[
+      "/minecraft-enchanting-table-calculator",
+      "/minecraft-sword-enchantments",
+      "/minecraft-boots-enchantments",
+      "/minecraft-infinity-vs-mending",
+      "/minecraft-anvil-challenge",
+    ].map(pathname => ({
+      url: absoluteUrl(pathname),
+      lastModified: updatedLastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

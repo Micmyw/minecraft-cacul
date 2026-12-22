@@ -1,218 +1,236 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import {
-  EnchantedBookIcon,
-  FilterIcon,
-  RemoveIcon,
-  SearchIcon,
-} from "@/components/icons";
-import { enchantments, items } from "@/data/java/catalog";
-import { siteConfig } from "@/lib/site-config";
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowRightIcon, ResetIcon, SearchIcon } from "@/components/icons";
+import { TrackedGuideLink } from "@/components/tracked-guide-link";
+import { GearPixel } from "@/components/icons/gear-pixel";
+import { enchantments, getEnchantmentDefinition, getItemDefinition, items } from "@/data/java/catalog";
+import { canEnchantAtTable, TABLE_ITEMS } from "@/domain/table/items";
+import { ContextGuide } from "@/features/planner/context-guide";
+import { trackGuideInteraction } from "@/lib/product-analytics";
+import { LoadoutLibrary, SuggestedBuilds } from "./loadout-library";
+import styles from "./reference.module.css";
 
 const romanLevels = ["", "I", "II", "III", "IV", "V"];
+const shortcuts = ["sword", "pickaxe", "axe", "bow", "trident", "mace", "helmet", "chestplate", "boots", "elytra"];
+const oddsPath = "/minecraft-enchanting-table-calculator";
+const itemNames = (ids: readonly string[]) =>
+  ids.map((id) => getItemDefinition(id)?.name ?? id).join(", ");
 
-type AvailabilityFilter = "all" | "table" | "treasure" | "tradeable" | "curse";
+const catalog = enchantments.map((entry) => ({
+  ...entry,
+  direct: entry.supportedItemIds.filter((id) => canEnchantAtTable(id, entry.id)),
+  viaBook: entry.supportedItemIds.filter((id) => !canEnchantAtTable(id, entry.id)),
+  conflicts: entry.incompatibleWith.map((id) => getEnchantmentDefinition(id)!),
+}));
+
+function Matches({ itemId, query, availability, conflictsOnly, reset }: {
+  itemId: string;
+  query: string;
+  availability: string;
+  conflictsOnly: boolean;
+  reset: () => void;
+}) {
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const search = query.trim().toLowerCase().replaceAll("_", " ");
+  const matches = catalog.flatMap((entry) => {
+    if (itemId && !entry.supportedItemIds.includes(itemId)) return [];
+    if (search && !entry.name.toLowerCase().includes(search) &&
+      !entry.id.replaceAll("_", " ").includes(search)) return [];
+
+    const direct = itemId ? entry.direct.includes(itemId) : entry.inEnchantingTable;
+    if (availability === "table" && !direct) return [];
+    if (availability === "book" && direct) return [];
+    if (availability === "treasure" && !entry.treasure) return [];
+    if (availability === "tradeable" && !entry.tradeable) return [];
+    if (availability === "curse" && !entry.curse) return [];
+
+    // A global exclusive set can also include enchantments for a different weapon.
+    const conflicts = entry.conflicts.filter((other) => !itemId || other.supportedItemIds.includes(itemId));
+    if (conflictsOnly && !conflicts.length) return [];
+    return [{ entry, direct, conflicts }];
+  });
+
+  const item = getItemDefinition(itemId);
+  const supportsTable = TABLE_ITEMS.some(({ id }) => id === itemId);
+
+  return (
+    <>
+      <div className={styles.count}>
+        <p role="status">Showing {matches.length} of {catalog.length} enchantments{item && ` · ${item.name}`}</p>
+        <div>
+          {item ? <ContextGuide topic={itemId} /> : <a href="#loadout-library">Browse builds</a>}
+          {item && !supportsTable
+            ? <TrackedGuideLink source="enchantments_reference" href="/#calculator">Plan a book transfer <ArrowRightIcon size={16} /></TrackedGuideLink>
+            : <Link href={supportsTable ? `${oddsPath}#item=${itemId}` : oddsPath}>
+                Check enchanting table odds <ArrowRightIcon size={16} />
+              </Link>}
+        </div>
+      </div>
+      {matches.length ? (
+        <div data-testid="enchantment-ledger" className={styles.ledger}>
+          <div className={styles.columns} aria-hidden="true">
+            <span>Enchantment</span>
+            <span>Max</span>
+            <span>{item ? "On this item" : "Availability"}</span>
+            <span>Max book cost</span>
+            <span>Conflicts</span>
+          </div>
+          {matches.map(({ entry, direct, conflicts }) => {
+            const isOpen = expanded === entry.id;
+            const price = entry.maxLevel * entry.bookCost;
+            const conflictNames = conflicts.map((other) => other.name).join(", ");
+            return (
+              <article key={entry.id} id={entry.id} className={styles.row}>
+                <header>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`details-${entry.id}`}
+                      onClick={() => {
+                        setExpanded(isOpen ? null : entry.id);
+                        if (!isOpen) trackGuideInteraction("enchantments_reference", "step");
+                      }}
+                    >
+                      {entry.name}
+                    </button>
+                  </h3>
+                  <span className={styles.level}><span>Max </span>{romanLevels[entry.maxLevel]}</span>
+                  <span className={direct ? styles.direct : styles.book}>
+                    {direct ? (item ? "Direct at table" : "Table eligible") : "Book via anvil"}
+                  </span>
+                  <span className={styles.cost}><span>Max book </span>{price} {price === 1 ? "level" : "levels"}</span>
+                  <span className={conflicts.length ? styles.conflict : styles.none}>
+                    <span>Conflicts </span>{conflictNames || "None"}
+                  </span>
+                  <span className={styles.toggle} aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                </header>
+                <div id={`details-${entry.id}`} hidden={!isOpen} className={styles.detail}>
+                  <dl>
+                    <div><dt>Book cost</dt><dd>{entry.bookCost} × resulting level</dd></div>
+                    <div><dt>Enchanting weight</dt><dd>{entry.weight}</dd></div>
+                    <div><dt>Treasure</dt><dd>{entry.treasure ? "Yes" : "No"}</dd></div>
+                    <div><dt>Tradeable tag</dt><dd>{entry.tradeable ? "Yes" : "No"}</dd></div>
+                  </dl>
+                  {!!entry.direct.length && <p><strong>Direct at the table</strong> {itemNames(entry.direct)}</p>}
+                  {!!entry.viaBook.length && <p><strong>Use a book at the anvil</strong> {itemNames(entry.viaBook)}</p>}
+                  {entry.curse && <p><strong>Curse</strong> A grindstone will leave this curse in place.</p>}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div className={styles.empty} data-testid="enchantment-ledger">
+          <h3>No enchantments match</h3>
+          <p>{item && !supportsTable && availability === "table"
+            ? `${item.name} cannot go on an enchanting table. Use an enchanted book at an anvil.`
+            : "Try a shorter name or change the filters."}</p>
+          <button type="button" onClick={reset}>{item ? `Show all for ${item.name}` : "Show all enchantments"}</button>
+        </div>
+      )}
+    </>
+  );
+}
 
 export function EnchantmentExplorer() {
   const [query, setQuery] = useState("");
   const [itemId, setItemId] = useState("");
-  const [availability, setAvailability] = useState<AvailabilityFilter>("all");
+  const [availability, setAvailability] = useState("all");
   const [conflictsOnly, setConflictsOnly] = useState(false);
-  const normalizedQuery = query.trim().toLocaleLowerCase("en");
-  const itemNames = useMemo(
-    () => new Map<string, string>(items.map((item) => [item.id, item.name])),
-    [],
-  );
-  const enchantmentNames = useMemo(
-    () =>
-      new Map<string, string>(
-        enchantments.map((enchantment) => [enchantment.id, enchantment.name]),
-      ),
-    [],
-  );
+  const hasFilters = !!(query || itemId || availability !== "all" || conflictsOnly);
 
-  const filtered = useMemo(
-    () =>
-      enchantments.filter((enchantment) => {
-        const matchesQuery =
-          normalizedQuery.length === 0 ||
-          enchantment.name.toLocaleLowerCase("en").includes(normalizedQuery) ||
-          enchantment.id.replaceAll("_", " ").includes(normalizedQuery);
-        const matchesItem =
-          itemId.length === 0 || enchantment.supportedItemIds.includes(itemId);
-        const matchesAvailability =
-          availability === "all" ||
-          (availability === "table" && enchantment.inEnchantingTable) ||
-          (availability === "treasure" && enchantment.treasure) ||
-          (availability === "tradeable" && enchantment.tradeable) ||
-          (availability === "curse" && enchantment.curse);
-        return (
-          matchesQuery &&
-          matchesItem &&
-          matchesAvailability &&
-          (!conflictsOnly || enchantment.incompatibleWith.length > 0)
-        );
-      }),
-    [availability, conflictsOnly, itemId, normalizedQuery],
-  );
+  function chooseItem(id: string) {
+    setItemId(id);
+    trackGuideInteraction("enchantments_reference", "select");
+  }
 
-  const hasFilters =
-    query.length > 0 || itemId.length > 0 || availability !== "all" || conflictsOnly;
-  const clearFilters = () => {
+  function resetSearch() {
     setQuery("");
-    setItemId("");
     setAvailability("all");
     setConflictsOnly(false);
-  };
+  }
 
   return (
-    <section className="enchantment-explorer" aria-labelledby="enchantment-ledger-title">
-      <div className="reference-section-heading">
-        <div>
-          <span className="section-kicker">LIVE CATALOG LEDGER</span>
-          <h2 id="enchantment-ledger-title">Find the right enchantment</h2>
-        </div>
-        <p>
-          Filter the complete Java {siteConfig.gameVersion} catalog. Cost values below are the anvil
-          multiplier used when an enchanted book transfers at its resulting level.
-        </p>
-      </div>
-
-      <div className="reference-filter-panel">
-        <div className="reference-filter-field">
-          <label htmlFor="reference-search"><SearchIcon size={16} />Search enchantments</label>
-          <div className="search-input-shell reference-search-shell">
-            <SearchIcon size={19} />
-            <input
-              id="reference-search"
-              type="search"
-              value={query}
-              placeholder="Try Mending or protection"
-              onChange={(event) => setQuery(event.target.value)}
-            />
+    <>
+      <section className={styles.finder} id="enchantment-finder" aria-labelledby="enchantment-ledger-title">
+        <div className={styles.filters}>
+          <div className={styles.heading}>
+            <h2 id="enchantment-ledger-title">Find the right enchantment</h2>
+            <button type="button" disabled={!hasFilters} onClick={() => {
+              resetSearch();
+              setItemId("");
+            }}>
+              <ResetIcon size={17} /> Clear filters
+            </button>
+          </div>
+          <div className={styles.gear} role="group" aria-label="Quick item filters">
+            {shortcuts.map((id) => (
+              <button
+                type="button"
+                key={id}
+                data-gear={id}
+                aria-label={getItemDefinition(id)?.name}
+                aria-pressed={itemId === id}
+                onClick={() => chooseItem(itemId === id ? "" : id)}
+              >
+                <GearPixel itemId={id} size={38} />
+                {getItemDefinition(id)?.shortName}
+              </button>
+            ))}
+          </div>
+          <div className={styles.fields}>
+            <label className={styles.search}>
+              Search enchantments
+              <span className="search-input-shell">
+                <SearchIcon size={19} />
+                <input
+                  type="search"
+                  value={query}
+                  placeholder="Try Mending or Fortune"
+                  onChange={(event) => {
+                    if (!query && event.target.value) trackGuideInteraction("enchantments_reference", "select");
+                    setQuery(event.target.value);
+                  }}
+                />
+              </span>
+            </label>
+            <label>
+              Filter by item
+              <select value={itemId} onChange={(event) => chooseItem(event.target.value)}>
+                <option value="">All {items.length} items</option>
+                {items.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+              </select>
+            </label>
+            <label>
+              Filter by availability
+              <select value={availability} onChange={(event) => {
+                setAvailability(event.target.value);
+                trackGuideInteraction("enchantments_reference", "select");
+              }}>
+                <option value="all">All sources</option>
+                <option value="table">Enchanting table</option>
+                <option value="book">Book via anvil only</option>
+                <option value="treasure">Treasure only</option>
+                <option value="tradeable">In tradeable tag</option>
+                <option value="curse">Curses</option>
+              </select>
+            </label>
+            <label className={styles.check}>
+              <input type="checkbox" checked={conflictsOnly} onChange={(event) => {
+                setConflictsOnly(event.target.checked);
+                trackGuideInteraction("enchantments_reference", "select");
+              }} />
+              Has conflicts only
+            </label>
           </div>
         </div>
-        <div className="reference-filter-field">
-          <label htmlFor="reference-item"><FilterIcon size={16} />Filter by item</label>
-          <select
-            id="reference-item"
-            value={itemId}
-            onChange={(event) => setItemId(event.target.value)}
-          >
-            <option value="">All item groups</option>
-            {items.map((item) => (
-              <option key={item.id} value={item.id}>{item.name}</option>
-            ))}
-          </select>
-        </div>
-        <div className="reference-filter-field">
-          <label htmlFor="reference-availability"><FilterIcon size={16} />Filter by availability</label>
-          <select
-            id="reference-availability"
-            value={availability}
-            onChange={(event) => setAvailability(event.target.value as AvailabilityFilter)}
-          >
-            <option value="all">All availability</option>
-            <option value="table">Enchanting table</option>
-            <option value="treasure">Treasure only</option>
-            <option value="tradeable">In tradeable tag</option>
-            <option value="curse">Curses</option>
-          </select>
-        </div>
-        <label className="reference-check">
-          <input
-            type="checkbox"
-            checked={conflictsOnly}
-            onChange={(event) => setConflictsOnly(event.target.checked)}
-          />
-          <span>Has conflicts only</span>
-        </label>
-        <button
-          type="button"
-          className="secondary-button reference-clear"
-          disabled={!hasFilters}
-          onClick={clearFilters}
-        >
-          <RemoveIcon size={16} />
-          Clear filters
-        </button>
-      </div>
-
-      <div className="reference-count-row">
-        <p role="status" aria-live="polite">
-          Showing {filtered.length} of {enchantments.length} enchantments
-        </p>
-        <p>Higher weight means more likely during random enchanting.</p>
-      </div>
-
-      {filtered.length > 0 ? (
-        <div className="enchantment-ledger" data-testid="enchantment-ledger">
-          {filtered.map((enchantment) => (
-            <article
-              className="enchantment-entry"
-              id={enchantment.id}
-              key={enchantment.id}
-            >
-              <header>
-                <div className="entry-title">
-                  <span className="entry-book-icon" aria-hidden="true"><EnchantedBookIcon size={30} /></span>
-                  <div>
-                    <span className="entry-id">{enchantment.id.replaceAll("_", " ")}</span>
-                    <h3>{enchantment.name}</h3>
-                  </div>
-                </div>
-                <strong className="max-level">
-                  MAX {romanLevels[enchantment.maxLevel] ?? enchantment.maxLevel}
-                </strong>
-              </header>
-              <div className="enchantment-tags" aria-label={`${enchantment.name} availability`}>
-                {enchantment.inEnchantingTable && <span>Enchanting table</span>}
-                {enchantment.treasure && <span className="tag-treasure">Treasure</span>}
-                {enchantment.curse && <span className="tag-curse">Curse</span>}
-                {enchantment.tradeable && <span>Tradeable tag</span>}
-              </div>
-              <dl className="enchantment-facts enchantment-summary-facts">
-                <div><dt>Book cost</dt><dd>{enchantment.bookCost} × level</dd></div>
-                <div><dt>Item groups</dt><dd>{enchantment.supportedItemIds.length}</dd></div>
-              </dl>
-              <details className="enchantment-details">
-                <summary>View items, weight, and conflicts</summary>
-                <div className="enchantment-detail-grid">
-                  <dl>
-                    <div><dt>Enchanting weight</dt><dd>{enchantment.weight}</dd></div>
-                    <div><dt>Supported item groups</dt><dd>{enchantment.supportedItemIds.length}</dd></div>
-                  </dl>
-                  <div>
-                    <strong>Works with</strong>
-                    <p>
-                      {enchantment.supportedItemIds
-                        .map((supportedId) => itemNames.get(supportedId) ?? supportedId)
-                        .join(", ")}
-                    </p>
-                  </div>
-                  <div className="conflict-readout">
-                    <strong>Conflicts</strong>
-                    <p>
-                      {enchantment.incompatibleWith.length > 0
-                        ? enchantment.incompatibleWith
-                            .map((id) => enchantmentNames.get(id) ?? id)
-                            .join(", ")
-                        : "No mutually exclusive enchantments"}
-                    </p>
-                  </div>
-                </div>
-              </details>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div className="reference-empty" data-testid="enchantment-ledger">
-          <h3>No enchantments match</h3>
-          <p>Clear a filter or try a broader enchantment name.</p>
-          <button type="button" onClick={clearFilters}>Show all enchantments</button>
-        </div>
-      )}
-    </section>
+        <SuggestedBuilds itemId={itemId} />
+        <Matches itemId={itemId} query={query} availability={availability} conflictsOnly={conflictsOnly} reset={resetSearch} />
+      </section>
+      <LoadoutLibrary promotedItemId={itemId} />
+    </>
   );
 }

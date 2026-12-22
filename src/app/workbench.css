@@ -248,9 +248,24 @@
   justify-content: center; flex: auto; padding: 10px; color: #d0bbff; font-size: .93rem;
   font-weight: 700; border: 1px solid var(--line-bright); border-radius: 9px;
 }
+.share-tools button { display: flex; align-items: center; gap: 10px; text-align: left; }
+.share-tools button svg { flex: none; width: 32px; height: 32px; filter: drop-shadow(0 2px #16093550); }
+.share-tools button small { display: block; font-size: .8rem; font-weight: 400; }
 .share-tools button:hover { border-color: var(--violet); }
 .result-summary .share-highlight { color: #18112b; border-color: transparent; background: #b693ff; }
 .result-summary .share-highlight:hover { background: #ceb6ff; }
+.result-summary .share-tools .share-highlight {
+  background: linear-gradient(118deg,#cdb2ff,#af86fa); box-shadow: inset 0 -3px #703bc850;
+}
+.result-summary .share-tools .share-highlight:hover { background: #d5bfff; }
+.share-tools button + button { background: #2d253f; border-color: #69527e; color: #ffda91; }
+.share-tools button + button:hover { background: #392c52; }
+.share-tools button + button small { color: #e4d2ff; }
+@media (max-width: 420px) {
+  .share-tools button { gap: 6px; padding-inline: 6px; font-size: .85rem; }
+  .share-tools button svg { width: 22px; height: 22px; }
+  .share-tools button small { font-size: .74rem; }
+}
 .no-plan-summary .share-highlight { margin-top: 14px; width: 100%; }
 .share-tools + .result-actions button { background: var(--tile); color: #dad4eb; border-color: #41405b; }
 .result-steps { padding-top: 0; }
@@ -312,7 +327,7 @@
   .planner-tab-copy strong { font-size: .88rem; }
   .planner-tab-copy small { font-size: .76rem; }
   .planner-tabs { gap: 15px; }
-  .java-picker select { padding-left: 8px; padding-right: 23px; background-position: right 6px center; font-size: .85rem; }
+  .calculator-grid .java-picker select { padding-left: 7px; padding-right: 21px; background-position: right 6px center; font-size: .83rem; }
   .gear-grid { gap: 5px; }
   .gear-grid button { min-height: 70px; font-size: clamp(.64rem, 2.72vw, .83rem); gap: 5px; }
   .gear-grid button > svg:first-child { width: 31px; height: 31px; }
@@ -349,16 +364,25 @@
 @media (max-width: 380px) {
   .calculator-section { --pad: 10px; }
   .planner-tabs { gap: 10px; }
-  .planner-tab-copy strong, .java-picker select { font-size: .77rem; }
+  .planner-tab-copy strong, .calculator-grid .java-picker select { font-size: .77rem; }
+  .calculator-toolbar { gap: 5px; }
+  .planner-tabs { gap: 7px; }
+  .planner-tab-copy { white-space: nowrap; }
+  .calculator-grid .java-picker select { width: 104px; }
   .example-plan-button strong { display: block; max-width: 64px; }
   .gear-grid { gap: 4px; }
   .gear-grid button { font-size: .61rem; }
   .section-heading h3 { font-size: .93rem; }
   .section-heading { gap: 6px; }
-  .section-heading select { font-size: .84rem; }
+  .calculator-grid .section-heading select { font-size: .8rem; padding-left: 6px; padding-right: 20px; background-position: right 6px center; max-width: 43%; }
   .optimization-mode, .preview-copy ul, .merge-slots { grid-template-columns: 1fr; }
   .preview-copy ul { gap: 6px; }
   .preview-copy li { justify-content: center; }
   .result-metrics dt { font-size: .68rem; }
   .step-card-heading { font-size: .86rem; }
+}
+@media (max-width: 339px) {
+  .calculator-toolbar .planner-tab-copy strong { font-size: .72rem; }
+  .planner-tab-copy small { font-size: .68rem; }
+  .calculator-grid .section-heading h3 { font-size: .86rem; }
 }

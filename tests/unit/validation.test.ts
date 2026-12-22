@@ -3,7 +3,7 @@ import { validateSolveRequest } from "@/domain/enchanting/validation";
 import { ingredient, request } from "../fixtures/ingredients";
 
 describe("solve request validation", () => {
-  it.each(["26.2", "26.3"] as const)("accepts a valid Java %s request", (gameVersion) => {
+  it.each(["26.2", "26.3", "26.4", "26.4.1"] as const)("accepts a valid Java %s request", (gameVersion) => {
     expect(validateSolveRequest(request({ gameVersion }))).toEqual([]);
   });
 

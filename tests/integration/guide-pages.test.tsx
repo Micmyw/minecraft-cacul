@@ -11,29 +11,32 @@ import sitemap from "@/app/sitemap";
 import { SiteFooter } from "@/components/site-footer";
 import AboutPage from "@/app/about/page";
 import EnchantmentReferencePage, { metadata as referenceMetadata } from "@/app/minecraft-enchantments/page";
+import { getExamplePlan } from "@/features/planner/example-plans";
+import { decodePlanState } from "@/lib/share-state";
+import { createCatalogSnapshot } from "@/workers/protocol";
 
 afterEach(() => cleanup());
 
 describe("guide page SEO and content contracts", () => {
-  it("publishes the Java 26.3 default while explaining legacy 26.2 support", () => {
-    expect(referenceMetadata.description).toContain("Java 26.3");
+  it("publishes the Java 26.4.1 default while explaining legacy support", () => {
+    expect(referenceMetadata.description).toContain("Java 26.4.1");
     render(<EnchantmentReferencePage />);
-    expect(screen.getAllByText(/Java 26.3 is the default/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/26.2 links and saved drafts/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Java 26\.4\.1 is the default/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/26\.2 links and saved drafts/i)).toBeInTheDocument();
   });
 
   it("renders the complete Prior Work Penalty guide contract", () => {
     expect(priorWorkMetadata).toMatchObject({
-      title: { absolute: "Minecraft Prior Work Penalty – Anvil Cost Table" },
+      title: { absolute: "Minecraft Prior Work Penalty Calculator & Grindstone Reset" },
       description:
-        "Learn how Minecraft Java Edition prior work increases anvil costs, use the 2^n − 1 penalty table, and plan a cheaper enchantment order.",
+        "Check your Minecraft Java prior work with a rename preview. Look up anvil penalties, test a book merge and see what a grindstone removes.",
       alternates: { canonical: "/minecraft-prior-work-penalty" },
       robots: { index: true, follow: true },
       openGraph: {
-        title: "Minecraft Prior Work Penalty – Anvil Cost Table",
+        title: "Minecraft Prior Work Penalty Calculator & Grindstone Reset",
         url: "/minecraft-prior-work-penalty",
       },
-      twitter: { title: "Minecraft Prior Work Penalty – Anvil Cost Table" },
+      twitter: { title: "Minecraft Prior Work Penalty Calculator & Grindstone Reset" },
     });
     render(<PriorWorkPage />);
 
@@ -41,10 +44,13 @@ describe("guide page SEO and content contracts", () => {
     expect(screen.getByText("penalty = 2^priorWork − 1")).toBeVisible();
     const table = screen.getByRole("table", { name: "Prior-work penalty values" });
     expect(within(table).getAllByRole("row")).toHaveLength(8);
-    expect(within(table).getByRole("row", { name: "6 63" })).toBeVisible();
+    expect(within(table).getByRole("row", { name: "0 0 1" })).toBeVisible();
+    expect(within(table).getByRole("row", { name: "5 31 32" })).toBeVisible();
+    expect(within(table).getByRole("row", { name: "6 63 39" })).toBeVisible();
+    expect(screen.getByText(/A grindstone resets an uncursed item/i)).toBeVisible();
     expect(screen.getByRole("heading", { level: 3, name: "Least total levels" })).toBeVisible();
     expect(screen.getByRole("heading", { level: 3, name: "Preserve future work" })).toBeVisible();
-    expect(screen.getByText(/Verified for Java Edition 26.3 on October 21, 2026/i)).toBeVisible();
+    expect(screen.getByText(/Verified for Java Edition 26\.4\.1 on December 22, 2026/i)).toBeVisible();
     const cta = new URL(screen.getByRole("link", { name: "Open the Minecraft Enchantment Calculator" }).getAttribute("href")!, "https://enchantmentcalculator.com");
     expect(cta.hash).toBe("#calculator");
     expect(cta.searchParams.get("guide_source")).toBe("prior_work");
@@ -69,9 +75,9 @@ describe("guide page SEO and content contracts", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Minecraft Anvil Too Expensive" })).toBeVisible();
     expect(screen.getByText(/single anvil operation costs 40 levels or more/i)).toBeVisible();
-    expect(screen.getByText(/does not guarantee that every case can be fixed/i)).toBeVisible();
+    expect(screen.getByText(/every book merge is blocked/i)).toBeVisible();
     expect(screen.getByText(/Highest optimized step/i)).toBeVisible();
-    expect(screen.getByText(/Verified for Java Edition 26.3 on October 21, 2026/i)).toBeVisible();
+    expect(screen.getByText(/Verified for Java Edition 26\.4\.1 on December 22, 2026/i)).toBeVisible();
     const cta = new URL(screen.getByRole("link", { name: "Open the Minecraft Enchantment Calculator" }).getAttribute("href")!, "https://enchantmentcalculator.com");
     expect(cta.hash).toBe("#calculator");
     expect(cta.searchParams.get("guide_source")).toBe("too_expensive");
@@ -79,9 +85,34 @@ describe("guide page SEO and content contracts", () => {
     expect(document.querySelectorAll("details")).toHaveLength(4);
   });
 
+  it.each([
+    { Page: PriorWorkPage, source: "prior_work", preset: "fortune_pickaxe", steps: 4, shot: "inventory" },
+    { Page: TooExpensivePage, source: "too_expensive", preset: "survival_boots", steps: 7, shot: "boots-result" },
+  ] as const)("opens inventory or the exact $preset example from $source", ({ Page, source, preset, steps, shot }) => {
+    render(<Page />);
+    const inventory = new URL(screen.getByRole("link", { name: "Check my current gear" }).getAttribute("href")!, window.location.origin);
+    expect(inventory.pathname).toBe("/");
+    expect(inventory.hash).toBe("#inventory");
+    expect(inventory.searchParams.get("guide_source")).toBe(source);
+    const plan = new URL(screen.getByRole("link", { name: /Try the .* order/ }).getAttribute("href")!, window.location.origin);
+    expect(plan.pathname).toBe("/");
+    expect(plan.searchParams.get("guide_source")).toBe(source);
+    expect(plan.searchParams.get("preset_id")).toBe(preset);
+    expect(plan.hash).toMatch(/^#plan=v1\./);
+    expect(decodePlanState(plan.hash.slice(6), createCatalogSnapshot())).toEqual({
+      ok: true,
+      state: { ...getExamplePlan(preset).state, gameVersion: "26.4.1" },
+    });
+    const order = screen.getByRole("list", { name: "Optimized anvil steps in slot order" });
+    expect(within(order).getAllByRole("listitem")).toHaveLength(steps);
+    const viewer = screen.getByRole("button", { name: /Enlarge screenshot/ });
+    expect(within(viewer).getByRole("img")).toHaveAttribute("src", `/images/guides/${shot}.png`);
+    expect(screen.getAllByRole("link").every((link) => link.getAttribute("href")?.match(/^(?:\/(?!\/)|#)/))).toBe(true);
+  });
+
   it("keeps the homepage title fixed and publishes the reference hub in the sitemap", () => {
     expect(homeMetadata.title).toBe("Minecraft Enchantment Calculator – Best Anvil Order");
-    expect(sitemap().map((entry) => entry.url)).toEqual([
+    expect(sitemap().map((entry) => entry.url).sort()).toEqual([
       "https://enchantmentcalculator.com",
       "https://enchantmentcalculator.com/about",
       "https://enchantmentcalculator.com/minecraft-prior-work-penalty",
@@ -91,7 +122,12 @@ describe("guide page SEO and content contracts", () => {
       "https://enchantmentcalculator.com/minecraft-silk-touch-vs-fortune",
       "https://enchantmentcalculator.com/minecraft-pickaxe-enchantments",
       "https://enchantmentcalculator.com/minecraft-throwing-disc",
-    ]);
+      "https://enchantmentcalculator.com/minecraft-enchanting-table-calculator",
+      "https://enchantmentcalculator.com/minecraft-sword-enchantments",
+      "https://enchantmentcalculator.com/minecraft-boots-enchantments",
+      "https://enchantmentcalculator.com/minecraft-infinity-vs-mending",
+      "https://enchantmentcalculator.com/minecraft-anvil-challenge",
+    ].sort());
   });
 
   it("adds compact guide links to the existing footer navigation", () => {
@@ -103,6 +139,11 @@ describe("guide page SEO and content contracts", () => {
     expect(screen.getByRole("link", { name: "Silk Touch vs Fortune" })).toHaveAttribute("href", "/minecraft-silk-touch-vs-fortune");
     expect(screen.getByRole("link", { name: "Pickaxe Enchantments" })).toHaveAttribute("href", "/minecraft-pickaxe-enchantments");
     expect(screen.getByRole("link", { name: "Throwing Disc" })).toHaveAttribute("href", "/minecraft-throwing-disc");
+    expect(screen.getByRole("link", { name: "Enchanting Table" })).toHaveAttribute("href", "/minecraft-enchanting-table-calculator");
+    expect(screen.getByRole("link", { name: "Anvil Leaderboard" })).toHaveAttribute("href", "/minecraft-anvil-challenge");
+    expect(screen.getByRole("link", { name: "Sword Enchantments" })).toHaveAttribute("href", "/minecraft-sword-enchantments");
+    expect(screen.getByRole("link", { name: "Boots Enchantments" })).toHaveAttribute("href", "/minecraft-boots-enchantments");
+    expect(screen.getByRole("link", { name: "Infinity vs Mending" })).toHaveAttribute("href", "/minecraft-infinity-vs-mending");
   });
 
   it("explains planner modes and result qualities as separate capabilities", () => {

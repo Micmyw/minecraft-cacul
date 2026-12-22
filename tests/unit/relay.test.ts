@@ -9,7 +9,7 @@ const pickaxe = getExamplePlan("fortune_pickaxe").state;
 const boots = getExamplePlan("survival_boots").state;
 const best: Move[] = [[0, 2], [3, 4], [0, 3], [0, 1]];
 const sequential: Move[] = [[0, 1], [0, 2], [0, 3], [0, 4]];
-const link = "#relay=v1-26.3-pickaxe-efficiency5-fortune3-unbreaking3-mending1-02340301";
+const link = "#relay=v1-26.4.1-pickaxe-efficiency5-fortune3-unbreaking3-mending1-02340301";
 
 describe("Anvil relay", () => {
   it("keeps original slot numbers, partial progress and the actual left and right inputs", () => {
@@ -70,17 +70,26 @@ describe("Anvil relay", () => {
 
   it("replays compact versioned links without trusting a submitted score or exposing the solution", () => {
     expect(encodeRelay(pickaxe, best)).toBe(link);
-    const plan = { ...pickaxe, gameVersion: "26.3" };
+    const plan = { ...pickaxe, gameVersion: "26.4.1" };
     expect(decodeRelay(link, catalog)).toEqual({ plan, score: 23 });
     expect(decodeRelay(encodeRelay(pickaxe, sequential), catalog)).toEqual({ plan, score: 27 });
     const old = encodeRelay({ ...pickaxe, gameVersion: "26.2", optimizeMode: "preserve-future-work" }, best);
     expect(decodeRelay(old, catalog)).toEqual({ plan: { ...pickaxe, gameVersion: "26.2" }, score: 23 });
   });
 
+  it.each(["26.2", "26.3", "26.4", "26.4.1"] as const)("replays and reshares %s with its original version", (gameVersion) => {
+    const hash = link.replace("26.4.1", gameVersion);
+    const decoded = decodeRelay(hash, catalog);
+    expect(decoded).toEqual({ plan: { ...pickaxe, gameVersion }, score: 23 });
+    const reshared = encodeRelay(decoded!.plan, best, true);
+    expect(reshared).toBe(hash.replace("v1-", "v1r-"));
+    expect(decodeRelay(reshared, catalog)).toEqual(decoded);
+  });
+
   it("rejects broken links, unavailable items, implausible scores and incompatible books", () => {
     const invalid = [
       "", link.slice(1), link.slice(0, -2), link + "99", link + "-1", link + "1".repeat(256),
-      link.replace("v1", "v2"), link.replace("26.3", "26.4"), link.replace("pickaxe", "helmet"),
+      link.replace("v1", "v2"), link.replace("26.4.1", "26.4.2"), link.replace("pickaxe", "helmet"),
       link.replace("efficiency5", "mending1"), link.replace("fortune3", "fortune4"),
       link.replace("efficiency5", "silk_touch1"), link.replace("efficiency5", "unknown1"),
       link.replace("02340301", "02020301"), link.replace("02340301", "02340300"),

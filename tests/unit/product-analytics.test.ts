@@ -9,10 +9,14 @@ import {
   guideLinkHref,
   rememberGuideClick,
   trackGuideCtaClick,
+  trackGuideInteraction,
   trackProductEvent,
   trackSharingEvent,
+  trackSocialLanding,
+  trackSocialShare,
   withoutGuideAttribution,
   type GuideSource,
+  type GuideAction,
   type ProductAnalyticsParams,
   type SharingEventName,
   type SharingSource,
@@ -139,6 +143,9 @@ describe("sharing analytics privacy boundary", () => {
     ["challenge_link_open", "challenge_link"],
     ["challenge_reshare", "challenge_link"],
     ["challenge_reshare_open", "challenge_link"],
+    ["leaderboard_view", "challenge_hub"],
+    ["leaderboard_post", "challenge_hub"],
+    ["challenge_poster", "challenge_hub"],
   ])("limits %s to the entry source and canonical page", (event, source) => {
     const { gtag, getItem } = stubAnalyticsWindow();
     window.location.hash = source === "challenge_link" ? "#relay=private-moves" : "#build=secret";
@@ -152,7 +159,7 @@ describe("sharing analytics privacy boundary", () => {
 
   it("rejects runtime payloads, including events reserved for other dispatchers", () => {
     const { gtag } = stubAnalyticsWindow();
-    for (const name of ["#relay=private", "share_link", "guide_cta_click", "toString", null]) {
+    for (const name of ["#relay=private", "share_link", "guide_cta_click", "guide_interaction", "social_share_action", "social_share_landing", "toString", null]) {
       expect(trackSharingEvent(name as SharingEventName, "calculator")).toBe(false);
     }
     for (const source of ["#build=private", "constructor", { name: "secret", score: 23 }, undefined]) {
@@ -178,6 +185,130 @@ describe("sharing analytics privacy boundary", () => {
   });
 });
 
+describe("social share actions", () => {
+  it.each<Parameters<typeof trackSocialShare>>([
+    ["build", "discord", "copy"],
+    ["challenge", "whatsapp", "open"],
+    ["table", "reddit", "open"],
+    ["build", "x", "open"],
+    ["challenge", "telegram", "open"],
+    ["table", "facebook", "open"],
+    ["build", "bluesky", "open"],
+    ["challenge", "threads", "open"],
+    ["build", "instagram", "save_story"],
+    ["challenge", "tiktok", "save_story"],
+    ["table", "messenger", "copy_link"],
+    ["build", "line", "open"],
+    ["challenge", "weibo", "open"],
+    ["table", "wechat", "copy"],
+    ["build", "system", "native_image"],
+    ["challenge", "system", "native"],
+    ["build", "clipboard", "copy_image"],
+    ["challenge", "clipboard", "copy_link"],
+    ["table", "download", "save_card"],
+  ])("limits %s / %s / %s to categories and a canonical path", (kind, target, action) => {
+    const { gtag, getItem } = stubAnalyticsWindow();
+    const path = kind === "table" ? "/minecraft-enchanting-table-calculator"
+      : kind === "challenge" ? "/minecraft-anvil-challenge" : "/";
+    window.location.pathname = path;
+    window.location.hash = kind === "challenge" ? "#relay=private-moves" : "#build=SecretMine";
+    expect(trackSocialShare(kind, target, action)).toBe(true);
+    expect(gtag).toHaveBeenCalledExactlyOnceWith("event", "social_share_action", {
+      share_kind: kind, share_target: target, share_action: action,
+      page_location: "https://enchantmentcalculator.com" + path,
+    });
+    expect(getItem).not.toHaveBeenCalled();
+  });
+
+  it("rejects unrecognized values in every position without string coercion or fallback events", () => {
+    const { gtag } = stubAnalyticsWindow();
+    type Args = Parameters<typeof trackSocialShare>;
+    for (const value of [
+      undefined, null, "", 42, "constructor", "X", "sent", "private?text=SecretMine#build=secret",
+      ["x"], { share_target: "x", link_url: "#relay=secret" }, { toString: () => "x" },
+    ]) {
+      expect(trackSocialShare(value as Args[0], "x", "open")).toBe(false);
+      expect(trackSocialShare("build", value as Args[1], "open")).toBe(false);
+      expect(trackSocialShare("build", "x", value as Args[2])).toBe(false);
+    }
+    expect(trackProductEvent("social_share_action" as Parameters<typeof trackProductEvent>[0], allowedParams)).toBe(false);
+    expect(gtag).not.toHaveBeenCalled();
+  });
+
+  it("keeps sharing available without analytics and never queues failed actions", () => {
+    const send = () => trackSocialShare("challenge", "system", "native");
+    vi.stubGlobal("window", undefined);
+    expect(send()).toBe(false);
+    for (const hostname of ["localhost", "enchantmentcalculator.com.invalid"]) {
+      const { gtag } = stubAnalyticsWindow({ hostname });
+      expect(send()).toBe(false);
+      expect(gtag).not.toHaveBeenCalled();
+    }
+    stubAnalyticsWindow({ gtag: undefined });
+    expect(send()).toBe(false);
+    stubAnalyticsWindow({ gtag: vi.fn(() => { throw new Error("Blocked"); }) });
+    expect(send()).toBe(false);
+    const ready = stubAnalyticsWindow();
+    expect(ready.gtag).not.toHaveBeenCalled();
+  });
+});
+
+describe("social share landings", () => {
+  it.each([
+    "discord", "whatsapp", "reddit", "x", "telegram", "facebook", "bluesky",
+    "threads", "instagram", "tiktok", "messenger", "line", "weibo", "wechat",
+  ])("records only the %s marker and consumes it without rewriting the rest of the setup", target => {
+    const { getItem, gtag } = stubAnalyticsWindow();
+    const pathname = "/minecraft-enchanting-table-calculator";
+    const hash = "#item=pickaxe&material=diamond&shelves=15&slot=3";
+    Object.assign(window.location, {
+      pathname, hash, search: `?keep=a%20b&via=${target}&fbclid=secret%2Bvalue`,
+    });
+    const state = { draft: "private" };
+    const replaceState = vi.fn();
+    Object.assign(window, { history: { state, replaceState } });
+    expect(trackSocialLanding("table")).toBe(true);
+    expect(replaceState).toHaveBeenCalledExactlyOnceWith(state, "", pathname + "?keep=a%20b&fbclid=secret%2Bvalue" + hash);
+    expect(gtag).toHaveBeenCalledExactlyOnceWith("event", "social_share_landing", {
+      share_kind: "table", share_target: target, page_location: "https://enchantmentcalculator.com" + pathname,
+    });
+    expect(getItem).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    "", "?fbclid=secret", "?via", "?via=", "?via=system", "?via=clipboard", "?via=download",
+    "?via=constructor", "?via=X", "?via=x+private", "?via=x&via=x", "?via=discord&%76ia=x",
+    "?via=%23relay%3Dsecret", "?source=x&guide_source=pickaxe_enchantments",
+  ])("ignores missing, conflicting or non-platform markers in %s", search => {
+    const { gtag } = stubAnalyticsWindow();
+    window.location.search = search;
+    const replaceState = vi.fn();
+    Object.assign(window, { history: { replaceState } });
+    expect(trackSocialLanding("challenge")).toBe(false);
+    expect(replaceState).not.toHaveBeenCalled();
+    expect(gtag).not.toHaveBeenCalled();
+  });
+
+  it("rejects other event types and isolates history and analytics failures", () => {
+    vi.stubGlobal("window", undefined);
+    expect(trackSocialLanding("build")).toBe(false);
+    const { gtag } = stubAnalyticsWindow();
+    window.location.search = "?via=x";
+    expect(trackSocialLanding("secret" as "build")).toBe(false);
+    expect(trackProductEvent("social_share_landing" as Parameters<typeof trackProductEvent>[0], allowedParams)).toBe(false);
+    expect(gtag).not.toHaveBeenCalled();
+    Object.assign(window, { history: { replaceState() { throw new DOMException("Denied", "SecurityError"); } } });
+    expect(trackSocialLanding("build")).toBe(true);
+    expect(gtag).toHaveBeenCalledTimes(1);
+    for (const options of [{ hostname: "localhost" }, { gtag: undefined }]) {
+      const blocked = stubAnalyticsWindow(options);
+      window.location.search = "?via=x";
+      expect(trackSocialLanding("build")).toBe(false);
+      if (blocked.gtag) expect(blocked.gtag).not.toHaveBeenCalled();
+    }
+  });
+});
+
 describe("controlled guide attribution", () => {
   it("covers exactly all ten editorial presets", () => {
     expect([...analyticsPresetIds].sort()).toEqual(loadoutPresets.map(({ id }) => id).sort());
@@ -186,6 +317,7 @@ describe("controlled guide attribution", () => {
   it.each<GuideSource>([
     "prior_work", "too_expensive", "packed_ice", "enchantments_reference",
     "silk_touch_vs_fortune", "pickaxe_enchantments", "throwing_disc",
+    "enchanting_table", "sword_enchantments", "boots_enchantments", "infinity_vs_mending", "anvil_challenge",
   ])("dispatches only the source and optional preset for %s", (source) => {
     const { gtag } = stubAnalyticsWindow();
     expect(trackGuideCtaClick(source, "silk_touch_pickaxe")).toBe(true);
@@ -193,6 +325,35 @@ describe("controlled guide attribution", () => {
       guide_source: source, preset_id: "silk_touch_pickaxe",
       page_location: "https://enchantmentcalculator.com/",
     });
+  });
+
+  it.each<[GuideSource, string]>([
+    ["enchanting_table", "/minecraft-enchanting-table-calculator"],
+    ["sword_enchantments", "/minecraft-sword-enchantments"],
+    ["boots_enchantments", "/minecraft-boots-enchantments"],
+    ["infinity_vs_mending", "/minecraft-infinity-vs-mending"],
+    ["anvil_challenge", "/minecraft-anvil-challenge"],
+  ])("sanitizes %s interactions and recognizes the corresponding referrer", (source, pathname) => {
+    const { gtag, getItem } = stubAnalyticsWindow();
+    window.location.pathname = pathname;
+    const page = "https://enchantmentcalculator.com" + pathname;
+    const query = new URL(guideLinkHref("/#inventory", source), page).search;
+    expect(consumeGuideAttribution(query, page + "?secret=private#draft")).toEqual({ guide_source: source });
+    const actions = ["select", "calculate", "step", "complete"] as const;
+    actions.forEach(action => expect(trackGuideInteraction(source, action)).toBe(true));
+    expect(gtag?.mock.calls).toEqual(actions.map(action => [
+      "event", "guide_interaction", { guide_source: source, guide_action: action, page_location: page },
+    ]));
+    expect(getItem).not.toHaveBeenCalled();
+  });
+
+  it("discards unrecognized interactions and does not report private input as a source", () => {
+    const { gtag } = stubAnalyticsWindow();
+    for (const unsafe of ["secret", "constructor", null, { guide_source: "private" }]) {
+      expect(trackGuideInteraction("enchanting_table", unsafe as GuideAction)).toBe(false);
+      expect(trackGuideInteraction(unsafe as GuideSource, "select")).toBe(false);
+    }
+    expect(gtag).not.toHaveBeenCalled();
   });
 
   it("rejects unknown sources, presets, duplicate markers, and external copied provenance", () => {
@@ -221,6 +382,7 @@ describe("controlled guide attribution", () => {
     expect(url.searchParams.get("guide_source")).toBe("packed_ice");
     expect(url.searchParams.get("preset_id")).toBe("silk_touch_pickaxe");
     expect(guideLinkHref("/#calculator", "prior_work")).toBe("/?guide_source=prior_work#calculator");
+    expect(guideLinkHref("/#inventory", "prior_work")).toBe("/?guide_source=prior_work#inventory");
     expect(withoutGuideAttribution(url.search)).toBe("?keep=present");
     expect(guideLinkHref("https://external.example/#plan=private", "packed_ice")).toBe("https://external.example/#plan=private");
   });
@@ -235,9 +397,11 @@ describe("controlled guide attribution", () => {
   it("does not queue guide events for a missing gtag or localhost", () => {
     const local = stubAnalyticsWindow({ hostname: "localhost" });
     expect(trackGuideCtaClick("packed_ice", "silk_touch_pickaxe")).toBe(false);
+    expect(trackGuideInteraction("enchanting_table", "calculate")).toBe(false);
     expect(local.gtag).not.toHaveBeenCalled();
     stubAnalyticsWindow({ gtag: undefined });
     expect(trackGuideCtaClick("packed_ice", "silk_touch_pickaxe")).toBe(false);
+    expect(trackGuideInteraction("enchanting_table", "select")).toBe(false);
     const ready = stubAnalyticsWindow();
     expect(ready.gtag).not.toHaveBeenCalled();
   });

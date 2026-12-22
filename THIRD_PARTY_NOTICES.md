@@ -18,3 +18,9 @@ The pinned upstream implementation optimizes converted XP points in its
 "levels" mode. AnvilPilot follows its own documented objective of minimizing
 the sum of displayed anvil level costs; comparison fixtures record this
 difference where it changes the selected order.
+
+## qrcode-generator
+
+The optional challenge card uses qrcode-generator 2.0.4 by Kazuhiko Arase
+(copyright 2009). The MIT license is reproduced on the Licenses page from
+`src/content/open-source-licenses.ts`.

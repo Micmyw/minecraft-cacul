@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MAX_PRIOR_WORK, type Ingredient } from "@/domain/enchanting/types";
 import { GearPixel } from "@/components/icons/gear-pixel";
 import { priorWorkPenalty } from "@/domain/enchanting/prior-work";
@@ -57,7 +58,8 @@ export function TargetEditor({
         })}
       />
       <p className="prior-work-preview" role="note">
-        Adds {priorWorkPenalty(target.priorWork)} penalty levels to the next anvil operation.
+        Adds {priorWorkPenalty(target.priorWork)} penalty levels to the next anvil operation.{" "}
+        <Link className="inline-link" href="/minecraft-prior-work-penalty">Check the count</Link>
       </p>
       <EnchantmentPicker
         catalog={catalog}

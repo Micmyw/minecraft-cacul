@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { iamcalEnchantOrderLicense } from "@/content/open-source-licenses";
+import { iamcalEnchantOrderLicense, qrCodeGeneratorLicense } from "@/content/open-source-licenses";
 import { secondaryPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = secondaryPageMetadata(
@@ -19,6 +19,8 @@ export default function LicensesPage() {
       <h2>iamcal/enchant-order</h2>
       <p>Reference commit: <code>380c9f8639e48c6b1a668b68b6f3228753fe00fe</code></p>
       <pre className="license-text">{iamcalEnchantOrderLicense}</pre>
+      <h2>qrcode-generator</h2>
+      <pre className="license-text">{qrCodeGeneratorLicense}</pre>
     </article>
   );
 }

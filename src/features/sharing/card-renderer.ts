@@ -43,7 +43,7 @@ type Content = ReturnType<typeof buildCardContent>;
 export const cardWidth = 1080;
 export const cardHeight = (card: Content) => 498 + Math.ceil(card.enchantments.length / 2) * 66;
 
-function paintSky(ctx: CanvasRenderingContext2D) {
+export function paintSky(ctx: CanvasRenderingContext2D) {
   const sky = ctx.createLinearGradient(0, 0, 0, 270);
   sky.addColorStop(0, "#1b1737");
   sky.addColorStop(1, "#524082");

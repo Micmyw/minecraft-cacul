@@ -34,6 +34,15 @@ const inventory: InventoryPlanStateV1 = {
 };
 
 describe("build links", () => {
+  it.each(["26.2", "26.3", "26.4", "26.4.1"] as const)("preserves %s in both build formats", (gameVersion) => {
+    for (const state of [quick, inventory]) {
+      const hash = encodeBuild({ ...state, gameVersion });
+      const restored = decodeBuild(hash, catalog);
+      expect(restored?.gameVersion).toBe(gameVersion);
+      expect(encodeBuild(restored!)).toBe(hash);
+    }
+  });
+
   it("keeps Quick builds short, versioned and usable as URL fragments", () => {
     const hash = encodeBuild(quick);
     expect(hash).toBe("#build=v1-26.2-ql-pickaxe-efficiency5-fortune3-unbreaking3-mending1-n4");
@@ -91,7 +100,7 @@ describe("build links", () => {
     "#build=v1-26.3-ql-sword-mending1-n2",
     "#build=v1-26.3-ql-sword-n0",
     "#build=v1-26.3-ql-sword--n1",
-    "#build=v1-26.4-ql-sword-mending1-n1",
+    "#build=v1-26.4.2-ql-sword-mending1-n1",
     "#build=v1-26.3-qx-sword-mending1-n1",
     "#build=v1-26.3-ql-fake-mending1-n1",
     "#build=v1-26.3-ql-sword-mending2-n1",

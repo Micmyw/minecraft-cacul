@@ -18,6 +18,11 @@ export function SiteFooter() {
         <nav aria-label="Footer navigation">
           <Link href="/about">About</Link>
           <Link href="/minecraft-enchantments">Enchantments</Link>
+          <Link href="/minecraft-enchanting-table-calculator">Enchanting Table</Link>
+          <Link href="/minecraft-anvil-challenge">Anvil Leaderboard</Link>
+          <Link href="/minecraft-sword-enchantments">Sword Enchantments</Link>
+          <Link href="/minecraft-boots-enchantments">Boots Enchantments</Link>
+          <Link href="/minecraft-infinity-vs-mending">Infinity vs Mending</Link>
           <Link href="/minecraft-prior-work-penalty">Prior Work Penalty</Link>
           <Link href="/minecraft-anvil-too-expensive">Too Expensive</Link>
           <Link href="/minecraft-packed-ice-bricks">Packed Ice Bricks</Link>

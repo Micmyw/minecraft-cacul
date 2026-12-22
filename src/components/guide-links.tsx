@@ -3,6 +3,11 @@ import { ArrowRightIcon } from "@/components/icons";
 import { TrackedGuideLink } from "@/components/tracked-guide-link";
 
 const guideSources = {
+  "enchanting-table": "enchanting_table",
+  "anvil-challenge": "anvil_challenge",
+  "sword-enchantments": "sword_enchantments",
+  "boots-enchantments": "boots_enchantments",
+  "infinity-vs-mending": "infinity_vs_mending",
   "prior-work": "prior_work",
   "too-expensive": "too_expensive",
   "packed-ice": "packed_ice",
@@ -19,6 +24,8 @@ export function GuideLinks({
   return (
     <nav className="guide-links" aria-label="Related anvil guides">
       <strong>Continue learning</strong>
+      {current !== "enchanting-table" && <Link href="/minecraft-enchanting-table-calculator">Enchanting Table Calculator <ArrowRightIcon size={15} /></Link>}
+      {current !== "anvil-challenge" && <Link href="/minecraft-anvil-challenge">Anvil Challenge <ArrowRightIcon size={15} /></Link>}
       {current !== "too-expensive" && (
         <Link href="/minecraft-anvil-too-expensive">Why the Anvil Says Too Expensive <ArrowRightIcon size={15} /></Link>
       )}

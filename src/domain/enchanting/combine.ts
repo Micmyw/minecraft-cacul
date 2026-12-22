@@ -52,7 +52,7 @@ export function combineIngredients(
         !areEnchantmentsCompatible(existing.enchantmentId, incoming.enchantmentId),
     );
 
-    // Java 26.2 and 26.3 add one level for every incompatible enchantment already on
+    // Supported Java versions add one level for every incompatible enchantment already on
     // the left item, even though the incoming entry itself is discarded.
     enchantmentCost += conflicts.length;
     if (!applicable || conflicts.length > 0) {

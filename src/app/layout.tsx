@@ -7,6 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 import "./forge-ui.css";
 import "./workbench.css";
+import "./field-guide.css";
 
 const displayFont = Sora({
   variable: "--font-display",

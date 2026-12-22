@@ -6,7 +6,10 @@ import {
   ResetIcon,
   ShareIcon,
 } from "@/components/icons";
+import { GearPixel } from "@/components/icons/gear-pixel";
+import { Trophy } from "@/components/icons/trophy";
 import { ComparisonCard } from "./comparison-card";
+import { ContextGuide } from "./context-guide";
 import { PlanQualityBadge } from "./plan-quality-badge";
 
 export function ResultSummary({
@@ -55,6 +58,7 @@ export function ResultSummary({
             : "The bounded search did not find a legal order. This is not proof that no legal order exists; reduce prior work or split the plan and try again."}
         </p>
         {[...new Set(result.warnings)].map((warning) => <p className="result-warning" key={warning}>{warning}</p>)}
+        <ContextGuide topic="blocked" />
         {onHelp && <button type="button" className="share-highlight" onClick={onHelp}>
           <CopyIcon size={18} /> Copy a request for help
         </button>}
@@ -110,9 +114,12 @@ export function ResultSummary({
       {onCard && (
         <div className="share-tools">
           <button type="button" className="share-highlight" aria-haspopup="dialog" onClick={onCard}>
-            <ShareIcon size={18} /> Share build card
+            <GearPixel itemId={result.steps.at(-1)?.result.itemId ?? "book"} size={32} />
+            <span>Share build card<small aria-hidden="true">Post or save a story</small></span>
           </button>
-          {onChallenge && <button type="button" aria-haspopup="dialog" onClick={onChallenge}>Play challenge</button>}
+          {onChallenge && <button type="button" aria-haspopup="dialog" onClick={onChallenge}>
+            <Trophy /><span>Play challenge<small aria-hidden="true">Invite a friend</small></span>
+          </button>}
         </div>
       )}
       <div className="result-actions">

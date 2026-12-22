@@ -32,8 +32,8 @@ export default function AboutPage() {
           <span className="section-kicker">ABOUT THE WORKBENCH</span>
           <h1>About AnvilPilot</h1>
           <p className="page-lede">
-            {siteConfig.name} is an independent, browser-based work-order calculator
-            for Minecraft {siteConfig.edition} {siteConfig.gameVersion} anvil combinations.
+            {siteConfig.name} helps you choose enchantments, check table odds and plan the
+            order of your anvil moves in Minecraft {siteConfig.edition} {siteConfig.gameVersion}.
           </p>
           <Link className="hero-primary-action" href="/#calculator"><AnvilIcon size={21} />Open the calculator <ArrowRightIcon className="button-trailing-icon" size={18} /></Link>
         </div>
@@ -46,12 +46,12 @@ export default function AboutPage() {
         <div><dt>Ruleset</dt><dd>Java Edition {siteConfig.gameVersion}</dd></div>
         <div><dt>Coverage</dt><dd>{items.length} item groups</dd></div>
         <div><dt>Catalog</dt><dd>{enchantments.length} enchantments</dd></div>
-        <div><dt>Privacy</dt><dd>Runs locally</dd></div>
+        <div><dt>Calculator</dt><dd>Runs locally</dd></div>
       </dl>
       <section className="about-capabilities" aria-labelledby="about-capabilities-title">
         <div className="about-section-heading">
           <div><span className="section-kicker">CAPABILITY LEDGER</span><h2 id="about-capabilities-title">What AnvilPilot does</h2></div>
-          <p>Two planning workflows feed the same versioned rule engine, then return a clearly labeled, slot-by-slot work order.</p>
+          <p>Start with fresh books or the gear you already have. Each plan shows which item goes in each slot and how many levels the step costs.</p>
         </div>
         <div className="capability-grid">
           <article className="capability-card tone-emerald">
@@ -77,22 +77,22 @@ export default function AboutPage() {
           <article className="capability-card tone-amber">
             <span className="capability-icon"><ToolIcon size={30} /></span>
             <h3>Java Edition {siteConfig.gameVersion}</h3>
-            <p>New plans use this verified ruleset. Existing Java 26.2 links and drafts keep their version, shown in the workbench.</p>
+            <p>New plans use this version. Existing Java 26.2, 26.3 and 26.4 links and drafts keep their original ruleset.</p>
           </article>
           <article className="capability-card tone-cyan">
             <span className="capability-icon"><CompassIcon size={29} /></span>
-            <h3>Local calculation</h3>
-            <p>The solver runs in your browser. Plans are not uploaded to an AnvilPilot server.</p>
+            <h3>Enchanting table</h3>
+            <p>Check <Link href="/minecraft-enchanting-table-calculator">enchanting odds</Link> for your item, shelves and slot, then take your actual roll to Inventory Plan.</p>
           </article>
           <article className="capability-card tone-emerald">
             <span className="capability-icon"><AnvilIcon size={30} /></span>
-            <h3>Work-order output</h3>
-            <p>Every step names the left slot, right slot, level cost, result, and prior work you need to follow.</p>
+            <h3>Anvil challenge</h3>
+            <p><Link href="/minecraft-anvil-challenge">Play a challenge</Link> or send a friend your own set of books. Posting a score sends the round for verification. See <Link href="/privacy">Privacy</Link> for details.</p>
           </article>
           <article className="capability-card tone-amethyst">
             <span className="capability-icon"><EnchantedBookIcon size={30} /></span>
             <h3>Guides</h3>
-            <p>Use the enchantment catalog and mechanic guides to understand conflicts, costs, and Too Expensive.</p>
+            <p>Browse the <Link href="/minecraft-enchantments">enchantment catalog</Link> or check why the anvil says <Link href="/minecraft-anvil-too-expensive">Too Expensive</Link>.</p>
           </article>
         </div>
       </section>
@@ -106,8 +106,7 @@ export default function AboutPage() {
             references the MIT-licensed iamcal/enchant-order project at commit{" "}
             <code>{dataMetadata.upstreamCommit}</code>. See the <Link href="/licenses">license page</Link> for attribution.
           </p>
-          <p>Official Java 26.2 and 26.3 enchantment costs, compatibility tags, and normalized anvil bytecode were compared. The catalog check includes referenced item tags beyond the enchantable directory. These checks use official client files and regression tests; they are not an in-game play test.</p>
-          <p><a href={dataMetadata.versionMetadataUrl}>Mojang version metadata for Java {dataMetadata.gameVersion}</a></p>
+          <p>We checked Mojang’s version metadata and official client files for Java {dataMetadata.gameVersion}. We compared enchantment costs, item and compatibility tags, and anvil logic across supported releases. Our checks used the client files and automated tests. We did not test these combinations in a live game.</p>
         </section>
         <section>
           <span className="story-index">INDEPENDENT TOOL</span>

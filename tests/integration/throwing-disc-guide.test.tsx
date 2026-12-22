@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import ThrowingDiscPage, { metadata } from "@/app/minecraft-throwing-disc/page";
 import sitemap from "@/app/sitemap";
@@ -7,7 +7,7 @@ import { throwingDiscGuide } from "@/content/throwing-disc-guide";
 
 afterEach(cleanup);
 
-const title = "Minecraft Throwing Disc: How It Works, Tiers & Enchantments (2027 Drop)";
+const title = "Minecraft Throwing Disc – Recipe, Release Date & Enchantments";
 const pageUrl = "https://enchantmentcalculator.com/minecraft-throwing-disc";
 const sourceUrls = [
   "https://www.minecraft.net/en-us/article/twitchcon-gamedrop-features",
@@ -40,32 +40,30 @@ describe("throwing disc guide factual and SEO contracts", () => {
       robots: { index: true, follow: true },
       openGraph: {
         type: "article", title, description: metadata.description,
-        url: "/minecraft-throwing-disc", modifiedTime: "2026-11-16",
+        url: "/minecraft-throwing-disc", modifiedTime: "2026-12-22",
         images: [{ url: "/minecraft-throwing-disc/opengraph-image", width: 1200, height: 630 }],
       },
       twitter: { card: "summary_large_image", title, images: [{ url: "/minecraft-throwing-disc/opengraph-image" }] },
     });
-    expect(metadata.description?.toLowerCase()).toContain("throwing disc minecraft");
-    expect(metadata.description).toMatch(/announc/i);
+    expect(metadata.description).toMatch(/Minecraft throwing disc recipe/i);
     expect(metadata.description).toMatch(/tiers/i);
-    expect(metadata.description).toMatch(/stats and enchantments are not announced/i);
+    expect(metadata.description).toMatch(/2027 release/i);
     render(<ThrowingDiscPage />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1, name: title })).toBeVisible();
-    const lede = document.querySelector(".page-lede")!.textContent!;
-    expect(lede.split(/(?<=[.!?])\s+/u)).toHaveLength(3);
+    expect(screen.getByRole("heading", { level: 1, name: "Minecraft Throwing Disc" })).toBeVisible();
+    expect(document.querySelector(".page-lede")).toHaveTextContent(/four iron ingots around an empty center/i);
   });
 
-  it("shows the announcement, unplayable status, attributed release window, and review date", () => {
+  it("distinguishes the release window, the Bedrock experiment and the dated registry check", () => {
     render(<ThrowingDiscPage />);
     const status = screen.getByRole("complementary", { name: "Throwing disc announcement status" });
-    expect(within(status).getAllByRole("listitem")).toHaveLength(3);
-    expect(status).toHaveTextContent(/Announced.*November 14, 2026.*TwitchCon San Diego/);
-    expect(status).toHaveTextContent("Not in snapshots or previews yet");
-    expect(status).toHaveTextContent(/Expected in the first 2027 drop.*Wiki: Q1 2027/);
-    expect(status).toHaveTextContent("Last verified November 16, 2026");
-    expect(document.querySelector("time")).toHaveAttribute("datetime", "2026-11-16");
+    expect(status).toHaveTextContent("Unreleased");
+    expect(status).toHaveTextContent("No confirmed release date");
+    expect(status).toHaveTextContent("Checked December 22, 2026");
+    expect(document.querySelector("time")).toHaveAttribute("datetime", "2026-12-22");
     const release = document.querySelector("#release")!;
+    expect(release).toHaveTextContent(/November 14, 2026.*TwitchCon San Diego/);
+    expect(release).toHaveTextContent(/Bedrock 27\.0\.22 Preview registry.*Off-hand Parity/);
     expect(release).toHaveTextContent(/Wiki.*Q1 2027.*Java Edition 27\.1.*Bedrock Edition 27\.10/);
     expect(release).toHaveTextContent("Mojang has not announced a specific release date");
   });
@@ -79,20 +77,31 @@ describe("throwing disc guide factual and SEO contracts", () => {
     expect(mechanics.textContent).not.toMatch(/\d/u);
   });
 
-  it("lists all material tiers with unannounced crafting quantities and stats", () => {
+  it("shows the four-ingot demonstration and keeps the Wiki upgrade separate", () => {
+    const { container } = render(<ThrowingDiscPage />);
+    const tool = within(container.querySelector<HTMLElement>('[data-guide-tool="disc-recipe"]')!);
+    expect(tool.getByRole("button", { name: "Iron" })).toHaveAttribute("aria-pressed", "true");
+    expect(tool.getByRole("heading", { name: "4 iron ingots → 1 disc" })).toBeVisible();
+    expect(tool.getByText(/Keep all four corners empty/)).toBeVisible();
+    expect(tool.getByText(/Unreleased/)).toBeVisible();
+    fireEvent.click(tool.getByRole("button", { name: "Netherite" }));
+    expect(tool.getByRole("button", { name: "Netherite" })).toHaveAttribute("aria-pressed", "true");
+    expect(tool.getByText(/Minecraft Wiki · Planned upgrade/)).toBeVisible();
+    expect(tool.getByText(/Netherite Upgrade template, a Diamond Throwing Disc and a Netherite Ingot/)).toBeVisible();
+    expect(tool.queryByText("4 iron ingots → 1 disc")).toBeNull();
+  });
+
+  it("lists all material tiers without inventing crafting quantities for the other tiers", () => {
     render(<ThrowingDiscPage />);
-    const table = screen.getByRole("table", { name: "Throwing disc tiers, obtaining, and unannounced stats" });
+    const table = screen.getByRole("table", { name: "Throwing disc material tiers" });
     const rows = within(table).getAllByRole("row").slice(1);
     expect(rows.map((row) => within(row).getByRole("rowheader").textContent)).toEqual(["Copper", "Iron", "Gold", "Diamond", "Netherite"]);
-    for (const row of rows) {
-      const cells = within(row).getAllByRole("cell");
-      expect(cells.slice(1).map((cell) => cell.textContent)).toEqual([
-        "Not announced", "Not announced", "Not announced", "Not announced",
-      ]);
+    expect(rows[1]).toHaveTextContent("Mojang showed 4 ingots for 1 disc");
+    for (const row of [rows[0], rows[2], rows[3]]) {
+      expect(row).toHaveTextContent("Exact layout unverified");
       expect(row.textContent).not.toMatch(/\d/u);
     }
-    for (const row of rows.slice(0, -1)) expect(row).toHaveTextContent(/Crafting/);
-    expect(rows.at(-1)).toHaveTextContent("Smithing: Diamond Throwing Disc + Netherite Ingot + Netherite Upgrade template");
+    expect(rows.at(-1)).toHaveTextContent("Diamond Throwing Disc + Netherite Ingot + Netherite Upgrade template");
   });
 
   it("compares qualitative range, returns, piercing, ricochets, and off-hand behavior", () => {
@@ -111,17 +120,13 @@ describe("throwing disc guide factual and SEO contracts", () => {
     expect(table.textContent).not.toMatch(/\d/u);
   });
 
-  it("labels every suggested enchantment as speculation and links only to the current calculator", () => {
+  it("avoids recommending unconfirmed books and links only to the current calculator", () => {
     render(<ThrowingDiscPage />);
     const section = document.querySelector("#enchantments")!;
-    expect(section).toHaveTextContent("Usable enchantments: Not announced");
-    const speculation = within(section as HTMLElement).getByRole("complementary", { name: "Possibly related enchantments (speculation)" });
-    expect(within(speculation).getByRole("heading", { name: "Possibly related enchantments (speculation)" })).toBeVisible();
-    for (const name of ["Loyalty", "Piercing", "Unbreaking", "Mending"]) expect(speculation).toHaveTextContent(name);
-    expect(speculation).toHaveTextContent("None is confirmed for the throwing disc");
-    expect(speculation.textContent).not.toMatch(/\d|\b[IVX]+\b/u);
-    expect(section).toHaveTextContent(/Once the throwing disc appears in a snapshot.*add it to the calculator/);
-    expect(section).toHaveTextContent(/current Java 26\.3 weapons only/);
+    expect(section).toHaveTextContent("Mojang has yet to confirm any enchantments");
+    for (const name of ["Loyalty", "Piercing", "Unbreaking", "Mending"]) expect(section).toHaveTextContent(name);
+    expect(section).toHaveTextContent(/current Java 26\.4\.1 equipment/);
+    expect(screen.getByRole("button", { name: "Enlarge screenshot of Enchantment finder" })).toBeVisible();
     const cta = new URL(screen.getByRole("link", { name: "Open the Minecraft Enchantment Calculator" }).getAttribute("href")!, pageUrl);
     expect(cta.pathname).toBe("/");
     expect(cta.hash).toBe("#calculator");
@@ -134,7 +139,7 @@ describe("throwing disc guide factual and SEO contracts", () => {
     expect(graph().map((node) => node["@type"])).toEqual(["Article", "BreadcrumbList", "FAQPage"]);
     const article = graph().find((node) => node["@type"] === "Article")!;
     expect(article).toMatchObject({
-      headline: title, description: metadata.description, dateModified: "2026-11-16",
+      headline: title, description: metadata.description, dateModified: "2026-12-22",
       mainEntityOfPage: pageUrl, image: `${pageUrl}/opengraph-image`,
       author: { "@type": "Organization", name: "AnvilPilot" }, citation: sourceUrls,
     });
@@ -155,37 +160,23 @@ describe("throwing disc guide factual and SEO contracts", () => {
     }
   });
 
-  it("links the real sources and appends a dated sitemap entry", () => {
-    render(<ThrowingDiscPage />);
-    const sources = screen.getByRole("region", { name: "Sources and announcement checks" });
-    expect(within(sources).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(sourceUrls);
-    expect(sources).toHaveTextContent("Sofia Dankis");
-    expect(throwingDiscGuide.reviewedAt).toBe("2026-11-16");
-    expect(sitemap().at(-1)).toMatchObject({ url: pageUrl, lastModified: new Date("2026-11-16T00:00:00.000Z") });
-  });
-
-  it("keeps numeric claims confined to the supplied dates, release labels, and calculator version", () => {
+  it("names the real sources without external navigation and appends a dated sitemap entry", () => {
     const { container } = render(<ThrowingDiscPage />);
-    const visibleCopy = container.cloneNode(true) as HTMLElement;
-    visibleCopy.querySelectorAll("script").forEach((script) => script.remove());
-    const schemaCopy = JSON.stringify(graph(), (key, value) => key === "position" ? undefined : value);
-    const copy = `${visibleCopy.textContent} ${metadata.description} ${schemaCopy} ${JSON.stringify(throwingDiscGuide.socialCard)}`;
-    const withoutApprovedLabels = copy
-      .replaceAll("2026-11-16", "")
-      .replaceAll("November 16, 2026", "")
-      .replaceAll("November 14, 2026", "")
-      .replaceAll("Q1 2027", "")
-      .replaceAll("2027", "")
-      .replaceAll("27.10", "")
-      .replaceAll("27.1", "")
-      .replaceAll("26.3", "");
-    expect(withoutApprovedLabels).not.toMatch(/\d/u);
-    const stats = document.querySelector("#stats")!;
-    for (const stat of ["Damage", "Durability", "Cooldown", "Charge time", "Usable enchantments"]) {
-      expect(stats).toHaveTextContent(`${stat}: Not announced`);
-    }
+    const sources = screen.getByRole("region", { name: "Sources and announcement checks" });
+    expect(container.querySelector('a[href^="http"]')).toBeNull();
+    expect(sources).toHaveTextContent("Sofia Dankis");
+    expect(sources).toHaveTextContent("Minecraft’s official YouTube community post");
+    expect(throwingDiscGuide.reviewedAt).toBe("2026-12-22");
+    expect(sitemap().find(({ url }) => url === pageUrl)).toMatchObject({ url: pageUrl, lastModified: new Date("2026-12-22T00:00:00.000Z") });
   });
 
+  it("makes no unsupported numeric combat claims in the guide, social card or structured data", () => {
+    const { container } = render(<ThrowingDiscPage />);
+    const copy = [container.textContent, metadata.description, JSON.stringify(graph()), JSON.stringify(throwingDiscGuide.socialCard)].join(" ");
+    expect(copy).not.toMatch(/\d+\s*(damage|hearts?|seconds?|ticks?|durability)\b/iu);
+    expect(copy).not.toMatch(/(?:damage|durability|cooldown|charge time)\s*(?:is|of|:)?\s*\d/iu);
+    expect(document.querySelector("#stats")).toHaveTextContent("Damage, durability, cooldown and charge time remain unknown");
+  });
   it.each(["prior-work", "too-expensive", "packed-ice", "silk-touch-vs-fortune", "pickaxe-enchantments"] as const)("links here from the %s guide navigation", (current) => {
     render(<GuideLinks current={current} />);
     expect(screen.getByRole("link", { name: "Throwing Disc Guide" })).toHaveAttribute("href", "/minecraft-throwing-disc");

@@ -67,7 +67,7 @@ describe("tracked editorial calculator links", () => {
       expect(url.pathname).toBe("/");
       expect(url.searchParams.get("guide_source")).toBe("enchantments_reference");
       expect(url.searchParams.get("preset_id")).toBe(loadoutPresets[index].id);
-      expect(decodePlanState(url.hash.slice(6), createCatalogSnapshot())).toMatchObject({ ok: true, state: { gameVersion: "26.3" } });
+      expect(decodePlanState(url.hash.slice(6), createCatalogSnapshot())).toMatchObject({ ok: true, state: { gameVersion: "26.4.1" } });
     }
   });
 });

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { CompassIcon } from "@/components/icons";
 import { GuideCta } from "@/components/guide-cta";
 import { GuideLinks } from "@/components/guide-links";
-import { priorWorkGuideExample } from "@/content/guide-examples";
+import { GuideShot } from "@/components/guide-shot";
 import { dataMetadata } from "@/data/java/catalog";
 import { priorWorkPenalty } from "@/domain/enchanting/prior-work";
+import { AnvilArtwork, AnvilWalkthrough, AnvilWorkshop } from "@/features/anvil-guide/anvil-workshop";
+import styles from "@/features/anvil-guide/anvil-guide.module.css";
 import { formatIsoDate } from "@/lib/date-format";
 import { secondaryPageMetadata } from "@/lib/seo";
 
-const title = "Minecraft Prior Work Penalty – Anvil Cost Table";
+const title = "Minecraft Prior Work Penalty Calculator & Grindstone Reset";
 const description =
-  "Learn how Minecraft Java Edition prior work increases anvil costs, use the 2^n − 1 penalty table, and plan a cheaper enchantment order.";
+  "Check your Minecraft Java prior work with a rename preview. Look up anvil penalties, test a book merge and see what a grindstone removes.";
 const pathname = "/minecraft-prior-work-penalty";
 
 export const metadata: Metadata = {
@@ -24,133 +25,97 @@ const penaltyRows = Array.from({ length: 7 }, (_, priorWork) => ({
 }));
 
 export default function PriorWorkPenaltyPage() {
-  const example = priorWorkGuideExample;
-
   return (
-    <article className="guide-page page-width">
-      <header className="guide-header">
-        <span className="guide-header-icon" aria-hidden="true"><CompassIcon size={46} /></span>
-        <span className="section-kicker">JAVA ANVIL MECHANICS</span>
+    <article className="guide-page page-width field-guide">
+      <header className={`guide-header ${styles.cover}`}>
+        <AnvilArtwork gear="pickaxe" />
+        <span className="section-kicker">JAVA EDITION · ANVIL CALCULATOR</span>
         <h1>Minecraft Prior Work Penalty</h1>
         <p className="page-lede">
-          Prior work records how many generations of anvil operations an item or book
-          has passed through. The count, not the number of enchantments, controls the
-          extra penalty added to the next operation.
+          Anvils charge extra for previous work on both inputs. The penalty grows from
+          0 to 1, 3, 7, 15, 31 and 63 levels. A grindstone resets an uncursed item
+          to zero and removes its enchantments.
         </p>
       </header>
 
-      <section className="guide-callout" aria-labelledby="prior-work-short-answer">
-        <h2 id="prior-work-short-answer">Short answer</h2>
-        <p>
-          Minecraft Java Edition adds an exponentially growing prior-work penalty for
-          both anvil slots. Fresh inputs start at zero; every combined result receives
-          a new prior-work count.
-        </p>
-        <code>penalty = 2^priorWork − 1</code>
-      </section>
+      <AnvilWorkshop source="prior_work" />
 
-      <section>
-        <h2>Prior-work penalty table</h2>
-        <p>
-          The table is generated from the same domain function used by AnvilPilot. A
-          prior-work count of five already adds 31 penalty levels before the transferred
-          enchantments are considered.
-        </p>
-        <div
-          className="guide-table-scroll"
-          role="region"
-          aria-label="Scrollable prior-work penalty table"
-          tabIndex={0}
-        >
-          <table aria-label="Prior-work penalty values">
-            <thead><tr><th scope="col">Prior work</th><th scope="col">Penalty</th></tr></thead>
-            <tbody>
-              {penaltyRows.map((row) => (
-                <tr key={row.priorWork}><td>{row.priorWork}</td><td>{row.penalty}</td></tr>
-              ))}
-            </tbody>
-          </table>
+      <section className={styles.lookup} id="rename-check" aria-labelledby="penalty-table">
+        <div>
+          <span className="section-kicker">NO XP NEEDED TO PREVIEW</span>
+          <h2 id="penalty-table">Prior-work penalty table</h2>
+          <p>
+            Leave the right anvil slot empty. A rename alone costs one level plus the
+            penalty. Match the price to the last column, then take your original item
+            back from the left slot. Repeat for each book.
+          </p>
+          <code>penalty = 2^priorWork − 1</code>
+          <p>
+            A rename preview stops at 39. That tells you the item has at least six
+            generations of work. Its penalty alone already exceeds the Survival merge limit.
+          </p>
         </div>
-        <p>
-          This penalty contributes to one step&apos;s cost. Survival does not limit the
-          total levels across a complete plan; it blocks a single anvil operation when
-          that step reaches 40 levels or more.
-        </p>
+        <table aria-label="Prior-work penalty values">
+          <thead>
+            <tr><th scope="col">Prior work</th><th scope="col">Penalty</th><th scope="col">Rename price</th></tr>
+          </thead>
+          <tbody>
+            {penaltyRows.map(({ priorWork, penalty }) => (
+              <tr key={priorWork}>
+                <td>{priorWork}</td><td>{penalty}</td><td>{Math.min(penalty + 1, 39)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
+
+      <GuideShot shot="inventory" />
+      <AnvilWalkthrough source="prior_work" />
 
       <section>
-        <h2>How combined items get their next count</h2>
+        <h2>How do I keep the next merge cheap?</h2>
         <p>
-          The result takes the larger history from the two inputs and advances it by
-          one generation:
+          A combine takes the higher prior work of the two inputs and adds one.
+          Merging two fresh books gives a book with prior work 1. Applying that book
+          to a pickaxe with prior work 1 gives a pickaxe with prior work 2.
+          You can use this rule to choose an optimization mode.
         </p>
-        <div className="guide-formula">newPriorWork = max(leftPriorWork, rightPriorWork) + 1</div>
-        <p>
-          Combining two fresh books produces prior work 1. Combining a prior-work 1
-          item with a prior-work 0 book produces prior work 2. This is why balanced
-          book groups can keep the target&apos;s history lower than applying every book
-          directly to it.
-        </p>
-      </section>
-
-      <section aria-labelledby="prior-work-example">
-        <span className="section-kicker">SOLVER-VERIFIED EXAMPLE</span>
-        <h2 id="prior-work-example">{example.title}</h2>
-        <p>
-          The inputs are Efficiency V, Fortune III, Unbreaking III, and Mending I on
-          fresh books. The optimized work order costs {example.optimized.summary.totalLevels} levels;
-          applying the same books sequentially costs {example.sequential.totalLevels} levels.
-        </p>
-        <ol className="guide-steps">
-          {example.optimized.steps.map((step, index) => (
-            <li key={step.action}>
-              <span>Step {index + 1}</span>
-              <div><strong>{step.action}</strong><p>{step.cost} levels · prior work {step.leftPriorWork} + {step.rightPriorWork} → {step.resultPriorWork}</p></div>
-            </li>
-          ))}
-        </ol>
-        <div className="guide-metrics">
-          <div><span>Optimized total</span><strong>{example.optimized.summary.totalLevels} levels</strong></div>
-          <div><span>Sequential total</span><strong>{example.sequential.totalLevels} levels</strong></div>
-          <div><span>Highest optimized step</span><strong>{example.optimized.summary.highestStepCost} levels</strong></div>
+        <div className={styles.modes}>
+          <div>
+            <h3>Least total levels</h3>
+            <p>Choose this for a finished build. It favors the lowest sum of anvil costs across all legal steps.</p>
+          </div>
+          <div>
+            <h3>Preserve future work</h3>
+            <p>Choose this if you still need a book. It favors lower final prior work, then a lower total cost.</p>
+          </div>
         </div>
-        <p>
-          The second step combines books before they touch the pickaxe. That small tree
-          saves four total levels and keeps every individual operation comfortably
-          below the Survival limit.
-        </p>
-      </section>
-
-      <section>
-        <h2>Least total levels vs Preserve future work</h2>
-        <div className="guide-comparison">
-          <article><h3>Least total levels</h3><p>Ranks legal plans by the sum of every displayed anvil cost. Use it when the current build is the main priority.</p></article>
-          <article><h3>Preserve future work</h3><p>Ranks legal plans by the final item&apos;s prior work first, then uses total levels and stable tie-breakers. Use it when another future anvil operation matters.</p></article>
-        </div>
-      </section>
-
-      <section>
-        <h2>Common mistakes</h2>
-        <ul className="guide-checklist">
-          <li>Treating prior work as the number of enchantments on the item.</li>
-          <li>Adding only the target&apos;s penalty and forgetting the right-slot input.</li>
-          <li>Assuming the cheapest total always leaves the lowest final prior work.</li>
-          <li>Checking total plan levels instead of the highest single-step cost.</li>
-        </ul>
       </section>
 
       <section>
         <h2>Prior work FAQ</h2>
         <div className="faq-list guide-faq">
-          <details><summary>Does a grindstone reset prior work?</summary><p>For an item without curses, yes: disenchanting it with a grindstone resets its prior-work penalty to zero, but also removes its enchantments. Curses are not removed. This is a way to start over, not a way to keep a finished enchanted build and erase its anvil history.</p></details>
-          <details><summary>Does combining two fresh books create prior work?</summary><p>Yes. Both inputs start at zero, and the result becomes max(0, 0) + 1, so the combined book has prior work 1.</p></details>
-          <details><summary>Why combine books before the target?</summary><p>A balanced book tree can transfer several enchantments while increasing the target through fewer prior-work generations.</p></details>
-          <details><summary>Is a high prior-work item always impossible?</summary><p>No. The enchantment transfer cost and both input penalties determine the step. It becomes blocked in Survival only when a single operation reaches 40 or more.</p></details>
+          <details>
+            <summary>Does a grindstone reset prior work?</summary>
+            <p>Yes, disenchanting an uncursed item clears the penalty. You lose the enchantments too. Curses survive grinding and can leave a penalty, so check the rename price again before rebuilding.</p>
+          </details>
+          <details>
+            <summary>Does renaming increase the penalty?</summary>
+            <p>A rename by itself leaves prior work unchanged. Combining a book and changing the name in the same step still counts as a combine.</p>
+          </details>
+          <details>
+            <summary>Does enchanting at a table count as prior work?</summary>
+            <p>No. A freshly table-enchanted pickaxe starts at prior work 0, even if it rolled several enchantments at once.</p>
+          </details>
+          <details>
+            <summary>How much can I add at prior work 5?</summary>
+            <p>The item costs 31 levels before the book. A fresh book leaves 8 levels for transfers. A book with prior work 2 adds its own 3-level penalty, leaving only 5.</p>
+          </details>
         </div>
       </section>
 
       <p className="guide-verification">Verified for Java Edition {dataMetadata.gameVersion} on {formatIsoDate(dataMetadata.verifiedAt)}.</p>
-      <p className="guide-verification">Grindstone explanation corrected October 21, 2026. Mojang documented the reset in the <a href="https://feedback.minecraft.net/hc/en-us/articles/360026407492-Minecraft-Java-Edition-1-14-PRE-RELEASE-5">MC-140236 fix in Java 1.14 Pre-Release 5</a>.</p>
+      <p className="guide-verification">Mojang documented the grindstone reset in MC-140236, Java 1.14 Pre-Release 5.</p>
       <GuideCta source="prior_work" />
       <GuideLinks current="prior-work" />
     </article>

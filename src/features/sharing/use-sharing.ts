@@ -1,13 +1,14 @@
 import { useCallback, useRef, useState } from "react";
 import type { CatalogSnapshot, PlanStateV1, QuickPlanStateV1, SolveResult } from "@/domain/enchanting/types";
-import { trackSharingEvent, type SharingSource } from "@/lib/product-analytics";
+import { trackSharingEvent, trackSocialLanding, type GuideAttribution, type SharingSource } from "@/lib/product-analytics";
 import { decodeBuild, encodeBuild } from "./build-link";
 import { decodeRelay, isResharedRelay } from "./relay";
 
 export type SharingView =
-  | { kind: "card"; plan: PlanStateV1; result: Extract<SolveResult, { status: "success" }>; url: string; source: SharingSource }
+  | { kind: "card"; plan: PlanStateV1; result: Extract<SolveResult, { status: "success" }>; url: string; source: SharingSource; fromPreview?: boolean }
   | { kind: "challenge"; plan: QuickPlanStateV1; score?: number; source: SharingSource }
   | { kind: "build"; plan: PlanStateV1 }
+  | { kind: "guide"; plan: PlanStateV1; attribution?: GuideAttribution }
   | { kind: "broken" };
 
 export function buildUrl(plan: PlanStateV1): string {
@@ -31,6 +32,7 @@ export function useSharing() {
     if (hash.startsWith("#relay=")) {
       const relay = decodeRelay(hash, catalog);
       if (relay) {
+        trackSocialLanding("challenge");
         trackSharingEvent("challenge_link_open", "challenge_link");
         if (isResharedRelay(hash)) trackSharingEvent("challenge_reshare_open", "challenge_link");
         open({ kind: "challenge", ...relay, source: "challenge_link" });
@@ -40,6 +42,7 @@ export function useSharing() {
     if (hash.startsWith("#build=")) {
       const plan = decodeBuild(hash, catalog);
       if (plan) {
+        trackSocialLanding("build");
         trackSharingEvent("build_link_open", "build_link");
         open({ kind: "build", plan });
       } else open({ kind: "broken" });

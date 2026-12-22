@@ -3,43 +3,32 @@ import { loadoutPresets, type LoadoutPresetId } from "@/content/loadout-presets"
 import { absoluteUrl, secondaryPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-export const miningGuideReviewedAt = "2026-10-21";
-
-export const miningGuideSources = {
-  release: "https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3",
-  javaData: "https://piston-meta.mojang.com/v1/packages/61fff1316bd50312624a858bbb5eb18fa45208ed/26.3.json",
-  javaClient: "https://piston-data.mojang.com/v1/objects/e877b6a07acd633fb3bb475002175cec036e7b87/client.jar",
-  diamond: "https://www.minecraft.net/en-us/article/block-week-diamond-ore",
-  ice: "https://www.minecraft.net/en-us/article/block-week-ice",
-  anvil: "https://www.minecraft.net/en-us/article/taking-inventory--anvil",
-} as const;
+export const miningGuideReviewedAt = "2026-12-22";
+const javaData = "Mojang, Minecraft Java Edition 26.4.1";
 
 export const silkTouchGuide = {
   id: "silk_touch_vs_fortune",
   pathname: "/minecraft-silk-touch-vs-fortune",
-  title: "Silk Touch vs Fortune in Minecraft: Which Pickaxe to Use?",
-  description: "Choose Silk Touch or Fortune for ores, stone, and ice. Compare Java drops, understand their conflict, and load two practical pickaxe enchantment plans.",
+  title: "Silk Touch vs Fortune in Minecraft – Compare 20 Block Drops",
+  description: "Pick a block and see what Fortune III and Silk Touch drop in Minecraft Java. Check diamond odds, tool requirements and which pickaxe to bring.",
   navLabel: "Silk Touch vs Fortune",
   reviewedAt: miningGuideReviewedAt,
   sources: [
-    { label: "Mojang: Java Edition 26.3 release notes", href: miningGuideSources.release },
-    { label: "Mojang: official Java 26.3 download metadata", href: miningGuideSources.javaData },
-    { label: "Mojang: Diamond Ore and Fortune", href: miningGuideSources.diamond },
-    { label: "Mojang: Ice and Silk Touch", href: miningGuideSources.ice },
+    `${javaData}, block loot tables, tool tags and furnace recipes`,
+    `${javaData}, ApplyBonusCount and enchantment exclusive sets`,
   ],
 } as const;
 
 export const pickaxeGuide = {
   id: "pickaxe_enchantments",
   pathname: "/minecraft-pickaxe-enchantments",
-  title: "Best Minecraft Pickaxe Enchantments & Anvil Order",
-  description: "Build a Fortune III or Silk Touch pickaxe with Efficiency V, Unbreaking III, and Mending. Check Java anvil costs and a worked order using fresh books.",
+  title: "Best Minecraft Pickaxe Enchantments – Max Levels & Anvil Order",
+  description: "Fit four useful enchantments on a pickaxe. Check off the cheapest fresh-book anvil order for Fortune III or Silk Touch and see each step’s cost in Java.",
   navLabel: "Pickaxe Enchantments",
   reviewedAt: miningGuideReviewedAt,
   sources: [
-    { label: "Mojang: Java Edition 26.3 release notes", href: miningGuideSources.release },
-    { label: "Mojang: official Java 26.3 download metadata", href: miningGuideSources.javaData },
-    { label: "Mojang: Anvils and enchanted books", href: miningGuideSources.anvil },
+    `${javaData}, enchantment definitions, item tags and exclusive sets`,
+    "AnvilPilot, Least Total Levels solver with four separate max-level books",
   ],
 } as const;
 
@@ -54,20 +43,12 @@ export const miningGuidePresets = (["fortune_pickaxe", "silk_touch_pickaxe"] as 
 });
 
 export const pickaxeEnchantmentNotes = [
-  { id: "efficiency", role: "Mining speed", detail: "Speeds up blocks the pickaxe is suited to mine; it does not change the required tool tier or the drops." },
-  { id: "unbreaking", role: "Durability", detail: "Reduces how often using the tool consumes durability. It helps the pickaxe last longer, but does not make it unbreakable." },
-  { id: "mending", role: "Repair", detail: "Uses collected experience orbs to repair the held pickaxe. It works alongside Unbreaking and still needs a source of experience." },
-  { id: "fortune", role: "Resource drops", detail: "Increases eligible block drops. Use it for resources; it conflicts with Silk Touch." },
-  { id: "silk_touch", role: "Block collection", detail: "Preserves supported blocks instead of their usual drops. Choose it instead of Fortune." },
-] as const;
-
-export const miningDropComparison = [
-  { block: "Diamond, coal, and emerald ores", silk: "The ore block", fortune: "The resource item, with a chance of additional drops", use: "Fortune for resources; Silk Touch to keep or relocate ore" },
-  { block: "Iron, gold, and copper ores", silk: "The ore block", fortune: "Raw metal, with Fortune applied to the raw drops", use: "Fortune before smelting raw metal; Silk Touch for the ore block" },
-  { block: "Lapis lazuli, redstone, and nether quartz ores", silk: "The ore block", fortune: "Lapis, redstone dust, or quartz; the loot table controls the increase", use: "Fortune for the material; Silk Touch for the ore block" },
-  { block: "Stone / Deepslate", silk: "Stone / Deepslate", fortune: "Cobblestone / Cobbled Deepslate, with no extra quantity", use: "Silk Touch for the original block; either appropriate pickaxe for cobbled blocks" },
-  { block: "Ice, Packed Ice, and Blue Ice", silk: "The ice block", fortune: "No ice block drop", use: "Silk Touch for collecting these blocks" },
-  { block: "Ancient Debris", silk: "One Ancient Debris", fortune: "One Ancient Debris; Fortune does not multiply it", use: "Either enchantment, with a diamond or netherite pickaxe" },
+  { id: "efficiency", detail: "Breaks suitable blocks faster. Tool material still matters." },
+  { id: "unbreaking", detail: "Gives each use a chance to cost no durability." },
+  { id: "mending", detail: "Repairs the held pickaxe with XP orbs you collect." },
+  { id: "fortune", detail: "Can increase ore drops. Conflicts with Silk Touch." },
+  { id: "silk_touch", detail: "Keeps blocks such as ice and ore intact. Conflicts with Fortune." },
+  { id: "vanishing_curse", detail: "Destroys the tool on death under default Survival rules. Skip it." },
 ] as const;
 
 type FreshPickaxeStep = Readonly<{
@@ -146,7 +127,7 @@ export function miningGuideStructuredData(guide: MiningGuide) {
         mainEntityOfPage: absoluteUrl(guide.pathname),
         image: absoluteUrl(`${guide.pathname}/opengraph-image`),
         author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-        citation: guide.sources.map(({ href }) => href),
+        citation: guide.sources,
       },
       {
         "@type": "BreadcrumbList",

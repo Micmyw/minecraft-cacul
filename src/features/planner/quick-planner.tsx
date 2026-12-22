@@ -3,6 +3,7 @@ import { GearPixel } from "@/components/icons/gear-pixel";
 import { CheckIcon, ResetIcon } from "@/components/icons";
 import type { QuickPlanStateV1 } from "@/lib/share-state";
 import type { CatalogSnapshot } from "@/workers/protocol";
+import { ContextGuide } from "./context-guide";
 import { EnchantmentSearch } from "./enchantment-search";
 import { ExamplePlanButtons } from "./example-plan-buttons";
 import type { ExamplePlan } from "./example-plans";
@@ -102,6 +103,8 @@ function QuickEnchantments({ state, catalog, onChange }: Omit<QuickPlannerProps,
               );
             })}
           </div>
+          <ContextGuide topic={targetItemId === "pickaxe" && !chosen.has("silk_touch") && !chosen.has("fortune")
+            ? "mining" : targetItemId} />
         </>
       ) : (
         <div className="book-placeholder">

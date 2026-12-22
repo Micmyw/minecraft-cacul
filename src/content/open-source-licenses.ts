@@ -1,7 +1,8 @@
 // Kept in the application bundle so edge runtimes never need repository filesystem access.
-export const iamcalEnchantOrderLicense = `MIT License
+function mitLicense(copyright: string) {
+  return `MIT License
 
-Copyright (c) 2021 Cal Henderson
+Copyright (c) ${copyright}
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,3 +21,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.`;
+}
+
+export const iamcalEnchantOrderLicense = mitLicense("2021 Cal Henderson");
+export const qrCodeGeneratorLicense = mitLicense("2009 Kazuhiko Arase");

@@ -1,9 +1,9 @@
 export const packedIceGuide = {
   pathname: "/minecraft-packed-ice-bricks",
-  title: "Minecraft Packed Ice Bricks: Recipes & Silk Touch Guide",
+  title: "Minecraft Packed Ice Bricks – Recipes & Material Calculator",
   description:
-    "Find Packed Ice Bricks recipes and stonecutter yields for Minecraft Java 26.4 and Bedrock 26.70, plus the Java Silk Touch gathering rules.",
-  reviewedAt: "2026-12-09",
+    "Calculate Packed Ice for bricks, stairs, walls, slabs or Chiseled Packed Ice. Compare crafting and stonecutting, see the layouts and check when you need Silk Touch.",
+  reviewedAt: "2026-12-22",
   releaseDate: "2026-12-08",
   javaVersion: "26.4",
   bedrockVersion: "26.70",
@@ -18,11 +18,33 @@ export const packedIceGuide = {
   },
 } as const;
 
-// The Java 26.4 client and the Bedrock 1.26.70.3 recipe data were checked independently.
+// Slot numbers are zero-based in reading order. The same pattern drives the
+// diagrams and the material counts, including intermediate crafting batches.
 export const packedIceRecipes = [
-  { result: "Packed Ice Bricks", ingredients: "4 Packed Ice", pattern: "2 × 2 square", yield: 4, cutter: { label: "Bricks", raw: 1, brick: null } },
-  { result: "Packed Ice Brick Slabs", ingredients: "3 Packed Ice Bricks", pattern: "One row of three", yield: 6, cutter: { label: "Slabs", raw: 2, brick: 2 } },
-  { result: "Packed Ice Brick Stairs", ingredients: "6 Packed Ice Bricks", pattern: "Staircase of 1, 2, then 3", yield: 4, cutter: { label: "Stairs", raw: 1, brick: 1 } },
-  { result: "Packed Ice Brick Walls", ingredients: "6 Packed Ice Bricks", pattern: "Two rows of three", yield: 6, cutter: { label: "Walls", raw: 1, brick: 1 } },
-  { result: "Chiseled Packed Ice", ingredients: "2 Packed Ice Brick Slabs", pattern: "One above the other", yield: 1, cutter: { label: "Chiseled Packed Ice", raw: 1, brick: 1 } },
+  {
+    id: "bricks", result: "Packed Ice Bricks", input: "ice", slots: [0, 1, 3, 4],
+    pattern: "2 × 2 square", yield: 4, cutter: { label: "Bricks", raw: 1, brick: null },
+  },
+  {
+    id: "slabs", result: "Packed Ice Brick Slabs", input: "bricks", slots: [6, 7, 8],
+    pattern: "One row of three", yield: 6, cutter: { label: "Slabs", raw: 2, brick: 2 },
+  },
+  {
+    id: "stairs", result: "Packed Ice Brick Stairs", input: "bricks", slots: [0, 3, 4, 6, 7, 8],
+    pattern: "Staircase of 1, 2, then 3", yield: 4, cutter: { label: "Stairs", raw: 1, brick: 1 },
+  },
+  {
+    id: "walls", result: "Packed Ice Brick Walls", input: "bricks", slots: [3, 4, 5, 6, 7, 8],
+    pattern: "Two rows of three", yield: 6, cutter: { label: "Walls", raw: 1, brick: 1 },
+  },
+  {
+    id: "chiseled", result: "Chiseled Packed Ice", input: "slabs", slots: [1, 4],
+    pattern: "One above the other", yield: 1, cutter: { label: "Chiseled Packed Ice", raw: 1, brick: 1 },
+  },
 ] as const;
+
+export type IceRecipe = typeof packedIceRecipes[number];
+export type IceProduct = IceRecipe["id"];
+export const iceIngredients = {
+  ice: "Packed Ice", bricks: "Packed Ice Bricks", slabs: "Packed Ice Brick Slabs",
+} as const;

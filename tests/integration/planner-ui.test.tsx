@@ -622,7 +622,7 @@ describe("calculator product analytics", () => {
 
     const calculate = await screen.findByRole("button", { name: /Calculate/i });
     expect(analyticsCalls()).toHaveLength(0);
-    expect(screen.getByLabelText("Java ruleset")).toHaveValue("26.3");
+    expect(screen.getByLabelText("Java ruleset")).toHaveValue("26.4.1");
     expect(window.location.search).toBe("?keep=present");
     expect(window.location.hash).toBe(`#plan=${encoded}`);
     expect(localStorage.getItem(SAVED_PLAN_KEY)).not.toContain("guide_source");
@@ -640,7 +640,7 @@ describe("calculator product analytics", () => {
     const copied = new URL(writeText.mock.calls[0][0] as string);
     expect(copied.search).toBe("?keep=present");
     expect(decodePlanState(copied.hash.slice(6), fullCatalog)).toMatchObject({
-      ok: true, state: { ...preset.state, gameVersion: "26.3" },
+      ok: true, state: { ...preset.state, gameVersion: "26.4.1" },
     });
     expect(copied.searchParams.has("guide_source")).toBe(false);
     expect(copied.searchParams.has("preset_id")).toBe(false);

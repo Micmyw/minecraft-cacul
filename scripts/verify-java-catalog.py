@@ -1,4 +1,4 @@
-"""Verify official Java 26.2/26.3 bytes, recursive tags and anvil bytecode.
+"""Verify official Java release bytes, recursive tags and anvil bytecode.
 
 This reads ZIP entries and invokes javap only; it never launches Minecraft.
 JARs stay in a caller-selected cache outside the source tree by default.
@@ -21,6 +21,13 @@ from zipfile import ZipFile
 
 MANIFEST_URL = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 VERSIONS = ("26.2", "26.3")
+# The 26.4 slot and clamp changes were reviewed against 26.3. Fail closed on
+# any other disassembly, even if the JSON fields and tags still match.
+REVIEWED_ANVIL = {
+    "26.3": "6e2babfa417c0f1763daa58b2b8e86478b6b158088eb41dca1eb7a5c9a74a7f1",
+    "26.4": "4eadd7fa5ad3db6e580fd715a04799096e8e36ae2c259f0746f5174d89debb2f",
+    "26.4.1": "4eadd7fa5ad3db6e580fd715a04799096e8e36ae2c259f0746f5174d89debb2f",
+}
 FIELDS = (
     "anvil_cost", "max_level", "weight", "supported_items", "primary_items",
     "exclusive_set", "slots", "min_cost", "max_cost",
@@ -190,12 +197,41 @@ def analyze(jar_path: Path, javap: str) -> dict:
     return result
 
 
+def verify_deep_freeze(evidence: dict, output: Path) -> None:
+    # Store aggregate facts only. Full 26.3 fields and tag records already
+    # exist in the October evidence. Compare the new extractions directly.
+    baseline = evidence["versions"]["26.3"]
+    fields = ("relevantFields", "itemTags", "enchantmentTags", "catalogFacts")
+    valid = True
+    for version, record in evidence["versions"].items():
+        comparison = {key: record[key] == baseline[key] for key in fields}
+        reviewed = record["anvilJavapNormalizedSha256"] == REVIEWED_ANVIL[version]
+        valid = valid and reviewed and all(comparison.values())
+        evidence["versions"][version] = {
+            **{key: record[key] for key in (
+                "releaseTime", "metadataSha1", "clientJarSha1", "clientJarSize",
+                "dataPackVersion", "enchantmentCount", "anvilClassSha256", "anvilJavapNormalizedSha256",
+            )},
+            "itemTagCount": len(record["itemTags"]),
+            "enchantmentTagCount": len(record["enchantmentTags"]),
+            "sha256": {key: digest(normalized(record[key])) for key in fields},
+            "matchesJava263": comparison,
+            "matchesReviewedAnvil": reviewed,
+        }
+    evidence.pop("manifestUrl")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    if not valid:
+        raise SystemExit("Data or anvil review mismatch. Inspect the release before enabling support.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache-dir", type=Path, default=Path(tempfile.gettempdir()) / "anvilpilot-official-clients")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--javap", default=shutil.which("javap"))
     parser.add_argument("--checked-on", required=True, help="Actual verification date, YYYY-MM-DD")
+    parser.add_argument("--deep-freeze", action="store_true", help="Verify 26.4 and 26.4.1 against 26.3")
     args = parser.parse_args()
     if not args.javap:
         parser.error("javap is required (this tool disassembles classes without executing the game)")
@@ -218,7 +254,7 @@ def main() -> None:
         "inGameRuntimeTested": False,
         "versions": {},
     }
-    for identifier in VERSIONS:
+    for identifier in (REVIEWED_ANVIL if args.deep_freeze else VERSIONS):
         entry = next(version for version in manifest["versions"] if version["id"] == identifier)
         if entry["type"] != "release":
             raise ValueError(f"Expected stable release for {identifier}")
@@ -233,6 +269,9 @@ def main() -> None:
             **analyze(jar_path, args.javap),
         }
         print(f"Verified {identifier}: SHA-1, {len(evidence['versions'][identifier]['itemTags'])} recursive item tags", flush=True)
+    if args.deep_freeze:
+        verify_deep_freeze(evidence, args.output)
+        return
     old, new = (evidence["versions"][identifier] for identifier in VERSIONS)
     comparison_keys = ("relevantFields", "itemTags", "enchantmentTags", "catalogFacts", "anvilJavapNormalizedSha256")
     evidence["comparison"] = {key + "Identical": old[key] == new[key] for key in comparison_keys}

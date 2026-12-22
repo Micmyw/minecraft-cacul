@@ -3,6 +3,7 @@ import {
   isEnchantmentApplicable,
   getItemDefinition,
   isSupportedGameVersion,
+  SUPPORTED_GAME_VERSIONS,
 } from "@/data/java/catalog";
 import {
   areEnchantmentsCompatible,
@@ -87,7 +88,7 @@ function validateIngredient(
 export function validateSolveRequest(request: SolveRequest): string[] {
   const errors: string[] = [];
   if (request.edition !== "java" || !isSupportedGameVersion(request.gameVersion)) {
-    return ["Only Minecraft Java Edition 26.2 and 26.3 are supported."];
+    return [`Supported Minecraft Java Edition versions: ${SUPPORTED_GAME_VERSIONS.join(", ")}.`];
   }
   if (!request.target || request.target.kind !== "target") {
     errors.push("Select exactly one target item.");

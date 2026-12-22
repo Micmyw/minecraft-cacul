@@ -22,15 +22,15 @@ describe("real solver Worker message boundary", () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
-  it("initializes the 26.3 catalog with both verified versions", async () => {
+  it("initializes the 26.4.1 catalog with all verified versions", async () => {
     await receive(new MessageEvent("message", { data: { type: "init" } }));
     expect(messages).toMatchObject([{
       type: "ready",
-      catalog: { gameVersion: "26.3", supportedGameVersions: ["26.2", "26.3"] },
+      catalog: { gameVersion: "26.4.1", supportedGameVersions: ["26.2", "26.3", "26.4", "26.4.1"] },
     }]);
   });
 
-  it.each(["26.2", "26.3"] as const)("solves an explicit %s request through the Worker", async (gameVersion) => {
+  it.each(["26.2", "26.3", "26.4", "26.4.1"] as const)("solves an explicit %s request through the Worker", async (gameVersion) => {
     await receive(new MessageEvent("message", {
       data: { type: "solve", requestId: "known", request: request({ gameVersion }) },
     }));
@@ -42,14 +42,14 @@ describe("real solver Worker message boundary", () => {
   });
 
   it("rejects an unknown game version received from an untyped sender", async () => {
-    const untyped = { ...request(), gameVersion: "26.4" } as unknown as SolveRequest;
+    const untyped = { ...request(), gameVersion: "26.4.2" } as unknown as SolveRequest;
     await receive(new MessageEvent("message", {
       data: { type: "solve", requestId: "unknown", request: untyped },
     }));
     expect(messages).toEqual([{
       type: "success",
       requestId: "unknown",
-      result: { status: "invalid-input", errors: [expect.stringContaining("26.3")] },
+      result: { status: "invalid-input", errors: [expect.stringContaining("26.4.1")] },
     }]);
   });
 });

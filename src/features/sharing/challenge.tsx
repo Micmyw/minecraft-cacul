@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { CheckIcon, CopyIcon, GemIcon, ResetIcon, ShareIcon } from "@/components/icons";
+import { CheckIcon, GemIcon, ResetIcon } from "@/components/icons";
 import { GearPixel } from "@/components/icons/gear-pixel";
 import { DEFAULT_GAME_VERSION } from "@/data/java/versions";
 import { combineIngredients, formatEnchantmentLevel } from "@/domain/enchanting/combine";
@@ -7,7 +7,10 @@ import { calculateSequentialBaseline } from "@/domain/enchanting/sequential-base
 import type { CatalogSnapshot, PlanStateV1, SolveResult } from "@/domain/enchanting/types";
 import { trackSharingEvent, type SharingSource } from "@/lib/product-analytics";
 import { planStateToSolveRequest } from "@/lib/share-state";
-import { copyText } from "./clipboard";
+import { SharePanel } from "./share-panel";
+import { renderChallenge } from "./challenge-poster";
+import { ChallengeBoard } from "./challenge-board";
+import arena from "./arena.module.css";
 import { encodeRelay, playRelay, type Move } from "./relay";
 import { OrderList, usePreviewSolution } from "./preview";
 import styles from "./sharing.module.css";
@@ -25,6 +28,7 @@ function levels(value: number) {
 
 export function Challenge({ view, catalog, onUse }: Props) {
   const { plan, score, source } = view;
+  const hub = source === "challenge_hub";
   const gear = catalog.items.find(item => item.id === plan.targetItemId)!.name;
   const count = plan.enchantments.length;
   const { result, failed } = usePreviewSolution(plan);
@@ -33,6 +37,7 @@ export function Challenge({ view, catalog, onUse }: Props) {
   const [left, setLeft] = useState(0);
   const [right, setRight] = useState(0);
   const started = useRef(false);
+  const [showBoard, setShowBoard] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   const game = playRelay(plan, moves);
   const books = game.items.slice(1);
@@ -60,6 +65,9 @@ export function Challenge({ view, catalog, onUse }: Props) {
     requestAnimationFrame(() => {
       top.current?.focus({ preventScroll: true });
       top.current?.closest("dialog")?.scrollTo?.({ top: 0, behavior: "instant" });
+      if (hub && top.current && top.current.getBoundingClientRect().top < 70) {
+        top.current.scrollIntoView({ block: "start", behavior: "instant" });
+      }
     });
   }
   function commit() {
@@ -77,7 +85,8 @@ export function Challenge({ view, catalog, onUse }: Props) {
 
   const goalTitle = score !== undefined ? "Friend’s score" : "In book order";
   return (
-    <div className={styles.play} ref={top} tabIndex={-1}>
+    <div className={hub ? arena.stage : undefined}>
+    <div className={styles.play} ref={top} tabIndex={-1} data-challenge="play">
       <div className={styles.hero}>
         <div>
           <small>Java {plan.gameVersion ?? DEFAULT_GAME_VERSION} · {count} fresh books</small>
@@ -173,54 +182,56 @@ export function Challenge({ view, catalog, onUse }: Props) {
         </>
       )}
     </div>
+    {!hub && !game.complete &&
+      <button type="button" className={arena.reveal} aria-expanded={showBoard} onClick={() => setShowBoard(!showBoard)}>
+        {showBoard ? "Hide leaderboard" : "View leaderboard"}
+      </button>}
+    {(hub || game.complete || showBoard) && <ChallengeBoard plan={plan} source={source}
+      relay={game.complete ? encodeRelay(plan, moves) : undefined}
+      total={game.complete ? game.total : undefined} />}
+    </div>
   );
 }
 
 function PassChallenge({ view, gear, total, moves, perfect }: {
   view: Props["view"]; gear: string; total: number; moves: Move[]; perfect: boolean;
 }) {
-  const [pending, setPending] = useState(false);
-  const [status, setStatus] = useState("");
-  const [manual, setManual] = useState(false);
   const passed = useRef(false);
+  const { plan, source } = view;
   const incoming = view.score !== undefined;
-  const url = window.location.origin + "/" + encodeRelay(view.plan, moves, incoming);
-  const text = `AnvilPilot · ${gear} · ${moves.length} books\nI used ${levels(total)}. Can you ${perfect ? "match" : "match or beat"} my score?`;
-  const post = text + "\n" + url;
-  async function send(native: boolean) {
-    setPending(true);
-    setStatus("");
-    setManual(false);
-    try {
-      if (native) await navigator.share({ title: "Anvil challenge", text, url });
-      else await copyText(post);
-      setStatus(native ? "Opened the share sheet." : "Score and challenge link copied.");
-      trackSharingEvent(native ? "challenge_native" : "challenge_copy", view.source);
-      if (incoming && !passed.current) {
-        passed.current = true;
-        trackSharingEvent("challenge_reshare", view.source);
-      }
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return;
-      setManual(true);
-      setStatus("Select the invitation below and copy it manually.");
-    } finally {
-      setPending(false);
-    }
-  }
+  const url = window.location.origin + "/" + encodeRelay(plan, moves, incoming);
+  const invitation = `I used ${levels(total)}. Can you ${perfect ? "match" : "beat"} my score?`;
+  const shortText = `Minecraft anvil challenge · ${gear} · ${moves.length} books\n${invitation}`;
   return (
     <div className={styles.pass}>
-      <h4>Challenge a friend</h4>
-      <p>They get the same books and your score. Your order stays hidden while they play.</p>
-      <div className={styles.actions}>
-        <button type="button" className={styles.primary} disabled={pending} onClick={() => void send(false)}>
-          <CopyIcon size={18} /> Copy challenge
-        </button>
-        {typeof navigator.share === "function" &&
-          <button type="button" disabled={pending} onClick={() => void send(true)}><ShareIcon size={18} /> Share</button>}
-      </div>
-      {status && <div role="status" className={styles.note}>{status}</div>}
-      {manual && <textarea rows={4} aria-label="Challenge invitation" readOnly value={post} onFocus={event => event.target.select()} />}
+      <h4>{incoming ? "Pass the challenge on" : "Challenge a friend"}</h4>
+      <p>Send your score and books. Friends work out the order themselves.</p>
+      <SharePanel
+        nativeTitle="Anvil challenge"
+        post={{
+          kind: "challenge", url, title: `Minecraft ${gear} challenge · ${invitation}`,
+          shortText, text: shortText + " Play the same books and join the AnvilPilot leaderboard.",
+        }}
+        media={{
+          filename: "anvilpilot-" + plan.targetItemId + "-challenge",
+          card: surface => renderChallenge(surface, plan, gear, total, perfect, url),
+          story: {
+            kind: "challenge", itemId: plan.targetItemId, gear, title: gear, levels: total, url,
+            version: plan.gameVersion ?? DEFAULT_GAME_VERSION, enchantments: plan.enchantments.map(formatEnchantmentLevel),
+          },
+        }}
+        onComplete={action => {
+          if (action === "save_card") {
+            trackSharingEvent("challenge_poster", source);
+            return;
+          }
+          trackSharingEvent(action === "native" ? "challenge_native" : "challenge_copy", source);
+          if (incoming && !passed.current) {
+            passed.current = true;
+            trackSharingEvent("challenge_reshare", source);
+          }
+        }}
+      />
     </div>
   );
 }
