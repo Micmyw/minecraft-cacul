@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { iamcalEnchantOrderLicense, qrCodeGeneratorLicense } from "@/content/open-source-licenses";
+import { iamcalEnchantOrderLicense, qrCodeGeneratorLicense, soraLicense } from "@/content/open-source-licenses";
 import { secondaryPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = secondaryPageMetadata(
   "Open Source Licenses",
-  "Third-party attribution and MIT license text used by AnvilPilot.",
+  "Third-party attribution and license text used by AnvilPilot.",
   "/licenses",
 );
 
@@ -21,6 +21,8 @@ export default function LicensesPage() {
       <pre className="license-text">{iamcalEnchantOrderLicense}</pre>
       <h2>qrcode-generator</h2>
       <pre className="license-text">{qrCodeGeneratorLicense}</pre>
+      <h2>Sora</h2>
+      <pre className="license-text">{soraLicense}</pre>
     </article>
   );
 }

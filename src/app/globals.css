@@ -21,6 +21,7 @@
   --enchant-purple: #8b5cf6;
   --enchant-purple-soft: #c4a8ff;
   --danger: #ff747f;
+  --font-display: "Sora Variable", Arial, sans-serif;
   --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
   --shadow-panel: 0 28px 90px rgb(0 5 12 / 42%);
 }

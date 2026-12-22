@@ -24,3 +24,9 @@ difference where it changes the selected order.
 The optional challenge card uses qrcode-generator 2.0.4 by Kazuhiko Arase
 (copyright 2009). The MIT license is reproduced on the Licenses page from
 `src/content/open-source-licenses.ts`.
+
+## Sora
+
+The display typeface is distributed by `@fontsource-variable/sora` 5.3.1.
+Copyright 2019 The Sora Project Authors. The Licenses page includes the
+SIL Open Font License 1.1 in `src/content/open-source-licenses.ts`.
