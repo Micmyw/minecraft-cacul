@@ -47,6 +47,7 @@
 }
 .packed-ice-guide .ice-shortcuts a:first-child { border-color: #94deff; color: #072441; background: #94deff; }
 .packed-ice-guide .ice-shortcuts a:hover { border-color: #94deff; text-decoration: underline; }
+.packed-ice-guide #recipes p a { color: var(--accent-guide); text-decoration: underline; text-underline-offset: 4px; }
 .ice-recipe-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -66,10 +67,7 @@
   border-radius: 4px 12px;
   background: var(--panel);
 }
-.ice-recipe-list li:first-child {
-  grid-column: 1/-1;
-  --cell: 40px;
-  gap: 28px;
+.ice-recipe-list li:nth-child(-n+2) {
   background: linear-gradient(112deg, #18334f, #1e2033 65%);
 }
 .packed-ice-guide .ice-recipe-list h3 { margin: 0 0 6px; color: var(--chalk); font-size: 1.1rem; line-height: 1.25; }
@@ -88,7 +86,7 @@
 .packed-ice-guide #pickaxe-plan { scroll-margin-top: 90px; }
 @media (max-width: 900px) {
   .ice-recipe-list { grid-template-columns: 1fr; }
-  .ice-recipe-list li, .ice-recipe-list li:first-child { --cell: 35px; padding: 14px; gap: 18px; }
+  .ice-recipe-list li { --cell: 35px; padding: 14px; gap: 18px; }
 }
 @media (max-width: 700px) {
   .field-guide.packed-ice-guide { padding-top: 14px; }
@@ -102,5 +100,5 @@
   .ice-yield-table th, .ice-yield-table td { padding: 8px; font-size: .88rem; }
 }
 @media (max-width: 490px) {
-  .ice-recipe-list li, .ice-recipe-list li:first-child { --cell: 38px; flex-direction: column; padding: 18px 12px; gap: 14px; text-align: center; }
+  .ice-recipe-list li { --cell: 38px; flex-direction: column; padding: 18px 12px; gap: 14px; text-align: center; }
 }

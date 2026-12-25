@@ -15,7 +15,7 @@
   --glow: #ca7952;
 }
 
-.controls, .choices, .quantity, .choices button, .steps li, .totals dd, .upgrade, .craft {
+.controls, .choices, .quantity, .choices button, .steps li, .count, .upgrade, .craft {
   display: flex;
   align-items: center;
 }
@@ -28,7 +28,7 @@
 }
 
 .choices, .quantity { gap: 6px; }
-.choices button, .quantity button {
+.choices button, .quantity button, .treeBase button {
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
@@ -46,6 +46,7 @@
   padding: 7px 12px 10px;
   text-transform: capitalize;
   min-width: 72px;
+  scroll-margin-top: 108px;
 }
 
 .metal .choices button { flex-direction: row; gap: 7px; }
@@ -137,18 +138,26 @@
 .upgrade { --slot: var(--cell); color: var(--accent); gap: 5px; min-height: calc(3 * var(--slot) + 6px); }
 .upgrade .piece { padding: 4px; }
 .upgrade .piece:last-child { border-color: var(--accent); }
-.results .totals { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; }
+.results .totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; }
 .totals div + div { padding-left: 16px; border-left: 1px solid var(--line); }
 .totals dt { font-size: .91rem; color: #cdcee4; }
-.totals dd {
+.totals dd { margin: 5px 0 0; }
+.totals dd small {
+  display: block;
+  margin-top: 3px;
+  font: 500 .8rem/1.35 var(--font-mono), monospace;
+  color: var(--muted);
+}
+.totals:has(small:first-of-type:not(:empty)) small:first-of-type { min-height: 1.35em; }
+.regular { display: block; margin-top: 10px; color: #cdcee4; font-size: .91rem; }
+.count {
   gap: 7px;
-  margin: 5px 0 0;
   font: 700 clamp(1.8rem, 4vw, 3.15rem)/1 var(--font-block), monospace;
   letter-spacing: -.02em;
 }
-.totals div:last-child dd { color: var(--xp-green); }
-.totals dd .piece { width: .72em; height: .72em; }
-.totals[data-large=true] dd { font-size: clamp(1.22rem, 2.6vw, 1.95rem); }
+.totals div:last-child .count { color: var(--xp-green); }
+.count .piece { width: .72em; height: .72em; }
+.totals[data-large=true] .count { font-size: clamp(1.22rem, 2.6vw, 1.95rem); }
 .savings, .workbench .split .note {
   padding: 10px 14px;
   border-left: 3px solid currentColor;
@@ -163,12 +172,27 @@
 .steps li + li { border-top: 1px dashed var(--line); }
 .steps em { color: #ffcf8b; font-style: normal; }
 .steps small { color: var(--muted); font-family: var(--font-mono), monospace; white-space: nowrap; }
+.treeBase {
+  scroll-margin-top: 110px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px clamp(14px, 2.4vw, 26px);
+  border-top: 1px solid var(--line);
+}
+.treeBase svg { border: 2px solid #376099; box-shadow: 0 4px #21426c; }
+.treeBase h3 { margin: 0 0 5px; font-size: 1.14rem; }
+.treeBase p { margin: 0; font-size: .95rem; line-height: 1.55; color: #cdcee4; }
+.treeBase button { padding: 10px 14px; color: var(--accent); border-color: #529cc2; }
 @media (max-width: 880px) {
   .workbench:not(.metal) .controls { flex-direction: column; }
   .workbench:not(.metal) .choices { width: 100%; }
   .choices button { flex: 1; min-width: 0; padding-inline: 6px; }
   .metal .choices button { padding-inline: 10px; }
-  .totals dd { font-size: 1.6rem; }
+  .count { font-size: 1.6rem; }
+  .treeBase { grid-template-columns: auto 1fr; gap: 12px 18px; }
+  .treeBase button { grid-column: 2; justify-self: start; }
 }
 @media (max-width: 700px) {
   .controls { flex-direction: column; }
@@ -176,7 +200,12 @@
   .diagram, .results { padding: 20px 16px; gap: 13px; }
   .diagram { --cell: clamp(39px, 13vw, 60px); }
   .metal .choices { width: 100%; }
-  .totals dd { font-size: clamp(1.5rem, 6.6vw, 2.4rem); }
+  .count { font-size: clamp(1.5rem, 6.6vw, 2.4rem); }
+}
+@media (max-width: 540px) {
+  .treeBase { gap: 12px; }
+  .treeBase svg { width: 64px; height: 64px; }
+  .treeBase button { grid-column: 1/-1; justify-self: stretch; }
 }
 @media (max-width: 415px) {
   .controls { padding: 12px 8px; }
@@ -188,8 +217,8 @@
   .quantity button { padding-inline: 5px; }
   .results .totals { gap: 5px; }
   .totals div + div { padding-left: 8px; }
-  .totals dd { font-size: 1.26rem; gap: 3px; }
-  .totals[data-large=true] dd .piece { display: none; }
+  .count { font-size: 1.26rem; gap: 3px; }
+  .totals[data-large=true] .piece { display: none; }
   .steps small { white-space: normal; text-align: end; }
   .kicker { font-size: .71rem; letter-spacing: .08em; }
 }

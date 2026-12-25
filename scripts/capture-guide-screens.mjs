@@ -36,6 +36,7 @@ try {
     ["table-odds", "enchanting-table-calculator", "#table-odds", 1250],
   ]) {
     const p = await visit("/minecraft-" + route, width);
+    if (name === "ice") await button(p, "Calculate 81 bricks").click();
     if (name === "pickaxe") {
       await p.locator(selector).getByRole("checkbox").first().press("Space");
     }

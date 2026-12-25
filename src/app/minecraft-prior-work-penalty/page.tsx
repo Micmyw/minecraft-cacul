@@ -11,7 +11,7 @@ import { secondaryPageMetadata } from "@/lib/seo";
 
 const title = "Minecraft Prior Work Penalty Calculator & Grindstone Reset";
 const description =
-  "Check your Minecraft Java prior work with a rename preview. Look up anvil penalties, test a book merge and see what a grindstone removes.";
+  "Check each anvil slot with a rename preview in Minecraft Java. See how disenchanting resets prior work, which enchantments you lose and what curses cost.";
 const pathname = "/minecraft-prior-work-penalty";
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function PriorWorkPenaltyPage() {
         <p className="page-lede">
           Anvils charge extra for previous work on both inputs. The penalty grows from
           0 to 1, 3, 7, 15, 31 and 63 levels. A grindstone resets an uncursed item
-          to zero and removes its enchantments.
+          to zero when it <a href="#grindstone-reset">removes its enchantments</a>.
         </p>
       </header>
 
@@ -69,6 +69,20 @@ export default function PriorWorkPenaltyPage() {
         </table>
       </section>
 
+      <section id="grindstone-reset">
+        <h2>Does disenchanting remove the prior work penalty?</h2>
+        <p>
+          Yes, on uncursed gear. A grindstone removes all ordinary enchantments along with the
+          penalty. For example, grinding a pickaxe with Efficiency V and Mending removes both.
+          To keep them, leave the pickaxe alone and check whether a fresh book fits your budget.
+        </p>
+        <p>
+          Curses stay on the item. After grinding, one remaining curse leaves a 1-level penalty
+          and two leave 3 levels. This also applies to gear with only curses. A single item with
+          no enchantments gives no grindstone output. Check the <a className="inline-link" href="#rename-check">rename preview</a> again before applying a new book.
+        </p>
+      </section>
+
       <GuideShot shot="inventory" />
       <AnvilWalkthrough source="prior_work" />
 
@@ -96,8 +110,8 @@ export default function PriorWorkPenaltyPage() {
         <h2>Prior work FAQ</h2>
         <div className="faq-list guide-faq">
           <details>
-            <summary>Does a grindstone reset prior work?</summary>
-            <p>Yes, disenchanting an uncursed item clears the penalty. You lose the enchantments too. Curses survive grinding and can leave a penalty, so check the rename price again before rebuilding.</p>
+            <summary>Will a fresh anvil reset my prior work?</summary>
+            <p>No. The item and book each carry their own penalty. Replacing the anvil leaves both prices unchanged.</p>
           </details>
           <details>
             <summary>Does renaming increase the penalty?</summary>

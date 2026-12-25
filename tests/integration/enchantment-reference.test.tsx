@@ -7,6 +7,7 @@ import EnchantmentReferencePage, {
 import LicensesPage from "@/app/licenses/page";
 import { createCatalogSnapshot } from "@/workers/protocol";
 import { decodePlanState } from "@/lib/share-state";
+import { tableCandidates } from "@/domain/table/rules";
 
 afterEach(() => cleanup());
 
@@ -14,18 +15,18 @@ describe("enchantment reference hub", () => {
   it("publishes an indexable, source-dated reference page", () => {
     expect(metadata).toMatchObject({
       title: {
-        absolute: "Minecraft Enchantments List – Items, Levels & Conflicts",
+        absolute: "Minecraft Enchantments List – All 43 Effects & Max Levels",
       },
       alternates: { canonical: "/minecraft-enchantments" },
       robots: { index: true, follow: true },
       openGraph: {
         type: "website",
         url: "/minecraft-enchantments",
-        title: "Minecraft Enchantments List – Items, Levels & Conflicts",
+        title: "Minecraft Enchantments List – All 43 Effects & Max Levels",
       },
       twitter: {
         card: "summary_large_image",
-        title: "Minecraft Enchantments List – Items, Levels & Conflicts",
+        title: "Minecraft Enchantments List – All 43 Effects & Max Levels",
       },
     });
 
@@ -33,7 +34,7 @@ describe("enchantment reference hub", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Minecraft Enchantments Reference",
+        name: "Minecraft Enchantments List",
       }),
     ).toBeVisible();
     expect(screen.getByText("43 enchantments")).toBeVisible();
@@ -45,6 +46,41 @@ describe("enchantment reference hub", () => {
     for (const link of screen.getAllByRole("link")) {
       expect(link.getAttribute("href")).toMatch(/^(?:\/(?!\/)|#)/u);
     }
+  });
+
+  it("matches the A–Z list to its structured data and searches the visible effects", async () => {
+    const user = userEvent.setup();
+    render(<EnchantmentReferencePage />);
+    const ledger = within(screen.getByTestId("enchantment-ledger"));
+    const entries = ledger.getAllByRole("article");
+    const names = entries.map(row => within(row).getByRole("heading").textContent!);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
+    expect(names.slice(4, 7)).toEqual(["Channeling", "Curse of Binding", "Curse of Vanishing"]);
+    for (const row of entries) expect(row.querySelector("header p")?.textContent?.trim()).toBeTruthy();
+    const schemaBase = "https://enchantmentcalculator.com/minecraft-enchantments";
+    const schema = JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent!);
+    expect(schema.itemListElement).toEqual(entries.map((row, i) => ({
+      "@type": "ListItem", position: i + 1, name: names[i], url: `${schemaBase}#${row.id}`,
+    })));
+    await user.type(screen.getByRole("searchbox"), "underwater");
+    expect(ledger.getAllByRole("heading").map(h => h.textContent))
+      .toEqual(["Aqua Affinity", "Depth Strider", "Respiration"]);
+    await user.click(screen.getByRole("button", { name: "Boots" }));
+    expect(ledger.getAllByRole("heading")).toHaveLength(1);
+    expect(ledger.getByRole("heading", { name: "Depth Strider" })).toBeVisible();
+  });
+
+  it("uses actual first-draw candidates for the weight example", () => {
+    render(<EnchantmentReferencePage />);
+    const choices = tableCandidates("pickaxe", 30);
+    expect(choices.map(({ id, level, weight }) => [id, level, weight])).toEqual([
+      ["efficiency", 3, 10], ["fortune", 2, 2], ["silk_touch", 1, 1], ["unbreaking", 3, 5],
+    ]);
+    const total = choices.reduce((sum, row) => sum + row.weight, 0);
+    expect(screen.getByText(`2 in ${total}`)).toBeVisible();
+    expect(screen.getByText(`1 in ${total}`)).toBeVisible();
+    expect(screen.getByRole("link", { name: "enchantment weight" })).toHaveAttribute("href", "#enchantment-weight");
+    expect(document.getElementById("enchantment-weight")).toBeVisible();
   });
 
   it("puts catalog lookup before ready-made work orders", () => {

@@ -1,11 +1,20 @@
 import type { IceProduct } from "@/content/packed-ice-guide";
 import styles from "./recipes.module.css";
 
-type Piece = IceProduct | "ice" | "ingot" | "disc" | "diamond" | "netherite" | "template" | "alloy";
+type Piece = IceProduct | "ice" | "regular" | "ingot" | "disc" | "diamond" | "netherite" | "template" | "alloy";
 
 // Original isometric inventory symbols. The facets share a one-in-two slope
 // so a half-height slab, a stair tread and the wall post read at small sizes.
-function IceShape({ piece }: { piece: IceProduct | "ice" }) {
+function IceShape({ piece }: { piece: IceProduct | "ice" | "regular" }) {
+  if (piece === "regular") {
+    return <>
+      <path fill="#aadcff" d="M2 8 16 1 30 8 16 15Z" />
+      <path fill="#5393dd" d="M2 8 16 15V31L2 24Z" />
+      <path fill="#3a5fa6" d="M16 15 30 8V24L16 31Z" />
+      <path fill="#ccf6ff" d="M3 15 7 11 10 13 3 20ZM20 16 27 12 18 24V20Z" />
+      <path fill="none" stroke="#e1faff" d="M2 8 16 15 30 8M16 15V30M12 4 5 8M7 24 13 17" />
+    </>;
+  }
   if (piece === "walls") {
     return <>
       <path fill="#b5f6ff" d="M1 10 11 5 19 9 9 14Z M13 16 23 11 31 15 21 20Z" />
@@ -80,7 +89,7 @@ function MetalShape({ piece }: { piece: "ingot" | "alloy" | "template" | "disc" 
 export function RecipeArt({ piece }: { piece: Piece }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 32 32" width="36" height="36" className={styles.piece} shapeRendering="crispEdges">
-      {piece === "ice" || piece === "bricks" || piece === "stairs" || piece === "slabs" || piece === "walls" || piece === "chiseled"
+      {piece === "ice" || piece === "regular" || piece === "bricks" || piece === "stairs" || piece === "slabs" || piece === "walls" || piece === "chiseled"
         ? <IceShape piece={piece} /> : <MetalShape piece={piece} />}
     </svg>
   );

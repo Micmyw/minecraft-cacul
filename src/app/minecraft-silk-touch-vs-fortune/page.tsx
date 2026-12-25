@@ -14,7 +14,9 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = miningGuideMetadata(silkTouchGuide);
 
-function DropTable({ blocks, name }: { blocks: typeof drops; name: string }) {
+type DropRow = Pick<(typeof drops)[number], "block" | "fortune">;
+
+function DropTable({ blocks, name }: { blocks: DropRow[]; name: string }) {
   return (
     <table className={`${styles.reference} ${styles.drops}`} aria-label={name}>
       <thead>
@@ -45,8 +47,8 @@ export default function SilkTouchVsFortunePage() {
         <span className="section-kicker">JAVA {siteConfig.gameVersion} · BLOCK DROPS</span>
         <h1>Minecraft Silk Touch vs Fortune</h1>
         <p className="page-lede">
-          Use <strong>Fortune III</strong> for more diamonds and raw metals. Use <strong>Silk Touch I</strong> to
-          take home intact ore, stone or ice. The two enchantments conflict on a Survival pickaxe.
+          Get <strong>Fortune III first</strong> for diamonds and raw metals. Choose <strong>Silk Touch first</strong> for
+          intact ore, stone or ice. You can’t put both on one Survival pickaxe.
         </p>
       </header>
 
@@ -57,7 +59,7 @@ export default function SilkTouchVsFortunePage() {
       <nav className="guide-contents" aria-label="On this page">
         <a href="#quick-answer">Quick answer</a><a href="#pickaxe-plans">Choose a pickaxe</a>
         <a href="#diamond-odds">Diamond odds</a><a href="#drop-comparison">All block drops</a>
-        <a href="#two-pickaxes">Two pickaxes</a><a href="#mining-faq">FAQ</a>
+        <a href="#shovel">Shovel drops</a><a href="#two-pickaxes">Two pickaxes</a><a href="#mining-faq">FAQ</a>
       </nav>
 
       <section id="diamond-odds">
@@ -104,11 +106,25 @@ export default function SilkTouchVsFortunePage() {
         </p>
       </section>
 
+      <section id="shovel">
+        <h2>Silk Touch or Fortune on a shovel?</h2>
+        <p>
+          Choose <strong>Silk Touch</strong> for paths and landscaping. Choose <strong>Fortune III</strong> to
+          get flint from every gravel block. A plain shovel already gives four clay balls per clay block.
+        </p>
+        <DropTable name="Shovel drops in Java Survival" blocks={[
+          { block: "Gravel", fortune: "1 flint" },
+          { block: "Grass block", fortune: "1 dirt" },
+          { block: "Clay block", fortune: "4 clay balls" },
+        ]} />
+      </section>
+
       <section id="two-pickaxes">
         <h2>Is a second pickaxe worth it?</h2>
         <p>
-          Start with Fortune if you mostly mine resources. A builder working with stone or <Link href="/minecraft-packed-ice-bricks">packed ice</Link> can
-          start with Silk Touch. For Ancient Debris and obsidian, either build drops one block with a diamond or netherite pickaxe.
+          Take both if you want to collect ice and mine diamonds on the same trip. For a <Link href="/minecraft-packed-ice-bricks#tree-base">9 × 9 ice brick base</Link>,
+          mine 81 packed ice with Silk Touch and cut each block into one brick. Fortune gives no ice at all.
+          For Ancient Debris and obsidian, either build drops one block with a diamond or netherite pickaxe.
         </p>
         <p>
           If you do both jobs, keep the picks in different hotbar slots. Add Efficiency V, Unbreaking III and Mending I to each.

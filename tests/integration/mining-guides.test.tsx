@@ -129,8 +129,20 @@ describe("mining guide factual and calculation contracts", () => {
     expect(within(blocks).getByRole("row", { name: /Amethyst cluster/ })).toHaveTextContent("4, 8, 12 or 16 shards");
   });
 
+  it("answers the first-tool and shovel questions without changing pickaxe drops", () => {
+    render(<SilkTouchVsFortunePage />);
+    expect(document.querySelector(".page-lede")).toHaveTextContent("You can’t put both on one Survival pickaxe");
+    const table = within(screen.getByRole("table", { name: "Shovel drops in Java Survival" }));
+    expect(table.getByRole("row", { name: /Gravel/ })).toHaveTextContent("1 flint");
+    expect(table.getByRole("row", { name: /Grass block/ })).toHaveTextContent("1 dirt");
+    expect(table.getByRole("row", { name: /Clay block/ })).toHaveTextContent("4 clay balls");
+    expect(screen.getByRole("link", { name: /9 × 9 ice brick base/ })).toHaveAttribute("href", "/minecraft-packed-ice-bricks#tree-base");
+  });
+
   it("distinguishes individual book charges, fresh-order totals, experience, and prior work", () => {
     render(<PickaxeEnchantmentsPage />);
+    expect(document.querySelector(".page-lede")).toHaveTextContent(/6 possible enchantments.*Use 4.*maximum is 5/);
+    expect(screen.getByRole("link", { name: "enchanting table" })).toHaveAttribute("href", "/minecraft-enchanting-table-calculator#item=pickaxe&material=diamond&shelves=15&slot=3");
     const table = screen.getByRole("table", { name: "Pickaxe enchantment maximum levels and fresh-book costs" });
     for (const row of ["Efficiency V", "Unbreaking III", "Mending I", "Fortune III", "Silk Touch I", "Curse of Vanishing I"]) {
       expect(within(table).getByRole("row", { name: new RegExp(`^${row}`, "u") })).toBeVisible();

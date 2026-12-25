@@ -494,7 +494,7 @@ test("the enchantment reference filters data and loads a verified build", async 
   const response = await page.goto("/minecraft-enchantments");
   expect(response?.status()).toBe(200);
   await expect(
-    page.getByRole("heading", { level: 1, name: "Minecraft Enchantments Reference" }),
+    page.getByRole("heading", { level: 1, name: "Minecraft Enchantments List" }),
   ).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",

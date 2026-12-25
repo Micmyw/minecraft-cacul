@@ -5,11 +5,12 @@ import { useState } from "react";
 import { ArrowRightIcon, ResetIcon, SearchIcon } from "@/components/icons";
 import { TrackedGuideLink } from "@/components/tracked-guide-link";
 import { GearPixel } from "@/components/icons/gear-pixel";
-import { enchantments, getEnchantmentDefinition, getItemDefinition, items } from "@/data/java/catalog";
+import { getEnchantmentDefinition, getItemDefinition, items } from "@/data/java/catalog";
 import { canEnchantAtTable, TABLE_ITEMS } from "@/domain/table/items";
 import { ContextGuide } from "@/features/planner/context-guide";
 import { trackGuideInteraction } from "@/lib/product-analytics";
 import { LoadoutLibrary, SuggestedBuilds } from "./loadout-library";
+import { enchantmentList } from "./enchantment-list";
 import styles from "./reference.module.css";
 
 const romanLevels = ["", "I", "II", "III", "IV", "V"];
@@ -18,7 +19,7 @@ const oddsPath = "/minecraft-enchanting-table-calculator";
 const itemNames = (ids: readonly string[]) =>
   ids.map((id) => getItemDefinition(id)?.name ?? id).join(", ");
 
-const catalog = enchantments.map((entry) => ({
+const catalog = enchantmentList.map((entry) => ({
   ...entry,
   direct: entry.supportedItemIds.filter((id) => canEnchantAtTable(id, entry.id)),
   viaBook: entry.supportedItemIds.filter((id) => !canEnchantAtTable(id, entry.id)),
@@ -36,7 +37,7 @@ function Matches({ itemId, query, availability, conflictsOnly, reset }: {
   const search = query.trim().toLowerCase().replaceAll("_", " ");
   const matches = catalog.flatMap((entry) => {
     if (itemId && !entry.supportedItemIds.includes(itemId)) return [];
-    if (search && !entry.name.toLowerCase().includes(search) &&
+    if (search && !entry.name.toLowerCase().includes(search) && !entry.effect.toLowerCase().includes(search) &&
       !entry.id.replaceAll("_", " ").includes(search)) return [];
 
     const direct = itemId ? entry.direct.includes(itemId) : entry.inEnchantingTable;
@@ -71,7 +72,7 @@ function Matches({ itemId, query, availability, conflictsOnly, reset }: {
       {matches.length ? (
         <div data-testid="enchantment-ledger" className={styles.ledger}>
           <div className={styles.columns} aria-hidden="true">
-            <span>Enchantment</span>
+            <span>Enchantment &amp; effect</span>
             <span>Max</span>
             <span>{item ? "On this item" : "Availability"}</span>
             <span>Max book cost</span>
@@ -84,19 +85,22 @@ function Matches({ itemId, query, availability, conflictsOnly, reset }: {
             return (
               <article key={entry.id} id={entry.id} className={styles.row}>
                 <header>
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={`details-${entry.id}`}
-                      onClick={() => {
-                        setExpanded(isOpen ? null : entry.id);
-                        if (!isOpen) trackGuideInteraction("enchantments_reference", "step");
-                      }}
-                    >
-                      {entry.name}
-                    </button>
-                  </h3>
+                  <div className={styles.name}>
+                    <h3>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={`details-${entry.id}`}
+                        onClick={() => {
+                          setExpanded(isOpen ? null : entry.id);
+                          if (!isOpen) trackGuideInteraction("enchantments_reference", "step");
+                        }}
+                      >
+                        {entry.name}
+                      </button>
+                    </h3>
+                    <p>{entry.effect}</p>
+                  </div>
                   <span className={styles.level}><span>Max </span>{romanLevels[entry.maxLevel]}</span>
                   <span className={direct ? styles.direct : styles.book}>
                     {direct ? (item ? "Direct at table" : "Table eligible") : "Book via anvil"}
@@ -110,7 +114,7 @@ function Matches({ itemId, query, availability, conflictsOnly, reset }: {
                 <div id={`details-${entry.id}`} hidden={!isOpen} className={styles.detail}>
                   <dl>
                     <div><dt>Book cost</dt><dd>{entry.bookCost} × resulting level</dd></div>
-                    <div><dt>Enchanting weight</dt><dd>{entry.weight}</dd></div>
+                    <div><dt>Enchanting weight</dt><dd>{entry.weight}{!direct && " · No direct roll"}</dd></div>
                     <div><dt>Treasure</dt><dd>{entry.treasure ? "Yes" : "No"}</dd></div>
                     <div><dt>Tradeable tag</dt><dd>{entry.tradeable ? "Yes" : "No"}</dd></div>
                   </dl>
@@ -189,7 +193,7 @@ export function EnchantmentExplorer() {
                 <input
                   type="search"
                   value={query}
-                  placeholder="Try Mending or Fortune"
+                  placeholder="Try Mending or underwater"
                   onChange={(event) => {
                     if (!query && event.target.value) trackGuideInteraction("enchantments_reference", "select");
                     setQuery(event.target.value);

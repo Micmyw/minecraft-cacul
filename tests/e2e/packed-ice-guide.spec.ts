@@ -16,6 +16,19 @@ test("finds the stable ice recipes and uses the guide without horizontal scrolli
     expect(bounds?.height).toBeGreaterThanOrEqual(44);
   }
 
+  const bricks = page.getByRole("button", { name: "Packed Ice Bricks", exact: true });
+  await expect(bricks).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Packed Ice Brick Stairs" }).click();
+  await page.getByRole("link", { name: "9 × 9 Christmas tree base" }).click();
+  await expect(page.locator("#tree-base")).toBeInViewport();
+  await page.getByRole("button", { name: "Calculate 81 bricks" }).click();
+  await expect(bricks).toBeInViewport();
+  await expect(bricks).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("spinbutton", { name: "Quantity" })).toHaveValue("81");
+  const routes = page.locator('[data-guide-tool="ice-materials"] dd');
+  await expect(routes).toContainText(["or 756 regular Ice", "or 729 regular Ice"]);
+  await expect(page.getByText("(3 spare)")).toBeVisible();
+
   await shortcuts.getByRole("link", { name: "Stonecutter" }).click();
   await expect(page).toHaveURL(/#stonecutter$/);
   const stonecutter = page.getByRole("table", { name: "Outputs per stonecutter input" });

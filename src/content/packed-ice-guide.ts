@@ -1,9 +1,9 @@
 export const packedIceGuide = {
   pathname: "/minecraft-packed-ice-bricks",
-  title: "Minecraft Packed Ice Bricks – Recipes & Material Calculator",
+  title: "Minecraft Packed Ice Bricks Recipe & Ice Calculator",
   description:
-    "Calculate Packed Ice for bricks, stairs, walls, slabs or Chiseled Packed Ice. Compare crafting and stonecutting, see the layouts and check when you need Silk Touch.",
-  reviewedAt: "2026-12-22",
+    "Craft 4 Packed Ice Bricks from 4 Packed Ice. Calculate how many stacks of regular Ice or Packed Ice you need for bricks, stairs, slabs and walls.",
+  reviewedAt: "2026-12-25",
   releaseDate: "2026-12-08",
   javaVersion: "26.4",
   bedrockVersion: "26.70",
@@ -20,6 +20,8 @@ export const packedIceGuide = {
 
 // Slot numbers are zero-based in reading order. The same pattern drives the
 // diagrams and the material counts, including intermediate crafting batches.
+export const regularIceSlots = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const;
+
 export const packedIceRecipes = [
   {
     id: "bricks", result: "Packed Ice Bricks", input: "ice", slots: [0, 1, 3, 4],

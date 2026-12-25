@@ -42,16 +42,19 @@ export function AnvilWorkshop({ source }: { source: Source }) {
           </>
         ) : (
           <>
-            <h2>Can I save these boots?</h2>
+            <h2>What does your anvil show?</h2>
             <p>
-              At <Link href="/minecraft-prior-work-penalty#rename-check">prior work 5</Link>,
-              the boots already cost 31 levels to work on. A fresh book can add at most
-              8 more. Try a transfer of 9 to see what changes.
+              <strong>Red level cost</strong> — Earn the levels shown to take the result.
             </p>
             <p>
-              This check assumes a compatible book and no repair or rename. If you only know the
-              enchantments, enter your books in Inventory Plan to calculate their transfer costs.
+              <strong>Too Expensive</strong> — Check the <Link href="/minecraft-prior-work-penalty#rename-check">prior work</Link> of
+              both inputs. A 31-level penalty leaves 8 levels for a fresh book. Try lowering the transfer from 9 to 8.
             </p>
+            <p>
+              <strong>No result or price</strong> — Put the item on the left and the book on the right.
+              Check that the book adds a <Link href="/minecraft-enchantments">compatible enchantment</Link>.
+            </p>
+            <p>This check covers a book transfer without repairs or renaming. Enter your actual books in Inventory Plan to find the transfer cost.</p>
           </>
         )}
         <TrackedGuideLink className={styles.inventory} source={source} href="/#inventory">

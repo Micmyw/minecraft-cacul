@@ -43,6 +43,20 @@ function validTransfer(value: number, penalties: number) {
   return Number.isSafeInteger(value) && value > 0 && Number.isSafeInteger(value + penalties);
 }
 
+function blockedAdvice(leftFee: number, rightFee: number, transfer: number) {
+  const freshBudget = survivalLimit - leftFee;
+  if (freshBudget < 1) {
+    return "The left item alone costs too much, even with a fresh book. Keep its current enchantments or start with new gear.";
+  }
+  if (transfer <= freshBudget) {
+    return `Keep the left item. A fresh book with the same transfer cost would bring this step down to ${levels(leftFee + transfer)}.`;
+  }
+  const reduction = levels(transfer - freshBudget);
+  return rightFee > 0
+    ? `Even with a fresh book, reduce the transfer by at least ${reduction}. Choose one costing at most ${levels(freshBudget)} before penalties.`
+    : `Reduce the cost by at least ${reduction}. Choose a book with a transfer cost of ${levels(freshBudget)} or less.`;
+}
+
 export function MergeCheck({ source }: { source: "prior_work" | "too_expensive" }) {
   const budget = source === "prior_work";
   const [left, setLeft] = useState(5);
@@ -51,7 +65,6 @@ export function MergeCheck({ source }: { source: "prior_work" | "too_expensive" 
   const transfer = Number(input);
   const leftFee = priorWorkPenalty(left);
   const rightFee = priorWorkPenalty(right);
-  const limit = survivalLimit - leftFee - rightFee;
   const total = leftFee + rightFee + transfer;
   const valid = validTransfer(transfer, leftFee + rightFee);
   const blocked = total > survivalLimit;
@@ -59,9 +72,8 @@ export function MergeCheck({ source }: { source: "prior_work" | "too_expensive" 
   const title = budget ? "How much can I still add?" : "Why is my merge blocked?";
   const result = !valid ? "Enter a whole number of levels, starting at 1."
     : blocked ? `Too Expensive · ${levels(total)}` : `Within limit · ${levels(total)}`;
-  const advice = limit < 1
-    ? "The two penalties alone leave no room for an enchantment. Try a less worked input."
-    : blocked ? `Reduce the cost by at least ${levels(total - survivalLimit)}. This pair allows up to ${levels(limit)} for the transfer.`
+  const advice = blocked
+    ? blockedAdvice(leftFee, rightFee, transfer)
     : `${levels(survivalLimit - total)} to spare. The result has prior work ${next}, adding ${levels(priorWorkPenalty(next))} to its next merge.`;
 
   function updateTransfer(raw: string) {

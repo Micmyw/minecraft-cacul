@@ -5,7 +5,7 @@ import { GuideLinks } from "@/components/guide-links";
 import { GuideShot } from "@/components/guide-shot";
 import { TrackedGuideLink } from "@/components/tracked-guide-link";
 import { loadoutPresets } from "@/content/loadout-presets";
-import { iceIngredients, packedIceGuide, packedIceRecipes } from "@/content/packed-ice-guide";
+import { iceIngredients, packedIceGuide, packedIceRecipes, regularIceSlots } from "@/content/packed-ice-guide";
 import { enchantmentById } from "@/data/java/catalog";
 import { IcePlanner } from "@/features/recipes/ice-planner";
 import { CraftingGrid, RecipeArt } from "@/features/recipes/recipe-art";
@@ -80,7 +80,7 @@ export default function PackedIceBricksPage() {
         </div>
         <span className="section-kicker">THE DEEP FREEZE</span>
         <h1>Minecraft Packed Ice Bricks</h1>
-        <p className="page-lede">Place <strong>4 Packed Ice</strong> in a 2 × 2 square to make <strong>4 Packed Ice Bricks</strong>. For a stack of stairs, use a stonecutter to save 32 Packed Ice.</p>
+        <p className="page-lede">Place <strong>4 Packed Ice</strong> in a 2 × 2 square to make <strong>4 Packed Ice Bricks</strong>. Starting with regular Ice? Fill a 3 × 3 crafting grid with <strong>9 Ice</strong> to make <strong>1 Packed Ice</strong>.</p>
         <ul className="ice-versions" role="list" aria-label="Checked game versions">
           <li>Java {packedIceGuide.javaVersion}</li>
           <li>Bedrock {packedIceGuide.bedrockVersion}</li>
@@ -94,7 +94,7 @@ export default function PackedIceBricksPage() {
 
       <section id="materials" aria-labelledby="ice-materials-title">
         <h2 id="ice-materials-title">Packed Ice calculator</h2>
-        <p>Choose your block and the number you want. Both routes start with raw Packed Ice and round up to whole batches.</p>
+        <p>Try the <a className="inline-link" href="#tree-base">9 × 9 Christmas tree base</a> or enter a quantity. Each stack holds 64 blocks. The calculator rounds each recipe up to full batches.</p>
         <IcePlanner />
       </section>
 
@@ -103,9 +103,17 @@ export default function PackedIceBricksPage() {
       </nav>
 
       <section id="recipes" tabIndex={-1} aria-labelledby="ice-crafting-title">
-        <h2 id="ice-crafting-title">Crafting table recipes</h2>
-        <p>The brick recipe fits in your inventory. For stairs and walls, open a crafting table. Chiseled Packed Ice takes two slabs stacked vertically.</p>
+        <h2 id="ice-crafting-title">How to make ice bricks in Minecraft</h2>
+        <p>Four bricks take 36 regular Ice. You can skip the first recipe by mining Packed Ice with a <a href="#pickaxe-plan">Silk Touch pickaxe</a>. The 2 × 2 brick recipe fits in your inventory.</p>
         <ul className="ice-recipe-list" role="list" aria-label="Packed Ice crafting recipes">
+          <li>
+            <CraftingGrid slots={regularIceSlots} input="regular" output="ice" count={1} />
+            <div>
+              <h3>Packed Ice</h3>
+              <p>{regularIceSlots.length} regular Ice <span aria-hidden="true">·</span> 3 × 3 square</p>
+              <p className="ice-yield">Makes <strong>1</strong></p>
+            </div>
+          </li>
           {packedIceRecipes.map((recipe) => (
             <li key={recipe.id}>
               <CraftingGrid slots={recipe.slots} input={recipe.input} output={recipe.id} count={recipe.yield} />
@@ -117,6 +125,7 @@ export default function PackedIceBricksPage() {
             </li>
           ))}
         </ul>
+        <p className="ice-tip">A stack of 64 Packed Ice Bricks takes 64 Packed Ice or 576 regular Ice. If you only need a few bricks, a stonecutter lets you make one at a time.</p>
       </section>
 
       <section id="stonecutter" tabIndex={-1} aria-labelledby="ice-stonecutter-title">
@@ -134,7 +143,7 @@ export default function PackedIceBricksPage() {
         <h2 id="ice-gathering-title">When do you need Silk Touch?</h2>
         <p>In Java {packedIceGuide.javaVersion} and 26.4.1, check which block you’re about to mine.</p>
         <div className="guide-comparison">
-          <article><RecipeArt piece="ice" /><h3>Gathering raw Packed Ice</h3><p>Bring a Silk Touch pickaxe. Without Silk Touch, the raw block won’t drop.</p><Link href="/minecraft-silk-touch-vs-fortune">Compare Silk Touch and Fortune</Link></article>
+          <article><RecipeArt piece="ice" /><h3>Gathering raw Packed Ice</h3><p>Bring a Silk Touch pickaxe to collect Ice or Packed Ice. The temporary ice made by <Link href="/minecraft-boots-enchantments#depth-strider-vs-frost-walker">Frost Walker boots</Link> drops nothing, even with Silk Touch.</p><Link href="/minecraft-silk-touch-vs-fortune">Compare Silk Touch and Fortune</Link></article>
           <article><RecipeArt piece="bricks" /><h3>Moving a finished build</h3><p>Use a pickaxe for bricks, slabs, stairs, walls and Chiseled Packed Ice. Silk Touch is optional. A double slab drops two slabs.</p><Link href="/minecraft-pickaxe-enchantments">Choose pickaxe enchantments</Link></article>
         </div>
         <p>Mojang also recommends a pickaxe for the brick family in Bedrock {packedIceGuide.bedrockVersion}. The drop rules above were checked in Java only.</p>
@@ -158,7 +167,7 @@ export default function PackedIceBricksPage() {
       <section id="ice-faq">
         <h2>Packed Ice Bricks FAQ</h2>
         <div className="faq-list guide-faq">
-          <details><summary>Why can&apos;t I find the recipe?</summary><p>Check your version first. You need Java 26.4 or Bedrock 26.70 or later. Only Packed Ice works in the brick recipe. Regular Ice and Blue Ice won’t work.</p></details>
+          <details><summary>Why can&apos;t I find the recipe?</summary><p>Check your version first. You need Java 26.4 or Bedrock 26.70 or later. Only Packed Ice works in the brick recipe. If you have regular Ice, craft it into Packed Ice first. Blue Ice won’t work.</p></details>
           <details><summary>Do Packed Ice Bricks melt?</summary><p>Mojang&apos;s Bedrock release notes say the bricks do not melt. Do not confuse them with regular Ice.</p></details>
           <details><summary>Does Fortune replace Silk Touch for gathering Packed Ice?</summary><p>No. In Java 26.4, the raw Packed Ice loot table requires Silk Touch. Fortune is not a substitute, and the two enchantments cannot coexist on a normal Survival pickaxe.</p></details>
           <details><summary>Do I have to craft bricks before using a stonecutter?</summary><p>No. In both checked versions, the stonecutter accepts raw Packed Ice for all five outputs. An existing brick can be cut into slabs, stairs, walls, or Chiseled Packed Ice.</p></details>

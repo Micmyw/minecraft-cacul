@@ -6,6 +6,7 @@ import { miningGuides } from "@/content/mining-guides";
 import { throwingDiscGuide } from "@/content/throwing-disc-guide";
 
 const updatedLastModified = new Date("2026-12-22T00:00:00.000Z");
+const guideRevision = new Date("2026-12-25T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -23,19 +24,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: absoluteUrl("/minecraft-prior-work-penalty"),
-      lastModified: updatedLastModified,
+      lastModified: guideRevision,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: absoluteUrl("/minecraft-anvil-too-expensive"),
-      lastModified: updatedLastModified,
+      lastModified: guideRevision,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: absoluteUrl("/minecraft-enchantments"),
-      lastModified: updatedLastModified,
+      lastModified: guideRevision,
       changeFrequency: "monthly",
       priority: 0.9,
     },

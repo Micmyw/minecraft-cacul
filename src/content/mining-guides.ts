@@ -3,14 +3,14 @@ import { loadoutPresets, type LoadoutPresetId } from "@/content/loadout-presets"
 import { absoluteUrl, secondaryPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-export const miningGuideReviewedAt = "2026-12-22";
+export const miningGuideReviewedAt = "2026-12-25";
 const javaData = "Mojang, Minecraft Java Edition 26.4.1";
 
 export const silkTouchGuide = {
   id: "silk_touch_vs_fortune",
   pathname: "/minecraft-silk-touch-vs-fortune",
-  title: "Silk Touch vs Fortune in Minecraft – Compare 20 Block Drops",
-  description: "Pick a block and see what Fortune III and Silk Touch drop in Minecraft Java. Check diamond odds, tool requirements and which pickaxe to bring.",
+  title: "Silk Touch vs Fortune in Minecraft – Which to Get First?",
+  description: "Fortune III averages 2.2 diamonds per ore. Silk Touch keeps the block intact. You can’t combine them on one Survival pickaxe. Compare drops for 20 Minecraft blocks.",
   navLabel: "Silk Touch vs Fortune",
   reviewedAt: miningGuideReviewedAt,
   sources: [
@@ -23,7 +23,7 @@ export const pickaxeGuide = {
   id: "pickaxe_enchantments",
   pathname: "/minecraft-pickaxe-enchantments",
   title: "Best Minecraft Pickaxe Enchantments – Max Levels & Anvil Order",
-  description: "Fit four useful enchantments on a pickaxe. Check off the cheapest fresh-book anvil order for Fortune III or Silk Touch and see each step’s cost in Java.",
+  description: "A Minecraft pickaxe can hold 4 useful enchantments or 5 with Curse of Vanishing. Follow the 23-level Fortune or 21-level Silk Touch anvil order in Java.",
   navLabel: "Pickaxe Enchantments",
   reviewedAt: miningGuideReviewedAt,
   sources: [

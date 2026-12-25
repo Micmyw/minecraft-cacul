@@ -3,16 +3,17 @@ import Link from "next/link";
 import { GuideShot } from "@/components/guide-shot";
 import sizes from "@/components/guide-sizes.json";
 import { TrackedGuideLink } from "@/components/tracked-guide-link";
-import { enchantments, items, dataMetadata } from "@/data/java/catalog";
+import { items, dataMetadata } from "@/data/java/catalog";
 import { EnchantmentExplorer } from "@/features/reference/enchantment-explorer";
+import { enchantmentList } from "@/features/reference/enchantment-list";
 import styles from "@/features/reference/reference.module.css";
 import { formatIsoDate } from "@/lib/date-format";
 import { secondaryPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-const title = "Minecraft Enchantments List – Items, Levels & Conflicts";
+const title = `Minecraft Enchantments List – All ${enchantmentList.length} Effects & Max Levels`;
 const description =
-  `Find all ${enchantments.length} Minecraft Java ${siteConfig.gameVersion} enchantments by item. Check max levels, conflicts, anvil book costs and what you can roll at the enchanting table.`;
+  `Browse all ${enchantmentList.length} Minecraft Java ${siteConfig.gameVersion} enchantments in alphabetical order. Search by effect or item and check max levels, conflicts and anvil costs.`;
 const pathname = "/minecraft-enchantments";
 const [width, height] = sizes.trident;
 const images = [{
@@ -43,8 +44,8 @@ const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: `Minecraft Java ${siteConfig.gameVersion} enchantments`,
-  numberOfItems: enchantments.length,
-  itemListElement: enchantments.map((enchantment, index) => ({
+  numberOfItems: enchantmentList.length,
+  itemListElement: enchantmentList.map((enchantment, index) => ({
     "@type": "ListItem",
     position: index + 1,
     name: enchantment.name,
@@ -65,25 +66,39 @@ export default function EnchantmentReferencePage() {
         <div>
           <div className={styles.meta}>
             <span>Java {siteConfig.gameVersion}</span>
-            <span>{enchantments.length} enchantments</span>
+            <span>{enchantmentList.length} enchantments</span>
             <span>{items.length} item groups</span>
           </div>
-          <h1>Minecraft Enchantments Reference</h1>
+          <h1>Minecraft Enchantments List</h1>
           <p className="page-lede">
-            Pick your gear to see what rolls at the table, which books you need and which enchantments conflict.
+            Browse all {enchantmentList.length} enchantments from A to Z or search by effect. Pick your gear to see
+            what you can roll. Open a row for compatible items and <a href="#enchantment-weight">enchantment weight</a>.
           </p>
         </div>
       </header>
 
       <EnchantmentExplorer />
-      <GuideShot shot="table-odds" />
+      <GuideShot shot="table-odds">
+        <h2 id="enchantment-weight">What does enchantment weight mean?</h2>
+        <p>
+          Weight controls how likely an eligible enchantment is to be picked. For a pickaxe at
+          a modified enchanting level of 30, Efficiency III has weight 10, Unbreaking III has 5,
+          Fortune II has 2 and Silk Touch I has 1.
+        </p>
+        <p>
+          That gives Fortune II a <strong>2 in 18</strong> chance on the first draw and Silk Touch I
+          a <strong>1 in 18</strong> chance. Java adjusts the displayed level internally, and
+          extra draws can add more enchantments. Mending has weight 2 but never enters the table pool.
+        </p>
+        <Link href="/minecraft-enchanting-table-calculator#item=pickaxe&material=diamond&shelves=15&slot=3">See final odds for a diamond pickaxe</Link>
+      </GuideShot>
 
       <section className="reference-faq" aria-labelledby="reference-faq-title">
         <h2 id="reference-faq-title">Enchantment FAQ</h2>
         <div className="faq-list guide-faq">
           <details>
             <summary>Can I get Sharpness on an axe at the enchanting table?</summary>
-            <p>Use an enchanted book and an anvil for your axe. Sharpness can roll directly on a sword or spear. Similarly, Thorns can roll directly on a chestplate, while boots need a book. Pick an item above to see its own table options.</p>
+            <p>Use an enchanted book and an anvil for your axe. Sharpness can roll directly on a <Link href="/minecraft-sword-enchantments">sword</Link> or spear. Similarly, Thorns can roll directly on a chestplate, while <Link href="/minecraft-boots-enchantments">boots</Link> need a book.</p>
           </details>
           <details>
             <summary>What does the max book cost include?</summary>
@@ -103,7 +118,7 @@ export default function EnchantmentReferencePage() {
           </details>
           <details>
             <summary>Can incompatible enchantments be combined in Survival?</summary>
-            <p>Not on the same target through normal anvil rules. The calculator disables conflicting Quick Plan choices and validates real Inventory inputs.</p>
+            <p>No. A bow can take <Link href="/minecraft-infinity-vs-mending">Infinity or Mending</Link>, and a pickaxe can take <Link href="/minecraft-silk-touch-vs-fortune">Silk Touch or Fortune</Link>. In each pair, choosing one rules out the other.</p>
           </details>
           <details>
             <summary>Which Minecraft version does this list use?</summary>

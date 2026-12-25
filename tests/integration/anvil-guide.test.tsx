@@ -34,8 +34,23 @@ describe("anvil guide cost check", () => {
     await user.selectOptions(screen.getByRole("combobox", { name: "Left prior work" }), "6");
     fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "2" } });
     expect(status).toHaveTextContent("Too Expensive · 65 levels");
-    expect(status).toHaveTextContent("leave no room for an enchantment");
+    expect(status).toHaveTextContent("The left item alone costs too much, even with a fresh book.");
     expect(status).not.toHaveTextContent("The result has prior work");
+  });
+
+  it("distinguishes a costly book from a transfer too large even without its penalty", async () => {
+    const user = userEvent.setup();
+    render(<MergeCheck source="too_expensive" />);
+    const status = screen.getByRole("status");
+    await user.selectOptions(screen.getByRole("combobox", { name: "Right prior work" }), "6");
+    expect(status).toHaveTextContent("Too Expensive · 103 levels");
+    expect(status).toHaveTextContent("Even with a fresh book, reduce the transfer by at least 1 level.");
+    await user.click(screen.getByRole("button", { name: "Subtract one level" }));
+    expect(status).toHaveTextContent("Too Expensive · 102 levels");
+    expect(status).toHaveTextContent("Keep the left item.");
+    expect(status).toHaveTextContent("down to 39 levels.");
+    await user.selectOptions(screen.getByRole("combobox", { name: "Right prior work" }), "0");
+    expect(status).toHaveTextContent("Within limit · 39 levels");
   });
 
   it.each(["", "0", "-1", "0.5", "4.5", "9007199254740991"])("rejects %j and recovers at one level", async (value) => {

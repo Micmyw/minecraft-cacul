@@ -39,7 +39,13 @@ describe("Packed Ice guide integration", () => {
       expect(within(nav).getByRole("link", { name: label })).toHaveAttribute("href", target);
       expect(container.querySelector(target)).not.toBeNull();
     }
-    expect(screen.getByRole("list", { name: "Packed Ice crafting recipes" })).toBeVisible();
+    const recipes = screen.getByRole("list", { name: "Packed Ice crafting recipes" });
+    const [packed, bricks] = within(recipes).getAllByRole("listitem");
+    expect(packed).toHaveTextContent("9 regular Ice · 3 × 3 square");
+    expect(packed).toHaveTextContent("Makes 1");
+    expect(bricks).toHaveTextContent("4 Packed Ice · 2 × 2 square");
+    expect(bricks).toHaveTextContent("Makes 4");
+    expect(screen.getByRole("link", { name: "Silk Touch pickaxe" })).toHaveAttribute("href", "#pickaxe-plan");
     const stonecutter = screen.getByRole("table", { name: "Outputs per stonecutter input" });
     const brick = within(stonecutter).getByRole("row", { name: /^Bricks /u });
     const slab = within(stonecutter).getByRole("row", { name: /^Slabs /u });
@@ -52,9 +58,9 @@ describe("Packed Ice guide integration", () => {
   });
 
   it("calculates complete crafting batches, including leftover upstream ingredients", () => {
-    expect(iceMaterials("stairs", 64)).toMatchObject({ table: 96, cutter: 64, saved: 32 });
-    expect(iceMaterials("bricks", 5)).toMatchObject({ table: 8, cutter: 5, saved: 3 });
-    expect(iceMaterials("slabs", 7)).toMatchObject({ table: 8, cutter: 4, cutterSpare: 1 });
+    expect(iceMaterials("stairs", 64)).toMatchObject({ table: 96, cutter: 64, saved: 32, tableIce: 864, cutterIce: 576 });
+    expect(iceMaterials("bricks", 5)).toMatchObject({ table: 8, cutter: 5, saved: 3, tableIce: 72, cutterIce: 45 });
+    expect(iceMaterials("slabs", 7)).toMatchObject({ table: 8, cutter: 4, cutterSpare: 1, tableIce: 72, cutterIce: 36 });
     expect(iceMaterials("walls", 12)).toMatchObject({ table: 12, cutter: 12, saved: 0 });
     expect(iceMaterials("chiseled", 1)).toMatchObject({
       table: 4, cutter: 1, saved: 3,
@@ -67,9 +73,37 @@ describe("Packed Ice guide integration", () => {
     for (const invalid of [NaN, Infinity, 2.5, 0, -1, 100000]) expect(iceMaterials("walls", invalid)).toBeNull();
   });
 
+  it("counts stacks and fills the 9 × 9 base from full batches or individual cuts", () => {
+    const { container } = render(<PackedIceBricksPage />);
+    const tool = within(container.querySelector<HTMLElement>('[data-guide-tool="ice-materials"]')!);
+    expect(tool.getByRole("button", { name: "Packed Ice Bricks" })).toHaveAttribute("aria-pressed", "true");
+    expect(tool.getAllByText("1 stack")).toHaveLength(2);
+    expect(tool.getAllByText("9 stacks")).toHaveLength(2);
+    fireEvent.click(tool.getByRole("button", { name: "Packed Ice Brick Slabs" }));
+    fireEvent.click(tool.getByRole("button", { name: "Calculate 81 bricks" }));
+    const bricks = tool.getByRole("button", { name: "Packed Ice Bricks" });
+    expect(bricks).toHaveAttribute("aria-pressed", "true");
+    expect(bricks).toHaveFocus();
+    expect(tool.getByRole("spinbutton", { name: "Quantity" })).toHaveValue(81);
+    const [table, cutter] = tool.getAllByRole("definition");
+    expect(table).toHaveTextContent("84");
+    expect(table).toHaveTextContent("1 stack + 20");
+    expect(table).toHaveTextContent("or 756 regular Ice");
+    expect(table).toHaveTextContent("11 stacks + 52");
+    expect(cutter).toHaveTextContent("81");
+    expect(cutter).toHaveTextContent("1 stack + 17");
+    expect(cutter).toHaveTextContent("or 729 regular Ice");
+    expect(cutter).toHaveTextContent("11 stacks + 25");
+    expect(tool.getByText("(3 spare)")).toBeVisible();
+    fireEvent.click(tool.getByRole("button", { name: "1" }));
+    expect(cutter).toHaveTextContent("or 9 regular Ice");
+    expect(cutter).not.toHaveTextContent("stack");
+  });
+
   it("updates totals and removes stale savings when a player edits an invalid quantity", () => {
     const { container } = render(<PackedIceBricksPage />);
     const tool = within(container.querySelector<HTMLElement>('[data-guide-tool="ice-materials"]')!);
+    fireEvent.click(tool.getByRole("button", { name: "Packed Ice Brick Stairs" }));
     expect(tool.getByText("Save 32 Packed Ice with a stonecutter")).toBeVisible();
     fireEvent.click(tool.getByRole("button", { name: "Packed Ice Brick Slabs" }));
     fireEvent.click(tool.getByRole("button", { name: "1" }));
@@ -86,6 +120,8 @@ describe("Packed Ice guide integration", () => {
 
   it("publishes its own canonical, share card, and matching article and breadcrumb data", () => {
     expect(metadata).toMatchObject({
+      title: { absolute: "Minecraft Packed Ice Bricks Recipe & Ice Calculator" },
+      description: expect.stringContaining("stacks of regular Ice or Packed Ice"),
       alternates: { canonical: "/minecraft-packed-ice-bricks" },
       robots: { index: true, follow: true },
       openGraph: { type: "article", url: "/minecraft-packed-ice-bricks" },

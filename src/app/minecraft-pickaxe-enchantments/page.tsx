@@ -28,8 +28,9 @@ export default function PickaxeEnchantmentsPage() {
         <span className="section-kicker">JAVA {siteConfig.gameVersion} · PICKAXE BUILDS</span>
         <h1>Best Minecraft Pickaxe Enchantments</h1>
         <p className="page-lede">
-          A maxed pickaxe needs <strong>four useful enchantments</strong>. Combine Efficiency V, Unbreaking III and Mending I
-          with <strong>Fortune III</strong> for resources or <strong>Silk Touch I</strong> for intact blocks.
+          A pickaxe has <a href="#enchantment-levels">6 possible enchantments</a>. Use <strong>4</strong> together.
+          Pair Efficiency V, Unbreaking III and Mending I with Fortune III or Silk Touch I.
+          The <strong>maximum is 5</strong> with Curse of Vanishing.
         </p>
       </header>
 
@@ -39,7 +40,7 @@ export default function PickaxeEnchantmentsPage() {
 
       <nav className="guide-contents" aria-label="On this page">
         <a href="#recommended-builds">Best builds</a><a href="#anvil-order">Anvil order</a>
-        <a href="#enchantment-levels">Max levels</a><a href="#existing-items">Used gear</a><a href="#pickaxe-faq">FAQ</a>
+        <a href="#enchantment-levels">How many fit?</a><a href="#existing-items">Used gear</a><a href="#pickaxe-faq">FAQ</a>
       </nav>
 
       <GuideShot shot="fortune-result">
@@ -89,6 +90,10 @@ export default function PickaxeEnchantmentsPage() {
 
       <section id="existing-items">
         <h2>Already enchanted or repaired?</h2>
+        <p>
+          If you just rolled Fortune III at the <Link href="/minecraft-enchanting-table-calculator#item=pickaxe&material=diamond&shelves=15&slot=3">enchanting table</Link>,
+          keep it. The roll adds no anvil history. Skip the Fortune book and check which other enchantments came with the roll.
+        </p>
         <p>
           Two fresh Efficiency IV books make an Efficiency V book with one prior anvil use. Applying that book to a
           fresh pickaxe costs <strong>6 levels</strong>. A fresh Efficiency V book costs <strong>5</strong>.

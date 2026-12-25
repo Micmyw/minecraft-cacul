@@ -1,4 +1,4 @@
-import { packedIceRecipes, type IceProduct, type IceRecipe } from "@/content/packed-ice-guide";
+import { packedIceRecipes, regularIceSlots, type IceProduct, type IceRecipe } from "@/content/packed-ice-guide";
 
 export const maxIceQuantity = 99999;
 
@@ -34,5 +34,8 @@ export function iceMaterials(id: IceProduct, quantity: number) {
   const table = steps[0].consumed;
   const cutter = Math.ceil(quantity / final.cutter.raw);
   const cutterSpare = cutter * final.cutter.raw - quantity;
-  return { steps, table, cutter, cutterSpare, saved: table - cutter };
+  // Convert only after rounding each route to whole Packed Ice inputs.
+  const tableIce = table * regularIceSlots.length;
+  const cutterIce = cutter * regularIceSlots.length;
+  return { steps, table, cutter, cutterSpare, saved: table - cutter, tableIce, cutterIce };
 }
